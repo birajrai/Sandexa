@@ -1,310 +1,249 @@
-<!DOCTYPE html>
-<html lang="en" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Edit Form - Sandexa</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            primary: '#58a6ff',
-          }
-        }
-      }
-    }
-  </script>
-</head>
-<body class="bg-[#0d1117] text-gray-100">
-  <div class="flex h-screen overflow-hidden">
-    <!-- Sidebar -->
-    <%- include('../partials/sidebar', { user, activePage: 'edit' }) %>
-
-    <!-- Main Content -->
-    <div class="flex-1 flex flex-col overflow-hidden">
-      <header class="bg-[#161b22] border-b border-[#30363d] px-6 py-4">
-        <div class="flex items-center justify-between">
+<%- include('../partials/dashboard-layout', {
+  user,
+  currentPage: 'edit',
+  pageTitle: 'Edit Form',
+  pageDescription: form.name,
+  showCreateButton: false,
+  body: `
+    <form id="editFormForm" onsubmit="updateForm(event)" class="max-w-4xl mx-auto space-y-6">
+      <div class="bg-[#161b22] rounded-lg border border-[#30363d] p-6">
+        <h2 class="text-lg font-bold mb-4">Form Details</h2>
+        <div class="space-y-4">
           <div>
-            <h1 class="text-2xl font-bold">Edit Form</h1>
-            <p class="text-sm text-gray-400 mt-1"><%= form.name %></p>
+            <label for="formName" class="block text-sm font-medium text-gray-300 mb-2">Form Name *</label>
+            <input type="text" id="formName" name="name" required value="${form.name}" class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus-border-transparent">
           </div>
-          <a href="/dashboard" class="text-gray-400 hover:text-gray-200 transition-colors">
-            <i class="ti ti-x text-3xl"></i>
-          </a>
+          <div>
+            <label for="formWebsite" class="block text-sm font-medium text-gray-300 mb-2">Allowed Website URL</label>
+            <input type="text" id="formWebsite" name="website" placeholder="https://example.com" value="${form.website || ''}" class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus-border-transparent">
+            <p class="text-xs text-gray-400 mt-1">Requests will only be accepted from this domain. Leave empty to allow all.</p>
+          </div>
+          <div>
+            <label for="formDescription" class="block text-sm font-medium text-gray-300 mb-2">Description</label>
+            <textarea id="formDescription" name="description" class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus-border-transparent" rows="3">${form.description || ''}</textarea>
+          </div>
+          <div>
+            <label for="recipientEmail" class="block text-sm font-medium text-gray-300 mb-2">Recipient Email *</label>
+            <input type="email" id="recipientEmail" name="recipientEmail" required value="${form.recipientEmail}" class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus-border-transparent">
+            <p class="text-xs text-gray-400 mt-1">Submissions will be sent to this email address</p>
+          </div>
+          <div>
+            <label for="formTheme" class="block text-sm font-medium text-gray-300 mb-2">Form Theme</label>
+            <select id="formTheme" name="theme" class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary focus-border-transparent">
+              <option value="dark" ${form.theme === 'dark' || !form.theme ? 'selected' : ''}>Dark</option>
+              <option value="light" ${form.theme === 'light' ? 'selected' : ''}>Light</option>
+              <option value="auto" ${form.theme === 'auto' ? 'selected' : ''}>Auto (System)</option>
+            </select>
+            <p class="text-xs text-gray-400 mt-1">Choose the appearance theme for your form</p>
+          </div>
         </div>
-      </header>
-
-      <main class="flex-1 overflow-y-auto p-6">
-        <form id="editFormForm" onsubmit="updateForm(event)" class="max-w-4xl mx-auto space-y-6">
-          <div class="bg-[#161b22] rounded-lg border border-[#30363d] p-6">
-            <h2 class="text-lg font-bold mb-4">Form Details</h2>
-            <div class="space-y-4">
-              <div>
-                <label for="formName" class="block text-sm font-medium text-gray-300 mb-2">Form Name *</label>
-              </div>
-              <div>
-                <label for="formWebsite" class="block text-sm font-medium text-gray-300 mb-2">Allowed Website URL</label>
-                <input type="text" id="formWebsite" name="website" placeholder="https://example.com" value="<%= form.website || '' %>" class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
-                <p class="text-xs text-gray-400 mt-1">Requests will only be accepted from this domain. Leave empty to allow all.</p>
-              </div>
-                <input type="text" id="formName" name="name" required value="<%= form.name %>" class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
-              </div>
-              <div>
-                <label for="formDescription" class="block text-sm font-medium text-gray-300 mb-2">Description</label>
-                <textarea id="formDescription" name="description" class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" rows="3"><%= form.description || '' %></textarea>
-              </div>
-              <div>
-                <label for="recipientEmail" class="block text-sm font-medium text-gray-300 mb-2">Recipient Email *</label>
-                <input type="email" id="recipientEmail" name="recipientEmail" required value="<%= form.recipientEmail %>" class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
-                <p class="text-xs text-gray-400 mt-1">Submissions will be sent to this email address</p>
-              </div>
-              <div>
-                <label for="formTheme" class="block text-sm font-medium text-gray-300 mb-2">Form Theme</label>
-                <select id="formTheme" name="theme" class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
-                  <option value="dark" <%= form.theme === 'dark' || !form.theme ? 'selected' : '' %>>Dark</option>
-                  <option value="light" <%= form.theme === 'light' ? 'selected' : '' %>>Light</option>
-                  <option value="auto" <%= form.theme === 'auto' ? 'selected' : '' %>>Auto (System)</option>
-                </select>
-                <p class="text-xs text-gray-400 mt-1">Choose the appearance theme for your form</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-[#161b22] rounded-lg border border-[#30363d] p-6">
-            <div class="flex items-center justify-between mb-4">
-              <h2 class="text-lg font-bold">Form Fields</h2>
-              <button type="button" onclick="addField()" class="bg-primary hover:bg-blue-500 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-colors text-sm">
-                <i class="ti ti-plus text-lg"></i>
-                <span>Add Field</span>
-              </button>
-            </div>
-            <div id="fieldsContainer" class="space-y-3">
-              <% form.fields.forEach((field, index) => { %>
-                <div class="bg-[#30363d] p-4 rounded-lg border border-[#30363d] draggable-field cursor-move hover:border-primary transition-colors" draggable="true" data-field-index="<%= index + 1 %>">
-                  <div class="flex items-center gap-3">
-                    <div class="flex-shrink-0 text-gray-400 hover:text-primary transition-colors cursor-grab active:cursor-grabbing">
-                      <i class="ti ti-grip-vertical text-xl"></i>
-                    </div>
-                    <div class="flex-1 grid grid-cols-12 gap-3 items-end">
-                      <div class="col-span-4">
-                        <input type="text" placeholder="Field name" name="fieldName_<%= index + 1 %>" required value="<%= field.name %>" class="w-full px-3 py-2 bg-[#161b22] border border-[#30363d] rounded text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary text-sm">
-                      </div>
-                      <div class="col-span-4">
-                        <input type="text" placeholder="Label" name="fieldLabel_<%= index + 1 %>" required value="<%= field.label %>" class="w-full px-3 py-2 bg-[#161b22] border border-[#30363d] rounded text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary text-sm">
-                      </div>
-                      <div class="col-span-2">
-                        <select name="fieldType_<%= index + 1 %>" class="w-full px-3 py-2 bg-[#161b22] border border-[#30363d] rounded text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary text-sm">
-                          <option value="text" <%= field.type === 'text' ? 'selected' : '' %>>Text</option>
-                          <option value="email" <%= field.type === 'email' ? 'selected' : '' %>>Email</option>
-                          <option value="textarea" <%= field.type === 'textarea' ? 'selected' : '' %>>Textarea</option>
-                          <option value="tel" <%= field.type === 'tel' ? 'selected' : '' %>>Phone</option>
-                          <option value="url" <%= field.type === 'url' ? 'selected' : '' %>>URL</option>
-                          <option value="number" <%= field.type === 'number' ? 'selected' : '' %>>Number</option>
-                        </select>
-                      </div>
-                      <div class="col-span-1 flex items-center">
-                        <label class="flex items-center space-x-2 text-sm text-gray-300">
-                          <input type="checkbox" name="fieldRequired_<%= index + 1 %>" class="rounded" <%= field.required ? 'checked' : '' %>>
-                          <span>Required</span>
-                        </label>
-                      </div>
-                      <div class="col-span-1">
-                        <button type="button" onclick="this.closest('.draggable-field').remove()" class="w-full px-3 py-2 bg-red-600 hover:bg-red-700 text-white rounded transition-colors">
-                          <i class="ti ti-trash text-lg"></i>
-                        </button>
-                      </div>
-                    </div>
+      </div>
+      <div class="bg-[#161b22] rounded-lg border border-[#30363d] p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold">Form Fields</h2>
+          <button type="button" onclick="addField()" class="bg-primary hover:bg-blue-500 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-colors text-sm">
+            <i class="ti ti-plus text-lg"></i>
+            <span>Add Field</span>
+          </button>
+        </div>
+        <div id="fieldsContainer" class="space-y-3">
+          ${form.fields.map((field, index) => `
+            <div class="bg-[#30363d] p-4 rounded-lg border border-[#30363d] draggable-field cursor-move hover:border-primary transition-colors" draggable="true" data-field-index="${index + 1}">
+              <div class="flex items-center gap-3">
+                <div class="flex-shrink-0 text-gray-400 hover:text-primary transition-colors cursor-grab active:cursor-grabbing">
+                  <i class="ti ti-grip-vertical text-xl"></i>
+                </div>
+                <div class="flex-1 grid grid-cols-12 gap-3 items-end">
+                  <div class="col-span-4">
+                    <input type="text" placeholder="Field name" name="fieldName_${index + 1}" required value="${field.name}" class="w-full px-3 py-2 bg-[#161b22] border border-[#30363d] rounded text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary text-sm">
+                  </div>
+                  <div class="col-span-4">
+                    <input type="text" placeholder="Label" name="fieldLabel_${index + 1}" required value="${field.label}" class="w-full px-3 py-2 bg-[#161b22] border border-[#30363d] rounded text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary text-sm">
+                  </div>
+                  <div class="col-span-2">
+                    <select name="fieldType_${index + 1}" class="w-full px-3 py-2 bg-[#161b22] border border-[#30363d] rounded text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary text-sm">
+                      <option value="text" ${field.type === 'text' ? 'selected' : ''}>Text</option>
+                      <option value="email" ${field.type === 'email' ? 'selected' : ''}>Email</option>
+                      <option value="textarea" ${field.type === 'textarea' ? 'selected' : ''}>Textarea</option>
+                      <option value="tel" ${field.type === 'tel' ? 'selected' : ''}>Phone</option>
+                      <option value="url" ${field.type === 'url' ? 'selected' : ''}>URL</option>
+                      <option value="number" ${field.type === 'number' ? 'selected' : ''}>Number</option>
+                    </select>
+                  </div>
+                  <div class="col-span-1 flex items-center">
+                    <label class="flex items-center space-x-2 text-sm text-gray-300">
+                      <input type="checkbox" name="fieldRequired_${index + 1}" class="rounded" ${field.required ? 'checked' : ''}>
+                      <span>Required</span>
+                    </label>
+                  </div>
+                  <div class="col-span-1">
+                    <button type="button" onclick="this.closest('.draggable-field').remove()" class="w-full px-3 py-2 bg-red-600 hover:bg-red-700 text-white rounded transition-colors">
+                      <i class="ti ti-trash text-lg"></i>
+                    </button>
                   </div>
                 </div>
-              <% }); %>
+              </div>
             </div>
-          </div>
-
-          <div class="flex justify-end space-x-3">
-            <a href="/dashboard" class="px-6 py-2 bg-[#30363d] hover:bg-[#21262c] text-gray-200 rounded-lg transition-colors">Cancel</a>
-            <button type="submit" class="px-6 py-2 bg-primary hover:bg-blue-500 text-white rounded-lg transition-colors">Update Form</button>
-          </div>
-        </form>
-      </main>
-    </div>
-  </div>
-
-  <script>
-    let fieldCount = <%= form.fields.length %>;
-
-    function addField() {
-      fieldCount++;
-      const container = document.getElementById('fieldsContainer');
-      const fieldDiv = document.createElement('div');
-      fieldDiv.className = 'bg-[#30363d] p-4 rounded-lg border border-[#30363d] draggable-field cursor-move hover:border-primary transition-colors';
-      fieldDiv.draggable = true;
-      fieldDiv.dataset.fieldIndex = fieldCount;
-      fieldDiv.innerHTML = `
-        <div class="flex items-center gap-3">
-          <div class="flex-shrink-0 text-gray-400 hover:text-primary transition-colors cursor-grab active:cursor-grabbing">
-            <i class="ti ti-grip-vertical text-xl"></i>
-          </div>
-          <div class="flex-1 grid grid-cols-12 gap-3 items-end">
-            <div class="col-span-4">
-              <input type="text" placeholder="Field name" name="fieldName_${fieldCount}" required class="w-full px-3 py-2 bg-[#161b22] border border-[#30363d] rounded text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary text-sm">
-            </div>
-            <div class="col-span-4">
-              <input type="text" placeholder="Label" name="fieldLabel_${fieldCount}" required class="w-full px-3 py-2 bg-[#161b22] border border-[#30363d] rounded text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary text-sm">
-            </div>
-            <div class="col-span-2">
-              <select name="fieldType_${fieldCount}" class="w-full px-3 py-2 bg-[#161b22] border border-[#30363d] rounded text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary text-sm">
-                <option value="text">Text</option>
-                <option value="email">Email</option>
-                <option value="textarea">Textarea</option>
-                <option value="tel">Phone</option>
-                <option value="url">URL</option>
-                <option value="number">Number</option>
-              </select>
-            </div>
-            <div class="col-span-1 flex items-center">
-              <label class="flex items-center space-x-2 text-sm text-gray-300">
-                <input type="checkbox" name="fieldRequired_${fieldCount}" class="rounded">
-                <span>Required</span>
-              </label>
-            </div>
-            <div class="col-span-1">
-              <button type="button" onclick="this.closest('.draggable-field').remove()" class="w-full px-3 py-2 bg-red-600 hover:bg-red-700 text-white rounded transition-colors">
-                <i class="ti ti-trash text-lg"></i>
-              </button>
-            </div>
-          </div>
+          `).join('')}
         </div>
-      `;
-      container.appendChild(fieldDiv);
-      setupDragAndDrop(fieldDiv);
-    }
-
-    function setupDragAndDrop(element) {
-      element.addEventListener('dragstart', function(e) {
-        this.classList.add('opacity-50', 'border-primary');
-        e.dataTransfer.effectAllowed = 'move';
-        e.dataTransfer.setData('text/html', this.outerHTML);
-        e.dataTransfer.setData('text/plain', this.dataset.fieldIndex);
-      });
-
-      element.addEventListener('dragend', function(e) {
-        this.classList.remove('opacity-50', 'border-primary');
-      });
-
-      element.addEventListener('dragover', function(e) {
-        if (e.preventDefault) {
-          e.preventDefault();
-        }
-        e.dataTransfer.dropEffect = 'move';
-        this.classList.add('border-primary', 'bg-gray-600');
-        return false;
-      });
-
-      element.addEventListener('dragenter', function(e) {
-        this.classList.add('border-primary', 'bg-gray-600');
-      });
-
-      element.addEventListener('dragleave', function(e) {
-        this.classList.remove('border-primary', 'bg-gray-600');
-      });
-
-      element.addEventListener('drop', function(e) {
-        if (e.stopPropagation) {
-          e.stopPropagation();
-        }
-
-        const draggedIndex = e.dataTransfer.getData('text/plain');
-        const draggedElement = document.querySelector(`[data-field-index="${draggedIndex}"]`);
+      </div>
+      <div class="flex justify-end space-x-3">
+        <a href="/dashboard" class="px-6 py-2 bg-[#30363d] hover:bg-[#21262c] text-gray-200 rounded-lg transition-colors">Cancel</a>
+        <button type="submit" class="px-6 py-2 bg-primary hover:bg-blue-500 text-white rounded-lg transition-colors">Update Form</button>
+      </div>
+    </form>
+    <script>
+      let fieldCount = ${form.fields.length};
+      function addField() {
+        fieldCount++;
         const container = document.getElementById('fieldsContainer');
-        const allFields = Array.from(container.querySelectorAll('.draggable-field'));
-        const targetIndex = allFields.indexOf(this);
-
-        if (draggedElement !== this) {
-          if (allFields.indexOf(draggedElement) < targetIndex) {
-            container.insertBefore(draggedElement, this.nextSibling);
-          } else {
-            container.insertBefore(draggedElement, this);
-          }
-        }
-
-        this.classList.remove('border-primary', 'bg-gray-600');
-        return false;
-      });
-    }
-
-    // Setup drag and drop for existing fields and container
-    document.addEventListener('DOMContentLoaded', function() {
-      const container = document.getElementById('fieldsContainer');
-      const existingFields = container.querySelectorAll('.draggable-field');
-      existingFields.forEach(field => {
-        setupDragAndDrop(field);
-      });
-
-      container.addEventListener('dragover', function(e) {
-        if (e.preventDefault) {
-          e.preventDefault();
-        }
-        e.dataTransfer.dropEffect = 'move';
-        return false;
-      });
-    });
-
-    async function updateForm(event) {
-      event.preventDefault();
-      const formData = new FormData(event.target);
-      
-      // Get fields in their current order (after drag and drop)
-      const container = document.getElementById('fieldsContainer');
-      const fieldElements = container.querySelectorAll('.draggable-field');
-      const fields = [];
-      
-      fieldElements.forEach((fieldElement, index) => {
-        const fieldIndex = fieldElement.dataset.fieldIndex;
-        const name = formData.get(`fieldName_${fieldIndex}`);
-        if (name) {
-          fields.push({
-            name: name,
-            label: formData.get(`fieldLabel_${fieldIndex}`),
-            type: formData.get(`fieldType_${fieldIndex}`) || 'text',
-            required: formData.get(`fieldRequired_${fieldIndex}`) === 'on',
-            order: index
-          });
-        }
-      });
-
-      const data = {
-        name: formData.get('name'),
-        description: formData.get('description'),
-        recipientEmail: formData.get('recipientEmail'),
-        theme: formData.get('theme') || 'dark',
-        website: formData.get('website') || '',
-        fields: fields
-      };
-
-      try {
-        const response = await fetch('/api/form/<%= form._id %>', {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(data)
-        });
-
-        const result = await response.json();
-        if (result.success) {
-          window.location.href = '/dashboard';
-        } else {
-          alert('Error: ' + (result.error || 'Failed to update form'));
-        }
-      } catch (error) {
-        alert('Error: ' + error.message);
+        const fieldDiv = document.createElement('div');
+        fieldDiv.className = 'bg-[#30363d] p-4 rounded-lg border border-[#30363d] draggable-field cursor-move hover:border-primary transition-colors';
+        fieldDiv.draggable = true;
+        fieldDiv.dataset.fieldIndex = fieldCount;
+        fieldDiv.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="flex-shrink-0 text-gray-400 hover:text-primary transition-colors cursor-grab active:cursor-grabbing">
+              <i class="ti ti-grip-vertical text-xl"></i>
+            </div>
+            <div class="flex-1 grid grid-cols-12 gap-3 items-end">
+              <div class="col-span-4">
+                <input type="text" placeholder="Field name" name="fieldName_${fieldCount}" required class="w-full px-3 py-2 bg-[#161b22] border border-[#30363d] rounded text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary text-sm">
+              </div>
+              <div class="col-span-4">
+                <input type="text" placeholder="Label" name="fieldLabel_${fieldCount}" required class="w-full px-3 py-2 bg-[#161b22] border border-[#30363d] rounded text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary text-sm">
+              </div>
+              <div class="col-span-2">
+                <select name="fieldType_${fieldCount}" class="w-full px-3 py-2 bg-[#161b22] border border-[#30363d] rounded text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary text-sm">
+                  <option value="text">Text</option>
+                  <option value="email">Email</option>
+                  <option value="textarea">Textarea</option>
+                  <option value="tel">Phone</option>
+                  <option value="url">URL</option>
+                  <option value="number">Number</option>
+                </select>
+              </div>
+              <div class="col-span-1 flex items-center">
+                <label class="flex items-center space-x-2 text-sm text-gray-300">
+                  <input type="checkbox" name="fieldRequired_${fieldCount}" class="rounded">
+                  <span>Required</span>
+                </label>
+              </div>
+              <div class="col-span-1">
+                <button type="button" onclick="this.closest('.draggable-field').remove()" class="w-full px-3 py-2 bg-red-600 hover:bg-red-700 text-white rounded transition-colors">
+                  <i class="ti ti-trash text-lg"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(fieldDiv);
+        setupDragAndDrop(fieldDiv);
       }
-    }
-  </script>
-</body>
-</html>
+      function setupDragAndDrop(element) {
+        element.addEventListener('dragstart', function(e) {
+          this.classList.add('opacity-50', 'border-primary');
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/html', this.outerHTML);
+          e.dataTransfer.setData('text/plain', this.dataset.fieldIndex);
+        });
+        element.addEventListener('dragend', function(e) {
+          this.classList.remove('opacity-50', 'border-primary');
+        });
+        element.addEventListener('dragover', function(e) {
+          if (e.preventDefault) {
+            e.preventDefault();
+          }
+          e.dataTransfer.dropEffect = 'move';
+          this.classList.add('border-primary', 'bg-gray-600');
+          return false;
+        });
+        element.addEventListener('dragenter', function(e) {
+          this.classList.add('border-primary', 'bg-gray-600');
+        });
+        element.addEventListener('dragleave', function(e) {
+          this.classList.remove('border-primary', 'bg-gray-600');
+        });
+        element.addEventListener('drop', function(e) {
+          if (e.stopPropagation) {
+            e.stopPropagation();
+          }
+          const draggedIndex = e.dataTransfer.getData('text/plain');
+          const draggedElement = document.querySelector(`[data-field-index="${draggedIndex}"]`);
+          const container = document.getElementById('fieldsContainer');
+          const allFields = Array.from(container.querySelectorAll('.draggable-field'));
+          const targetIndex = allFields.indexOf(this);
+          if (draggedElement !== this) {
+            if (allFields.indexOf(draggedElement) < targetIndex) {
+              container.insertBefore(draggedElement, this.nextSibling);
+            } else {
+              container.insertBefore(draggedElement, this);
+            }
+          }
+          this.classList.remove('border-primary', 'bg-gray-600');
+          return false;
+        });
+      }
+      document.addEventListener('DOMContentLoaded', function() {
+        const container = document.getElementById('fieldsContainer');
+        const existingFields = container.querySelectorAll('.draggable-field');
+        existingFields.forEach(field => {
+          setupDragAndDrop(field);
+        });
+        container.addEventListener('dragover', function(e) {
+          if (e.preventDefault) {
+            e.preventDefault();
+          }
+          e.dataTransfer.dropEffect = 'move';
+          return false;
+        });
+      });
+      async function updateForm(event) {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const container = document.getElementById('fieldsContainer');
+        const fieldElements = container.querySelectorAll('.draggable-field');
+        const fields = [];
+        fieldElements.forEach((fieldElement, index) => {
+          const fieldIndex = fieldElement.dataset.fieldIndex;
+          const name = formData.get(`fieldName_${fieldIndex}`);
+          if (name) {
+            fields.push({
+              name: name,
+              label: formData.get(`fieldLabel_${fieldIndex}`),
+              type: formData.get(`fieldType_${fieldIndex}`) || 'text',
+              required: formData.get(`fieldRequired_${fieldIndex}`) === 'on',
+              order: index
+            });
+          }
+        });
+        const data = {
+          name: formData.get('name'),
+          description: formData.get('description'),
+          recipientEmail: formData.get('recipientEmail'),
+          theme: formData.get('theme') || 'dark',
+          website: formData.get('website') || '',
+          fields: fields
+        };
+        try {
+          const response = await fetch(`/api/form/${form._id}`, {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+          });
+          const result = await response.json();
+          if (result.success) {
+            window.location.href = '/dashboard';
+          } else {
+            alert('Error: ' + (result.error || 'Failed to update form'));
+          }
+        } catch (error) {
+          alert('Error: ' + error.message);
+        }
+      }
+    </script>
+  `
+}) %>
 

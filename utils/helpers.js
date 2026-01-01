@@ -49,6 +49,16 @@ module.exports = {
   generateFormId,
   sanitizeInput,
   formatDate,
-  getClientIP
+  getClientIP,
+  ensureAuthenticated: function ensureAuthenticated(req, res, next) {
+    if (req.isAuthenticated()) {
+      return next();
+    }
+    // If API route, send JSON, else redirect
+    if (req.originalUrl.startsWith('/api/')) {
+      return res.status(401).json({ error: 'Unauthorized' });
+    }
+    res.redirect('/login');
+  }
 };
 

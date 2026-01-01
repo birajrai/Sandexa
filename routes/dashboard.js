@@ -3,13 +3,8 @@ const router = express.Router();
 const Form = require('../models/Form');
 const Submission = require('../models/Submission');
 
-// Middleware to ensure user is authenticated
-function ensureAuthenticated(req, res, next) {
-  if (req.isAuthenticated()) {
-    return next();
-  }
-  res.redirect('/login');
-}
+
+const { ensureAuthenticated } = require('../utils/helpers');
 
 // Dashboard home
 router.get('/', ensureAuthenticated, async (req, res) => {

@@ -15,13 +15,8 @@ router.options('*', (req, res) => {
   res.sendStatus(200);
 });
 
-// Middleware to ensure user is authenticated
-function ensureAuthenticated(req, res, next) {
-  if (req.isAuthenticated()) {
-    return next();
-  }
-  res.status(401).json({ error: 'Unauthorized' });
-}
+
+const { ensureAuthenticated } = require('../../utils/helpers');
 
 // Create a new form
 router.post('/create', ensureAuthenticated, async (req, res) => {
