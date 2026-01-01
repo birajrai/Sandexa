@@ -1,0 +1,12 @@
+# robots.txt for Sandexa
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /auth/
+Disallow: /dashboard/
+
+# Sitemap
+Sitemap: https://sandexa.calypsostudio.tech/sitemap.xml
+
+# Crawl-delay
+Crawl-delay: 1

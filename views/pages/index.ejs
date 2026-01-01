@@ -1,4 +1,33 @@
-<%- include('../partials/header', { title: 'Sandexa - Beautiful Contact Forms' }) %>
+<%- include('../partials/header', { title: 'Sandexa - Beautiful Contact Forms' ,
+  description: 'Create beautiful contact forms without SMTP. Build forms, get embed codes, and receive submissions via email. No server configuration needed.'
+  , canonicalPath: '/' }) %>
+
+  <!-- Structured Data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Sandexa",
+    "url": "https://sandexa.calypsostudio.tech",
+    "description": "Create beautiful contact forms without SMTP. Build forms, get embed codes, and receive submissions via email.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "GitHub Authentication",
+      "Dynamic Form Builder",
+      "Simple Embedding",
+      "Instant Email Notifications",
+      "Modern UI",
+      "Form Analytics"
+    ],
+    "screenshot": "https://sandexa.calypsostudio.tech/images/android-chrome-512x512.png"
+  }
+  </script>
 
   <div class="relative overflow-hidden">
     <!-- Decorative background elements -->
