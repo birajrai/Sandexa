@@ -65,6 +65,17 @@
           </div>
 
           <div class="md:col-span-2">
+            <label for="discordWebhook"
+              class="block text-xs font-bold text-text-secondary uppercase tracking-widest mb-3">Discord Webhook URL
+              (Optional)</label>
+            <input type="url" id="discordWebhook" name="discordWebhook"
+              placeholder="https://discord.com/api/webhooks/..."
+              class="w-full px-5 py-3.5 bg-bg-primary border border-border-color rounded-2xl text-white placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all">
+            <p class="text-[10px] text-text-muted mt-2 font-medium">Get instant notifications in your Discord channel
+              when someone submits the form.</p>
+          </div>
+
+          <div class="md:col-span-2">
             <label for="formDescription"
               class="block text-xs font-bold text-text-secondary uppercase tracking-widest mb-3">Internal Note</label>
             <textarea id="formDescription" name="description" placeholder="Notes for your team..."
@@ -229,6 +240,7 @@
         recipientEmail: formData.get('recipientEmail'),
         theme: formData.get('theme') || 'dark',
         website: formData.get('website') || '',
+        discordWebhook: formData.get('discordWebhook') || '',
         fields: fields
       };
 

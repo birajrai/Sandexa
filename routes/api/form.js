@@ -21,7 +21,7 @@ const { ensureAuthenticated } = require('../../utils/helpers');
 // Create a new form
 router.post('/create', ensureAuthenticated, async (req, res) => {
   try {
-    const { name, description, fields, recipientEmail } = req.body;
+    const { name, description, fields, recipientEmail, discordWebhook } = req.body;
 
     if (!name || !fields || !Array.isArray(fields) || fields.length === 0 || !recipientEmail) {
       return res.status(400).json({ error: 'Missing required fields' });
@@ -48,6 +48,7 @@ router.post('/create', ensureAuthenticated, async (req, res) => {
       })),
       recipientEmail,
       theme: req.body.theme || 'dark',
+      discordWebhook: discordWebhook || '',
       formId
     });
 
@@ -71,7 +72,7 @@ router.post('/create', ensureAuthenticated, async (req, res) => {
 // Update a form
 router.put('/:formId', ensureAuthenticated, async (req, res) => {
   try {
-    const { name, description, fields, recipientEmail } = req.body;
+    const { name, description, fields, recipientEmail, discordWebhook } = req.body;
 
     const form = await Form.findOne({
       _id: req.params.formId,
@@ -90,6 +91,7 @@ router.put('/:formId', ensureAuthenticated, async (req, res) => {
     form.description = description || '';
     form.recipientEmail = recipientEmail;
     form.theme = req.body.theme || 'dark';
+    form.discordWebhook = discordWebhook || '';
     form.fields = fields.map((field, index) => ({
       name: field.name,
       type: field.type || 'text',
@@ -130,7 +132,7 @@ router.delete('/:formId', ensureAuthenticated, async (req, res) => {
 
     // Delete all submissions for this form
     await Submission.deleteMany({ form: form._id });
-    
+
     // Delete the form
     await Form.deleteOne({ _id: form._id });
 
@@ -207,7 +209,7 @@ router.post('/submit/:formId', async (req, res) => {
       let emailBody = `<h2>New Submission for "${form.name}"</h2>`;
       emailBody += `<p><strong>Submitted:</strong> ${new Date().toLocaleString()}</p>`;
       emailBody += `<hr>`;
-      
+
       for (const field of form.fields) {
         const value = submissionData.get(field.name) || '';
         emailBody += `<p><strong>${field.label}:</strong> ${value}</p>`;
@@ -227,6 +229,33 @@ router.post('/submit/:formId', async (req, res) => {
       // Don't fail the submission if email fails
     }
 
+    // Send Discord notification
+    if (form.discordWebhook && form.discordWebhook.trim() !== '') {
+      try {
+        const embeds = [{
+          title: `New Submission: ${form.name}`,
+          color: 0x58a6ff,
+          fields: form.fields.map(field => ({
+            name: field.label,
+            value: String(submissionData.get(field.name) || 'N/A').substring(0, 1024),
+            inline: false
+          })),
+          footer: {
+            text: `IP: ${submission.ipAddress} | Sandexa Form Service`
+          },
+          timestamp: new Date().toISOString()
+        }];
+
+        await fetch(form.discordWebhook, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ embeds })
+        });
+      } catch (discordError) {
+        console.error('Discord webhook error:', discordError);
+      }
+    }
+
     res.json({ success: true, message: 'Form submitted successfully' });
   } catch (error) {
     console.error('Form submission error:', error);
@@ -240,9 +269,9 @@ router.get('/embed/:formId', async (req, res) => {
     const form = await Form.findOne({ formId: req.params.formId }).lean();
 
     if (!form) {
-      return res.status(404).json({ 
+      return res.status(404).json({
         success: false,
-        error: 'Form not found' 
+        error: 'Form not found'
       });
     }
 
@@ -276,9 +305,9 @@ router.get('/embed/:formId', async (req, res) => {
   } catch (error) {
     console.error('Form fetch error:', error);
     res.setHeader('Access-Control-Allow-Origin', '*');
-    res.status(500).json({ 
+    res.status(500).json({
       success: false,
-      error: 'Failed to fetch form' 
+      error: 'Failed to fetch form'
     });
   }
 });

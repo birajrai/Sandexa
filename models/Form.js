@@ -66,6 +66,11 @@ const formSchema = new mongoose.Schema({
     type: Boolean,
     default: true
   },
+  discordWebhook: {
+    type: String,
+    default: '',
+    trim: true
+  },
   createdAt: {
     type: Date,
     default: Date.now
