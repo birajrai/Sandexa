@@ -27,6 +27,10 @@ const userSchema = new mongoose.Schema({
     type: Date,
     default: null
   },
+  lastVerificationRequest: {
+    type: Date,
+    default: null
+  },
   verificationToken: {
     type: String,
     default: ''
