@@ -1,0 +1,97 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title : 'Sandexa - Create Contact Forms Without SMTP' %></title>
+  
+  <!-- SEO -->
+  <meta name="description" content="<%= typeof description !== 'undefined' ? description : 'Build beautiful forms, get embed codes, and receive submissions via email. No server configuration needed.' %>">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            primary: '#58a6ff',
+            accent: '#238636',
+            'accent-hover': '#2ea043',
+            'bg-primary': '#0d1117',
+            'bg-secondary': '#161b22',
+            'bg-tertiary': '#21262d',
+            'border-color': '#30363d',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/main.css">
+  <% if (typeof dashboard !== 'undefined' && dashboard) { %>
+    <link rel="stylesheet" href="/css/dashboard.css">
+  <% } %>
+
+  <style>
+    :root {
+      --primary: #58a6ff;
+      --accent: #238636;
+      --accent-hover: #2ea043;
+      --bg-primary: #0d1117;
+      --bg-secondary: #161b22;
+      --bg-tertiary: #21262d;
+      --border-color: #30363d;
+      --text-primary: #c9d1d9;
+      --text-secondary: #8b949e;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    .glass {
+      background: rgba(22, 27, 34, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(48, 54, 61, 0.5);
+    }
+
+    .premium-gradient {
+      background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+    }
+
+    .hero-gradient {
+      background: radial-gradient(circle at 50% 50%, rgba(88, 166, 255, 0.1) 0%, transparent 50%);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+  </style>
+</head>

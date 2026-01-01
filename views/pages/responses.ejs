@@ -1,108 +1,171 @@
-<!DOCTYPE html>
-<html lang="en" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Responses - Sandexa</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            primary: '#58a6ff',
-          }
-        }
-      }
-    }
-  </script>
-</head>
-<body class="bg-[#0d1117] text-gray-100">
-  <div class="flex h-screen overflow-hidden">
-    <!-- Sidebar -->
-    <%- include('../partials/sidebar', { user, activePage: 'responses' }) %>
+<%- include('../partials/dashboard-header', { user, currentPage: 'responses' , pageTitle: 'All Responses' ,
+  pageDescription: 'View all form submissions across all your forms' }) %>
 
-    <!-- Main Content -->
-    <div class="flex-1 flex flex-col overflow-hidden">
-      <header class="bg-[#161b22] border-b border-[#30363d] px-6 py-4">
-        <div class="flex items-center justify-between">
-          <div>
-            <h1 class="text-2xl font-bold">All Responses</h1>
-            <p class="text-sm text-gray-400 mt-1">View all form submissions across all your forms</p>
-          </div>
-        </div>
-      </header>
-
-      <main class="flex-1 overflow-y-auto p-6">
-        <% if (submissions && submissions.length > 0) { %>
-          <div class="bg-[#161b22] rounded-lg border border-[#30363d] overflow-hidden">
-            <div class="overflow-x-auto">
-              <table class="w-full">
-                <thead class="bg-[#30363d]">
-                  <tr>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Form</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Date</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Data</th>
-                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-300 uppercase tracking-wider">Actions</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-[#30363d]">
-                  <% submissions.forEach(submission => { %>
-                    <tr class="hover:bg-[#21262c] transition-colors">
-                      <td class="px-6 py-4">
-                        <div class="text-sm font-medium text-gray-100">
-                          <%= submission.form ? submission.form.name : 'Unknown Form' %>
-                        </div>
-                        <div class="text-xs text-gray-400 mt-1">
-                          <%= submission.form ? submission.form.formId : '' %>
-                        </div>
-                      </td>
-                      <td class="px-6 py-4 text-sm text-gray-400 whitespace-nowrap">
-                        <%= new Date(submission.createdAt).toLocaleString() %>
-                      </td>
-                      <td class="px-6 py-4">
-                        <div class="text-sm text-gray-300 max-w-md">
-                          <% const dataKeys = Object.keys(submission.data || {}); %>
-                          <% if (dataKeys.length > 0) { %>
-                            <% dataKeys.slice(0, 3).forEach(key => { %>
-                              <div class="mb-1">
-                                <span class="text-gray-400"><%= key %>:</span>
-                                <span class="ml-2"><%= String(submission.data[key]).substring(0, 50) %><%= String(submission.data[key]).length > 50 ? '...' : '' %></span>
-                              </div>
-                            <% }); %>
-                            <% if (dataKeys.length > 3) { %>
-                              <div class="text-xs text-gray-500">+<%= dataKeys.length - 3 %> more fields</div>
-                            <% } %>
-                          <% } else { %>
-                            <span class="text-gray-500">No data</span>
+  <% if (submissions && submissions.length> 0) { %>
+    <div class="bg-bg-secondary rounded-[32px] border border-border-color overflow-hidden shadow-2xl shadow-black/20">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-bg-tertiary/30">
+              <th
+                class="px-8 py-4 text-xs font-bold text-text-secondary uppercase tracking-widest border-b border-border-color">
+                Form Identity</th>
+              <th
+                class="px-8 py-4 text-xs font-bold text-text-secondary uppercase tracking-widest border-b border-border-color">
+                Submitted</th>
+              <th
+                class="px-8 py-4 text-xs font-bold text-text-secondary uppercase tracking-widest border-b border-border-color">
+                Data Preview</th>
+              <th
+                class="px-8 py-4 text-xs font-bold text-text-secondary uppercase tracking-widest border-b border-border-color text-right">
+                Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border-color/50">
+            <% submissions.forEach(submission=> { %>
+              <tr class="hover:bg-primary/5 transition-colors group">
+                <td class="px-8 py-6">
+                  <div class="flex items-center space-x-3">
+                    <div
+                      class="w-10 h-10 rounded-xl bg-bg-tertiary flex items-center justify-center text-primary border border-border-color shadow-inner">
+                      <i class="ti ti-forms text-lg"></i>
+                    </div>
+                    <div>
+                      <div class="text-sm font-bold text-white group-hover:text-primary transition-colors">
+                        <%= submission.form ? submission.form.name : 'Unknown Form' %>
+                      </div>
+                      <div class="text-[10px] text-text-muted mt-0.5 font-mono uppercase tracking-tighter">
+                        ID: <%= submission.form ? submission.form.formId : 'N/A' %>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-8 py-6">
+                  <div class="flex flex-col">
+                    <span class="text-sm text-text-primary font-medium">
+                      <%= new Date(submission.createdAt).toLocaleDateString() %>
+                    </span>
+                    <span class="text-[10px] text-text-muted font-mono">
+                      <%= new Date(submission.createdAt).toLocaleTimeString() %>
+                    </span>
+                  </div>
+                </td>
+                <td class="px-8 py-6">
+                  <div class="grid grid-cols-1 gap-1 max-w-lg">
+                    <% Object.entries(submission.data || {}).slice(0, 2).forEach(([key, value])=> { %>
+                      <div class="flex items-baseline space-x-2 text-xs">
+                        <span class="text-text-muted font-bold whitespace-nowrap uppercase tracking-tighter">
+                          <%= key %>:
+                        </span>
+                        <span class="text-text-primary truncate">
+                          <%= String(value).substring(0, 30) %>
+                            <%= String(value).length> 30 ? '...' : '' %>
+                        </span>
+                      </div>
+                      <% }) %>
+                        <% if (Object.keys(submission.data || {}).length> 2) { %>
+                          <span class="text-[10px] text-primary/60 font-bold mt-1 uppercase tracking-widest">+ <%=
+                              Object.keys(submission.data || {}).length - 2 %> more fields</span>
                           <% } %>
-                        </div>
-                      </td>
-                      <td class="px-6 py-4 text-right text-sm font-medium">
-                        <% if (submission.form) { %>
-                          <a href="/dashboard/form/<%= submission.form._id %>" class="text-primary hover:text-blue-400 transition-colors">
-                            <i class="ti ti-eye"></i>
-                          </a>
-                        <% } %>
-                      </td>
-                    </tr>
-                  <% }); %>
-                </tbody>
-              </table>
+                  </div>
+                </td>
+                <td class="px-8 py-6 text-right">
+                  <div class="flex items-center justify-end space-x-2">
+                    <button onclick='openSubmissionModal(<%- JSON.stringify(submission) %>)'
+                      class="p-2.5 bg-bg-tertiary hover:bg-primary/20 hover:text-primary rounded-xl transition-all shadow-sm border border-border-color/50 group/btn"
+                      title="View Full Response">
+                      <i class="ti ti-maximize group-hover:scale-110 transition-transform"></i>
+                    </button>
+                    <% if (submission.form) { %>
+                      <a href="/dashboard/form/<%= submission.form._id %>"
+                        class="p-2.5 bg-bg-tertiary hover:bg-accent/20 hover:text-accent rounded-xl transition-all shadow-sm border border-border-color/50"
+                        title="View Context">
+                        <i class="ti ti-external-link"></i>
+                      </a>
+                      <% } %>
+                  </div>
+                </td>
+              </tr>
+              <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <% } else { %>
+      <div
+        class="p-24 text-center flex flex-col items-center justify-center bg-bg-secondary rounded-[48px] border-2 border-border-color border-dashed mb-10">
+        <div class="w-24 h-24 rounded-full bg-bg-tertiary flex items-center justify-center mb-8 shadow-inner">
+          <i class="ti ti-inbox text-5xl text-text-muted"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-white mb-3">No activity detected</h3>
+        <p class="text-text-secondary max-w-sm text-lg leading-relaxed">As soon as your users submit forms, their data
+          will appear here in real-time.</p>
+      </div>
+      <% } %>
+
+        <!-- Full Response Modal -->
+        <div id="submissionModal" class="fixed inset-0 z-50 hidden overflow-y-auto px-4 py-6 sm:px-0">
+          <div class="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity" onclick="closeSubmissionModal()">
+          </div>
+
+          <div
+            class="relative mx-auto max-w-2xl bg-bg-secondary rounded-[32px] border border-border-color shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+            <div class="p-8 border-b border-border-color flex items-center justify-between">
+              <div>
+                <h3 class="text-xl font-bold" id="modalFormName">Response Details</h3>
+                <p class="text-xs text-text-muted mt-1 uppercase tracking-widest font-bold" id="modalTimestamp"></p>
+              </div>
+              <button onclick="closeSubmissionModal()" class="p-2 hover:bg-bg-tertiary rounded-xl transition-colors">
+                <i class="ti ti-x text-xl"></i>
+              </button>
+            </div>
+
+            <div class="p-8">
+              <div class="space-y-6" id="modalContent">
+                <!-- Content injected by JS -->
+              </div>
+            </div>
+
+            <div class="p-8 border-t border-border-color flex justify-end">
+              <button onclick="closeSubmissionModal()"
+                class="px-8 py-3 bg-bg-tertiary text-text-primary rounded-xl font-bold hover:bg-border-color transition-all">
+                Close Inspector
+              </button>
             </div>
           </div>
-        <% } else { %>
-          <div class="bg-[#161b22] rounded-lg border border-[#30363d] p-12 text-center">
-            <i class="ti ti-inbox text-6xl text-gray-600 mb-4"></i>
-            <h3 class="text-lg font-medium text-gray-300 mb-2">No responses yet</h3>
-            <p class="text-gray-400">Form submissions will appear here once you start receiving them</p>
-          </div>
-        <% } %>
-      </main>
-    </div>
-  </div>
-</body>
-</html>
+        </div>
 
+        <script>
+          function openSubmissionModal(submission) {
+            const modal = document.getElementById('submissionModal');
+            const modalFormName = document.getElementById('modalFormName');
+            const modalTimestamp = document.getElementById('modalTimestamp');
+            const modalContent = document.getElementById('modalContent');
+
+            modalFormName.textContent = submission.form ? submission.form.name : 'Response Details';
+            modalTimestamp.textContent = new Date(submission.createdAt).toLocaleString();
+
+            let contentHtml = '';
+            Object.entries(submission.data || {}).forEach(([key, value]) => {
+              contentHtml += `
+      <div class="bg-bg-primary/50 p-5 rounded-2xl border border-border-color/50">
+        <label class="block text-[10px] font-extrabold text-text-muted uppercase tracking-[0.2em] mb-2">${key}</label>
+        <div class="text-text-primary break-words font-medium leading-relaxed">${String(value)}</div>
+      </div>
+    `;
+            });
+
+            modalContent.innerHTML = contentHtml || '<p class="text-text-muted italic text-center py-10">No data attachment found.</p>';
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+          }
+
+          function closeSubmissionModal() {
+            const modal = document.getElementById('submissionModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+          }
+        </script>
+
+        <%- include('../partials/dashboard-footer') %>

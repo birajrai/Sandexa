@@ -1,50 +1,32 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= title || 'Sandexa' %></title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-  <link rel="stylesheet" href="/css/main.css">
-  <% if (typeof dashboard !== 'undefined' && dashboard) { %>
-    <link rel="stylesheet" href="/css/dashboard.css">
-  <% } %>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            primary: '#58a6ff',
-            secondary: '#161b22',
-          }
-        }
-      }
-    }
-  </script>
-</head>
-<body>
-  <header class="header">
-    <div class="container">
-      <div class="header-content">
-        <a href="/" class="logo">
-          <i class="ti ti-forms"></i>
-          <span>Sandexa</span>
-        </a>
-        <nav class="nav">
-          <% if (user) { %>
-            <a href="/dashboard" class="nav-link">Dashboard</a>
-            <a href="/auth/logout" class="nav-link">Logout</a>
-            <% if (user.avatar) { %>
-              <img src="<%= user.avatar %>" alt="<%= user.displayName %>" class="avatar">
-            <% } %>
-          <% } else { %>
-            <a href="/login" class="nav-link">Login</a>
-          <% } %>
-        </nav>
-      </div>
-    </div>
-  </header>
-  <main class="main-content">
+<%- include('head') %>
 
+  <body class="bg-bg-primary text-text-primary min-h-screen flex flex-col">
+    <header class="header glass sticky top-0 z-50">
+      <div class="container mx-auto px-4 py-4">
+        <div class="flex items-center justify-between">
+          <a href="/" class="flex items-center space-x-2 text-xl font-bold hover:text-primary transition-colors">
+            <i class="ti ti-forms text-primary text-2xl"></i>
+            <span>Sandexa</span>
+          </a>
+          <nav class="flex items-center space-x-6">
+            <a href="/" class="text-text-secondary hover:text-text-primary transition-colors">Home</a>
+            <% if (typeof user !=='undefined' && user) { %>
+              <a href="/dashboard" class="text-text-secondary hover:text-text-primary transition-colors">Dashboard</a>
+              <div class="h-6 w-px bg-border-color"></div>
+              <div class="flex items-center space-x-3">
+                <% if (user.avatar) { %>
+                  <img src="<%= user.avatar %>" alt="<%= user.displayName %>"
+                    class="w-8 h-8 rounded-full border border-border-color">
+                  <% } %>
+                    <a href="/auth/logout"
+                      class="text-sm text-text-secondary hover:text-text-primary transition-colors">Logout</a>
+              </div>
+              <% } else { %>
+                <a href="/login"
+                  class="bg-primary hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">Login</a>
+                <% } %>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main class="flex-grow">

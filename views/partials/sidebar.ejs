@@ -1,46 +1,63 @@
-<% /* Sidebar component for dashboard pages */ %>
-<aside class="w-64 bg-[#161b22] border-r border-[#30363d] flex flex-col">
-  <div class="p-6 border-b border-[#30363d]">
-    <a href="/" class="flex items-center space-x-2">
-      <i class="ti ti-forms text-2xl text-primary"></i>
-      <span class="text-xl font-bold">Sandexa</span>
+<aside class="w-64 bg-bg-secondary border-r border-border-color flex flex-col z-20">
+  <!-- Logo -->
+  <div class="p-6 border-b border-border-color">
+    <a href="/" class="flex items-center space-x-2 group">
+      <i class="ti ti-forms text-2xl text-primary group-hover:scale-110 transition-transform"></i>
+      <span class="text-xl font-bold tracking-tight">Sandexa</span>
     </a>
   </div>
-  <nav class="flex-1 p-4 space-y-2">
-    <a href="/dashboard" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-[#30363d] transition-colors text-gray-300 <%= (activePage === 'dashboard') ? 'bg-[#30363d] text-accent' : '' %>">
-      <i class="ti ti-layout-dashboard"></i>
+
+  <!-- Navigation -->
+  <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+    <a href="/dashboard"
+      class="flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 <%= typeof currentPage !== 'undefined' && currentPage === 'dashboard' ? 'bg-primary/10 text-primary font-medium shadow-sm' : 'text-text-secondary hover:bg-bg-tertiary hover:text-text-primary' %>">
+      <i class="ti ti-layout-dashboard text-lg"></i>
       <span>Dashboard</span>
     </a>
-    <a href="/dashboard/responses" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-[#30363d] transition-colors text-gray-300 <%= (activePage === 'responses') ? 'bg-[#30363d] text-accent' : '' %>">
-      <i class="ti ti-mail"></i>
+    <a href="/dashboard/responses"
+      class="flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 <%= typeof currentPage !== 'undefined' && currentPage === 'responses' ? 'bg-primary/10 text-primary font-medium shadow-sm' : 'text-text-secondary hover:bg-bg-tertiary hover:text-text-primary' %>">
+      <i class="ti ti-mail text-lg"></i>
       <span>Responses</span>
     </a>
-    <a href="/dashboard/settings" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-[#30363d] transition-colors text-gray-300 <%= (activePage === 'settings') ? 'bg-[#30363d] text-accent' : '' %>">
-      <i class="ti ti-settings"></i>
+    <a href="/dashboard/settings"
+      class="flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 <%= typeof currentPage !== 'undefined' && currentPage === 'settings' ? 'bg-primary/10 text-primary font-medium shadow-sm' : 'text-text-secondary hover:bg-bg-tertiary hover:text-text-primary' %>">
+      <i class="ti ti-settings text-lg"></i>
       <span>Settings</span>
     </a>
-    <a href="/" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-[#30363d] transition-colors text-gray-300">
-      <i class="ti ti-home"></i>
-      <span>Home</span>
+    <div class="pt-4 pb-2 px-4">
+      <span class="text-[10px] font-bold uppercase tracking-widest text-text-muted">General</span>
+    </div>
+    <a href="/"
+      class="flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 text-text-secondary hover:bg-bg-tertiary hover:text-text-primary">
+      <i class="ti ti-home text-lg"></i>
+      <span>Main Site</span>
     </a>
   </nav>
-  <div class="p-4 border-t border-[#30363d]">
-    <div class="flex items-center space-x-3">
-      <% if (user && user.avatar) { %>
-        <img src="<%= user.avatar %>" alt="<%= user.displayName %>" class="w-10 h-10 rounded-full border border-[#30363d]">
-      <% } else { %>
-        <div class="w-10 h-10 rounded-full bg-[#30363d] flex items-center justify-center">
-          <i class="ti ti-user text-gray-400"></i>
-        </div>
-      <% } %>
-      <div class="flex-1 min-w-0">
-        <p class="text-sm font-medium text-gray-200 truncate"><%= user ? user.displayName : 'Guest' %></p>
-        <p class="text-xs text-gray-400 truncate"><%= user ? user.username : '' %></p>
-      </div>
+
+  <!-- User Section -->
+  <div class="p-4 border-t border-border-color bg-bg-secondary/50">
+    <div class="flex items-center space-x-3 p-2">
+      <% if (typeof user !=='undefined' && user && user.avatar) { %>
+        <img src="<%= user.avatar %>" alt="<%= user.displayName %>"
+          class="w-10 h-10 rounded-xl border border-border-color shadow-sm">
+        <% } else { %>
+          <div class="w-10 h-10 rounded-xl bg-bg-tertiary flex items-center justify-center border border-border-color">
+            <i class="ti ti-user text-text-secondary"></i>
+          </div>
+          <% } %>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-semibold text-text-primary truncate">
+                <%= typeof user !=='undefined' && user ? user.displayName : 'Guest' %>
+              </p>
+              <p class="text-xs text-text-secondary truncate">@<%= typeof user !=='undefined' && user ? user.username
+                  : 'guest' %>
+              </p>
+            </div>
     </div>
-    <a href="/auth/logout" class="mt-3 flex items-center space-x-2 text-sm text-gray-400 hover:text-gray-200 transition-colors">
+    <a href="/auth/logout"
+      class="mt-3 flex items-center justify-center space-x-2 w-full py-2 bg-bg-tertiary hover:bg-red-500/10 hover:text-red-400 text-sm font-medium rounded-lg text-text-secondary transition-all">
       <i class="ti ti-logout"></i>
-      <span>Logout</span>
+      <span>Sign Out</span>
     </a>
   </div>
 </aside>

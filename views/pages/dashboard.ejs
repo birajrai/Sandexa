@@ -1,105 +1,171 @@
-<%
-  const stats = {
-    totalForms: forms ? forms.length : 0,
-    totalSubmissions: forms ? forms.reduce((sum, form) => sum + (form.submissionCount || 0), 0) : 0
+<% const stats={ totalForms: typeof forms !=='undefined' && forms ? forms.length : 0, totalSubmissions: typeof forms
+  !=='undefined' && forms ? forms.reduce((sum, form)=> sum + (form.submissionCount || 0), 0) : 0
   };
-%>
-<%- include('../partials/dashboard-layout', {
-  user,
-  currentPage: 'dashboard',
-  pageTitle: 'Dashboard',
-  pageDescription: 'Manage your contact forms and view submissions',
-  showCreateButton: typeof canCreateForm !== 'undefined' && canCreateForm,
-  body: `
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-      <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-sm text-gray-400 mb-1">Total Forms</p>
-            <p class="text-3xl font-bold text-gray-100">${stats.totalForms}</p>
-          </div>
-          <div class="bg-blue-500 bg-opacity-20 p-3 rounded-lg">
-            <i class="ti ti-forms text-2xl text-accent"></i>
+  %>
+  <%- include('../partials/dashboard-header', { user, currentPage: 'dashboard' , pageTitle: 'Dashboard' ,
+    pageDescription: 'Manage your contact forms and view submissions' , showCreateButton: typeof canCreateForm
+    !=='undefined' && canCreateForm }) %>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+      <div
+        class="bg-bg-secondary rounded-3xl p-8 border border-border-color shadow-sm hover:shadow-primary/5 transition-all group">
+        <div class="flex items-center justify-between mb-4">
+          <p class="text-sm font-semibold text-text-secondary uppercase tracking-wider">Total Forms</p>
+          <div class="bg-primary/10 p-3 rounded-2xl group-hover:scale-110 transition-transform">
+            <i class="ti ti-forms text-2xl text-primary"></i>
           </div>
         </div>
+        <p class="text-4xl font-extrabold text-white">
+          <%= stats.totalForms %>
+        </p>
+        <p class="text-xs text-text-muted mt-2">Active form endpoints</p>
       </div>
-      <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-sm text-gray-400 mb-1">Total Submissions</p>
-            <p class="text-3xl font-bold text-gray-100">${stats.totalSubmissions}</p>
-          </div>
-          <div class="bg-green-500 bg-opacity-20 p-3 rounded-lg">
-            <i class="ti ti-mail text-2xl text-green-400"></i>
+
+      <div
+        class="bg-bg-secondary rounded-3xl p-8 border border-border-color shadow-sm hover:shadow-primary/5 transition-all group">
+        <div class="flex items-center justify-between mb-4">
+          <p class="text-sm font-semibold text-text-secondary uppercase tracking-wider">Submissions</p>
+          <div class="bg-accent/10 p-3 rounded-2xl group-hover:scale-110 transition-transform">
+            <i class="ti ti-mail text-2xl text-accent"></i>
           </div>
         </div>
+        <p class="text-4xl font-extrabold text-white">
+          <%= stats.totalSubmissions %>
+        </p>
+        <p class="text-xs text-text-muted mt-2">Total responses received</p>
       </div>
-      <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-sm text-gray-400 mb-1">Active Forms</p>
-            <p class="text-3xl font-bold text-gray-100">${stats.totalForms}</p>
-          </div>
-          <div class="bg-purple-500 bg-opacity-20 p-3 rounded-lg">
-            <i class="ti ti-check text-2xl text-purple-400"></i>
+
+      <div
+        class="bg-bg-secondary rounded-3xl p-8 border border-border-color shadow-sm hover:shadow-primary/5 transition-all group">
+        <div class="flex items-center justify-between mb-4">
+          <p class="text-sm font-semibold text-text-secondary uppercase tracking-wider">Active Status</p>
+          <div class="bg-purple-500/10 p-3 rounded-2xl group-hover:scale-110 transition-transform">
+            <i class="ti ti-activity text-2xl text-purple-400"></i>
           </div>
         </div>
+        <p class="text-4xl font-extrabold text-white">Online</p>
+        <p class="text-xs text-text-muted mt-2">Service is operational</p>
       </div>
     </div>
-    <div class="bg-[#161b22] rounded-lg border border-[#30363d] overflow-hidden">
-      <div class="p-6 border-b border-[#30363d] flex items-center justify-between">
-        <h2 class="text-xl font-bold">Your Forms</h2>
-        ${typeof canCreateForm !== 'undefined' && canCreateForm ? `<a href="/dashboard/create" class="bg-primary hover:bg-accent text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-colors text-sm"><i class="ti ti-plus"></i><span>New Form</span></a>` : `<button disabled class="bg-gray-700 text-gray-500 px-4 py-2 rounded-lg flex items-center space-x-2 cursor-not-allowed text-sm"><i class="ti ti-plus"></i><span>New Form</span></button>`}
+
+    <div class="bg-bg-secondary rounded-[32px] border border-border-color overflow-hidden shadow-2xl shadow-black/20">
+      <div class="p-8 border-b border-border-color flex items-center justify-between bg-bg-secondary/50">
+        <div>
+          <h2 class="text-xl font-bold">Your Forms</h2>
+          <p class="text-sm text-text-secondary mt-1">Manage and embed your forms</p>
+        </div>
+        <% if (typeof canCreateForm !=='undefined' && canCreateForm) { %>
+          <button onclick="showCreateFormModal()"
+            class="bg-primary hover:bg-blue-500 text-white px-6 py-2.5 rounded-xl flex items-center space-x-2 transition-all font-medium text-sm shadow-lg shadow-primary/20 hover:scale-105 active:scale-95">
+            <i class="ti ti-plus"></i><span>New Form</span>
+          </button>
+          <% } else { %>
+            <div
+              class="flex items-center space-x-2 px-4 py-2 bg-bg-tertiary rounded-xl text-text-muted text-sm border border-border-color">
+              <i class="ti ti-lock"></i><span>Limit Reached</span>
+            </div>
+            <% } %>
       </div>
-      ${forms && forms.length > 0 ? `
+
+      <% if (typeof forms !=='undefined' && forms && forms.length> 0) { %>
         <div class="overflow-x-auto">
-          <table class="w-full">
-            <thead class="bg-[#30363d]">
-              <tr>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Form Name</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Fields</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Submissions</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Created</th>
-                <th class="px-6 py-3 text-right text-xs font-medium text-gray-300 uppercase tracking-wider">Actions</th>
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-bg-tertiary/30">
+                <th
+                  class="px-8 py-4 text-xs font-bold text-text-secondary uppercase tracking-widest border-b border-border-color">
+                  Form Identity</th>
+                <th
+                  class="px-8 py-4 text-xs font-bold text-text-secondary uppercase tracking-widest border-b border-border-color">
+                  Configuration</th>
+                <th
+                  class="px-8 py-4 text-xs font-bold text-text-secondary uppercase tracking-widest border-b border-border-color">
+                  Stats</th>
+                <th
+                  class="px-8 py-4 text-xs font-bold text-text-secondary uppercase tracking-widest border-b border-border-color">
+                  Created</th>
+                <th
+                  class="px-8 py-4 text-xs font-bold text-text-secondary uppercase tracking-widest border-b border-border-color text-right">
+                  Actions</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-[#30363d]">
-              ${forms.map(form => `
-                <tr class="hover:bg-gray-750 transition-colors">
-                  <td class="px-6 py-4">
+            <tbody class="divide-y divide-border-color/50">
+              <% forms.forEach(form=> { %>
+                <tr class="hover:bg-primary/5 transition-colors group">
+                  <td class="px-8 py-6">
                     <div>
-                      <div class="text-sm font-medium text-gray-100">${form.name}</div>
-                      ${form.description ? `<div class="text-sm text-gray-400 mt-1">${form.description.length > 50 ? form.description.substring(0, 50) + '...' : form.description}</div>` : ''}
+                      <div class="text-sm font-bold text-white group-hover:text-primary transition-colors">
+                        <%= form.name %>
+                      </div>
+                      <% if (form.description) { %>
+                        <div class="text-xs text-text-secondary mt-1 font-mono">
+                          <%= form.description.length> 50 ? form.description.substring(0, 50) + '...' : form.description
+                            %>
+                        </div>
+                        <% } %>
                     </div>
                   </td>
-                  <td class="px-6 py-4 text-sm text-gray-300">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-700 text-gray-300">${form.fields.length} fields</span>
+                  <td class="px-8 py-6">
+                    <span
+                      class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold bg-bg-tertiary text-text-primary border border-border-color uppercase tracking-wider">
+                      <%= form.fields.length %> Fields
+                    </span>
                   </td>
-                  <td class="px-6 py-4 text-sm text-gray-300">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-900 text-green-300">${form.submissionCount || 0} submissions</span>
+                  <td class="px-8 py-6">
+                    <div class="flex items-center space-x-2">
+                      <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                      <span class="text-sm font-medium text-text-primary">
+                        <%= form.submissionCount || 0 %> Submissions
+                      </span>
+                    </div>
                   </td>
-                  <td class="px-6 py-4 text-sm text-gray-400">${new Date(form.createdAt).toLocaleDateString()}</td>
-                  <td class="px-6 py-4 text-right text-sm font-medium">
-                    <div class="flex items-center justify-end space-x-2">
-                      <a href="/dashboard/form/${form._id}" class="text-accent hover:text-accent transition-colors" title="View Submissions"><i class="ti ti-eye"></i></a>
-                      <a href="/dashboard/edit/${form._id}" class="text-gray-400 hover:text-gray-200 transition-colors" title="Edit Form"><i class="ti ti-edit"></i></a>
-                      <button onclick="copyEmbedCode('${form.formId}')" class="text-gray-400 hover:text-gray-200 transition-colors" title="Copy Embed Code"><i class="ti ti-copy"></i></button>
-                      <button onclick="deleteForm('${form._id}')" class="text-red-400 hover:text-red-300 transition-colors" title="Delete Form"><i class="ti ti-trash"></i></button>
+                  <td class="px-8 py-6 text-sm text-text-secondary font-mono">
+                    <%= new Date(form.createdAt).toLocaleDateString() %>
+                  </td>
+                  <td class="px-8 py-6 text-right">
+                    <div
+                      class="flex items-center justify-end space-x-3 opacity-60 group-hover:opacity-100 transition-opacity">
+                      <a href="/dashboard/form/<%= form._id %>"
+                        class="p-2 bg-bg-tertiary hover:bg-primary/20 hover:text-primary rounded-lg transition-all"
+                        title="View Submissions"><i class="ti ti-eye"></i></a>
+                      <a href="/dashboard/edit/<%= form._id %>"
+                        class="p-2 bg-bg-tertiary hover:bg-blue-500/20 hover:text-blue-400 rounded-lg transition-all"
+                        title="Edit Configuration"><i class="ti ti-settings"></i></a>
+                      <button onclick="copyEmbedCode('<%= form.formId %>')"
+                        class="p-2 bg-bg-tertiary hover:bg-accent/20 hover:text-accent rounded-lg transition-all"
+                        title="Copy Code"><i class="ti ti-code"></i></button>
+                      <button onclick="deleteForm('<%= form._id %>')"
+                        class="p-2 bg-bg-tertiary hover:bg-red-500/20 hover:text-red-400 rounded-lg transition-all"
+                        title="Delete"><i class="ti ti-trash"></i></button>
                     </div>
                   </td>
                 </tr>
-              `).join('')}
+                <% }) %>
             </tbody>
           </table>
         </div>
-      ` : `
-        <div class="p-12 text-center">
-          <i class="ti ti-forms text-6xl text-gray-600 mb-4"></i>
-          <h3 class="text-lg font-medium text-gray-300 mb-2">No forms yet</h3>
-          <p class="text-gray-400 mb-6">Get started by creating your first contact form</p>
-          ${typeof canCreateForm !== 'undefined' && canCreateForm ? `<a href="/dashboard/create" class="bg-primary hover:bg-accent text-white px-6 py-3 rounded-lg inline-flex items-center space-x-2 transition-colors"><i class="ti ti-plus"></i><span>Create Your First Form</span></a>` : `<p class="text-yellow-400 text-sm">You've reached the maximum limit of ${typeof maxForms !== 'undefined' ? maxForms : 3} forms.</p>`}
-        </div>
-      `}
+        <% } else { %>
+          <div class="p-20 text-center flex flex-col items-center justify-center">
+            <div class="w-20 h-20 rounded-full bg-bg-tertiary flex items-center justify-center mb-6">
+              <i class="ti ti-forms text-4xl text-text-muted"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-2">No forms created yet</h3>
+            <p class="text-text-secondary mb-10 max-w-sm">Start collecting data by creating your first highly
+              customizable contact form.</p>
+            <% if (typeof canCreateForm !=='undefined' && canCreateForm) { %>
+              <button onclick="showCreateFormModal()"
+                class="bg-primary hover:bg-blue-500 text-white px-8 py-3 rounded-2xl flex items-center space-x-3 transition-all font-bold shadow-xl shadow-primary/20">
+                <i class="ti ti-plus text-lg"></i><span>Create Your First Form</span>
+              </button>
+              <% } else { %>
+                <p class="text-orange-400 text-sm font-medium flex items-center space-x-2">
+                  <i class="ti ti-alert-triangle"></i>
+                  <span>You've reached the maximum limit of <%= typeof maxForms !=='undefined' ? maxForms : 3 %> forms.
+                      Upgrade for more.</span>
+                </p>
+                <% } %>
+          </div>
+          <% } %>
     </div>
-  `
-}) %>
+
+    <%- include('../partials/dashboard-footer') %>

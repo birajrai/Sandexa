@@ -1,17 +1,43 @@
-<%- include('../partials/header') %>
+<%- include('../partials/header', { title: 'Sign In - Sandexa' }) %>
 
-  <section class="login-section">
-    <div class="container">
-      <div class="login-card">
-        <h1>Login to Sandexa</h1>
-        <p>Sign in with your GitHub account to get started</p>
-        <a href="/auth/github" class="btn btn-primary btn-large btn-block">
-          <i class="ti ti-brand-github"></i>
-          Login with GitHub
-        </a>
+  <div class="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
+    <!-- Dynamic blurred background -->
+    <div
+      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl h-full bg-primary/5 blur-[120px] rounded-full -z-10">
+    </div>
+
+    <div class="container mx-auto px-4 z-10">
+      <div class="max-w-md mx-auto">
+        <div
+          class="bg-bg-secondary rounded-[40px] p-10 md:p-14 border border-border-color shadow-2xl shadow-black/40 text-center animate-in zoom-in-95 duration-500">
+          <div class="w-20 h-20 bg-primary/10 rounded-3xl flex items-center justify-center mx-auto mb-8">
+            <i class="ti ti-forms text-4xl text-primary"></i>
+          </div>
+
+          <h1 class="text-3xl font-extrabold mb-4 tracking-tight">Welcome back</h1>
+          <p class="text-text-secondary mb-10 leading-relaxed">
+            Sign in with your GitHub account to manage your contact forms and view submissions.
+          </p>
+
+          <div class="space-y-4">
+            <a href="/auth/github"
+              class="w-full flex items-center justify-center space-x-4 py-4 bg-white text-bg-primary rounded-2xl font-bold hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-white/5">
+              <i class="ti ti-brand-github text-2xl"></i>
+              <span>Continue with GitHub</span>
+            </a>
+
+            <div class="pt-6">
+              <p class="text-[10px] text-text-muted uppercase tracking-widest font-bold">Secure Authentication by GitHub
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-center mt-10 text-text-secondary text-sm">
+          By continuing, you agree to Sandexa's <a href="#" class="text-primary hover:underline">Terms of Service</a>.
+        </p>
       </div>
     </div>
-  </section>
+  </div>
 
-<%- include('../partials/footer') %>
-
+  <%- include('../partials/footer') %>
