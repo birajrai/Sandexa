@@ -11,11 +11,16 @@ passport.use(new GitHubStrategy({
   try {
     let user = await User.findOne({ githubId: profile.id });
     
+    // Get email from profile, or use fallback
+    const email = profile.emails && profile.emails[0] && profile.emails[0].value 
+      ? profile.emails[0].value 
+      : `${profile.username}@github.local`;
+    
     if (user) {
       // Update user info
       user.username = profile.username;
       user.displayName = profile.displayName || profile.username;
-      user.email = profile.emails && profile.emails[0] ? profile.emails[0].value : '';
+      user.email = email;
       user.avatar = profile.photos && profile.photos[0] ? profile.photos[0].value : '';
       await user.save();
       return done(null, user);
@@ -25,7 +30,7 @@ passport.use(new GitHubStrategy({
         githubId: profile.id,
         username: profile.username,
         displayName: profile.displayName || profile.username,
-        email: profile.emails && profile.emails[0] ? profile.emails[0].value : '',
+        email: email,
         avatar: profile.photos && profile.photos[0] ? profile.photos[0].value : ''
       });
       await user.save();
