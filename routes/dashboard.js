@@ -178,11 +178,21 @@ router.get('/responses', ensureAuthenticated, async (req, res) => {
 // Settings page
 router.get('/settings', ensureAuthenticated, async (req, res) => {
   try {
+    let cooldownDaysLeft = 0;
+    if (req.user.emailVerified && req.user.emailLastUpdated) {
+      const lastUpdate = new Date(req.user.emailLastUpdated);
+      const cooldownEnd = new Date(lastUpdate.getTime() + 7 * 24 * 60 * 60 * 1000);
+      if (cooldownEnd > new Date()) {
+        cooldownDaysLeft = Math.ceil((cooldownEnd - new Date()) / (1000 * 60 * 60 * 24));
+      }
+    }
+
     res.render('pages/settings', {
       title: 'Settings - Sandexa',
       user: req.user,
       turnstileSiteKey: config.turnstile.siteKey,
-      verified: req.query.verified
+      verified: req.query.verified,
+      cooldownDaysLeft
     });
   } catch (error) {
     console.error('Settings page error:', error);

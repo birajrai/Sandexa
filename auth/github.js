@@ -24,7 +24,12 @@ passport.use(new GitHubStrategy({
       // Update user info
       user.username = profile.username;
       user.displayName = profile.displayName || profile.username;
-      user.email = email;
+
+      // Only sync email from GitHub if the current email is NOT verified
+      if (!user.emailVerified) {
+        user.email = email;
+      }
+
       user.avatar = profile.photos && profile.photos[0] ? profile.photos[0].value : '';
       await user.save();
       return done(null, user);
