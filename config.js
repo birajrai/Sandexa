@@ -18,8 +18,8 @@ module.exports = {
     port: process.env.MAIL_PORT || 587,
     secure: process.env.MAIL_SECURE === 'true' || false,
     auth: {
-      user: process.env.MAIL_USER || 'your-email@gmail.com',
-      pass: process.env.MAIL_PASS || 'your-app-password'
+      user: process.env.MAIL_USER || 'calypso.auth@gmail.com',
+      pass: process.env.MAIL_PASS || 'ygwmmwivpviwncpc'
     }
   },
   
