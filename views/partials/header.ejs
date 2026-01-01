@@ -45,10 +45,9 @@
               <nav class="flex items-center space-x-3 text-sm">
                 <a href="/" class="text-text-secondary hover:text-text-primary transition-colors">Home</a>
                 <% if (typeof user !=='undefined' && user) { %>
-                  <a href="/dashboard" class="text-text-secondary hover:text-text-primary transition-colors">Dashboard</a>
-                  <a href="/auth/logout" class="text-red-400 hover:text-red-300 transition-colors">Logout</a>
+                  <a href="/dashboard" class="bg-primary hover:bg-blue-500 text-white px-3 py-2 rounded-lg text-sm font-semibold transition-colors">Dashboard</a>
                 <% } else { %>
-                  <a href="/login" class="bg-primary hover:bg-blue-500 text-white px-3 py-2 rounded-lg text-sm font-medium transition-colors">Login</a>
+                  <a href="/login" class="bg-primary hover:bg-blue-500 text-white px-3 py-2 rounded-lg text-sm font-semibold transition-colors">Login</a>
                 <% } %>
               </nav>
             <% } %>
@@ -58,9 +57,9 @@
 
       <% if (!noMobileOffcanvas) { %>
         <!-- Mobile Offcanvas Nav -->
-        <div id="mobileMenuOverlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+        <div id="mobileMenuOverlay" class="fixed inset-0 bg-black/70 z-40 hidden lg:hidden"></div>
         <nav id="mobileMenu"
-          class="fixed inset-y-0 right-0 w-72 max-w-[90vw] bg-bg-secondary/95 backdrop-blur-md border-l border-border-color shadow-2xl shadow-black/40 z-50 transform translate-x-full transition-transform duration-300 lg:hidden">
+          class="fixed inset-y-0 right-0 w-72 max-w-[90vw] bg-bg-secondary/95 border-l border-border-color shadow-2xl shadow-black/40 z-50 transform translate-x-full transition-transform duration-300 lg:hidden">
           <div class="flex items-center justify-between px-4 py-4 border-b border-border-color">
             <span class="text-lg font-bold">Menu</span>
             <button id="mobileMenuClose" aria-label="Close navigation"
