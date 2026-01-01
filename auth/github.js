@@ -11,25 +11,10 @@ passport.use(new GitHubStrategy({
   try {
     let user = await User.findOne({ githubId: profile.id });
 
-    // Get primary verified email from profile, or fallback
-    let email = `${profile.username}@github.local`;
-    if (profile.emails && profile.emails.length > 0) {
-      const primaryEmail = profile.emails.find(e => e.primary) || profile.emails[0];
-      if (primaryEmail && primaryEmail.value) {
-        email = primaryEmail.value;
-      }
-    }
-
     if (user) {
       // Update user info
       user.username = profile.username;
       user.displayName = profile.displayName || profile.username;
-
-      // Only sync email from GitHub if the current email is NOT verified
-      if (!user.emailVerified) {
-        user.email = email;
-      }
-
       user.avatar = profile.photos && profile.photos[0] ? profile.photos[0].value : '';
       await user.save();
       return done(null, user);
@@ -39,7 +24,7 @@ passport.use(new GitHubStrategy({
         githubId: profile.id,
         username: profile.username,
         displayName: profile.displayName || profile.username,
-        email: email,
+        email: '', // Start with empty email, user must manually verify
         avatar: profile.photos && profile.photos[0] ? profile.photos[0].value : ''
       });
       await user.save();
