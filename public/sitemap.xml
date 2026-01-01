@@ -11,13 +11,69 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
-  
+
   <!-- Login Page -->
   <url>
     <loc>https://sandexa.calypsostudio.tech/login</loc>
     <lastmod>2026-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+
+  <!-- Dashboard Page -->
+  <url>
+    <loc>https://sandexa.calypsostudio.tech/dashboard</loc>
+    <lastmod>2026-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Create Form Page -->
+  <url>
+    <loc>https://sandexa.calypsostudio.tech/create-form</loc>
+    <lastmod>2026-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Edit Form Page (template) -->
+  <url>
+    <loc>https://sandexa.calypsostudio.tech/edit-form</loc>
+    <lastmod>2026-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Form Page (template) -->
+  <url>
+    <loc>https://sandexa.calypsostudio.tech/form</loc>
+    <lastmod>2026-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Responses Page -->
+  <url>
+    <loc>https://sandexa.calypsostudio.tech/responses</loc>
+    <lastmod>2026-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Settings Page -->
+  <url>
+    <loc>https://sandexa.calypsostudio.tech/settings</loc>
+    <lastmod>2026-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Error Page -->
+  <url>
+    <loc>https://sandexa.calypsostudio.tech/error</loc>
+    <lastmod>2026-01-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.1</priority>
   </url>
 
 </urlset>

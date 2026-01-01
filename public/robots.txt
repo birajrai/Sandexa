@@ -1,9 +1,19 @@
+
 # robots.txt for Sandexa
 User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /auth/
-Disallow: /dashboard/
+
+# Explicitly allow main pages
+Allow: /dashboard
+Allow: /create-form
+Allow: /edit-form
+Allow: /form
+Allow: /responses
+Allow: /settings
+Allow: /login
+Allow: /error
 
 # Sitemap
 Sitemap: https://sandexa.calypsostudio.tech/sitemap.xml

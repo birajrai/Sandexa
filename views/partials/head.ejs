@@ -21,27 +21,54 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
   <link rel="manifest" href="/images/site.webmanifest">
+  <link rel="icon" href="/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/images/android-chrome-512x512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+
+  <!-- JSON-LD Structured Data for Sandexa -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Sandexa",
+      "url": "https://sandexa.calypsostudio.tech",
+      "description": "Allows user to easily add contact form in their website easily.",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "All",
+      "image": "https://sandexa.calypsostudio.tech/images/android-chrome-512x512.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Sandexa"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:url"
-    content="https://sandexa.calypsostudio.tech<%= typeof canonicalPath !== 'undefined' ? canonicalPath : '' %>">
-  <meta property="og:title"
-    content="<%= typeof title !=='undefined' ? title : 'Sandexa - Create Contact Forms Without SMTP' %>">
-  <meta property="og:description"
-    content="<%= typeof description !== 'undefined' ? description : 'Build beautiful forms, get embed codes, and receive submissions via email. No server configuration needed.' %>">
+  <meta property="og:url" content="https://sandexa.calypsostudio.tech<%= typeof canonicalPath !== 'undefined' ? canonicalPath : '' %>">
+  <meta property="og:title" content="<%= typeof title !=='undefined' ? title : 'Sandexa - Easily Add Contact Forms to Your Website' %>">
+  <meta property="og:description" content="<%= typeof description !== 'undefined' ? description : 'Sandexa lets you add contact forms to your website in minutes. No SMTP or backend required. Collect submissions and get notified instantly.' %>">
   <meta property="og:image" content="https://sandexa.calypsostudio.tech/images/android-chrome-512x512.png">
+  <meta property="og:image:alt" content="Sandexa logo and form builder UI">
   <meta property="og:site_name" content="Sandexa">
+  <meta property="og:locale" content="en_US">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url"
-    content="https://sandexa.calypsostudio.tech<%= typeof canonicalPath !== 'undefined' ? canonicalPath : '' %>">
-  <meta name="twitter:title"
-    content="<%= typeof title !=='undefined' ? title : 'Sandexa - Create Contact Forms Without SMTP' %>">
-  <meta name="twitter:description"
-    content="<%= typeof description !== 'undefined' ? description : 'Build beautiful forms, get embed codes, and receive submissions via email. No server configuration needed.' %>">
+  <meta name="twitter:url" content="https://sandexa.calypsostudio.tech<%= typeof canonicalPath !== 'undefined' ? canonicalPath : '' %>">
+  <meta name="twitter:title" content="<%= typeof title !=='undefined' ? title : 'Sandexa - Easily Add Contact Forms to Your Website' %>">
+  <meta name="twitter:description" content="<%= typeof description !== 'undefined' ? description : 'Sandexa lets you add contact forms to your website in minutes. No SMTP or backend required. Collect submissions and get notified instantly.' %>">
   <meta name="twitter:image" content="https://sandexa.calypsostudio.tech/images/android-chrome-512x512.png">
+  <meta name="twitter:image:alt" content="Sandexa logo and form builder UI">
+  <meta name="twitter:site" content="@calypsostudio">
 
   <!-- Theme Color -->
   <meta name="theme-color" content="#0d1117">
