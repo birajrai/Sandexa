@@ -2,7 +2,8 @@ const express = require('express');
 const router = express.Router();
 const Form = require('../../models/Form');
 const Submission = require('../../models/Submission');
-const nodemailer = require('nodemailer');
+const User = require('../../models/User');
+const { sendSubmissionEmail } = require('../../utils/mailer');
 const config = require('../../config');
 const { validateSubmission } = require('../../utils/validators');
 const { generateFormId, getClientIP, sanitizeInput } = require('../../utils/helpers');
@@ -21,7 +22,7 @@ const { ensureAuthenticated } = require('../../utils/helpers');
 // Create a new form
 router.post('/create', ensureAuthenticated, async (req, res) => {
   try {
-    const { name, description, fields, recipientEmail, discordWebhook } = req.body;
+    const { name, description, fields, recipientEmail, discordWebhook, emailEnabled, discordEnabled } = req.body;
 
     if (!name || !fields || !Array.isArray(fields) || fields.length === 0 || !recipientEmail) {
       return res.status(400).json({ error: 'Missing required fields' });
@@ -49,6 +50,8 @@ router.post('/create', ensureAuthenticated, async (req, res) => {
       recipientEmail,
       theme: req.body.theme || 'dark',
       discordWebhook: discordWebhook || '',
+      emailEnabled: emailEnabled !== undefined ? emailEnabled : true,
+      discordEnabled: discordEnabled !== undefined ? discordEnabled : true,
       formId
     });
 
@@ -72,7 +75,7 @@ router.post('/create', ensureAuthenticated, async (req, res) => {
 // Update a form
 router.put('/:formId', ensureAuthenticated, async (req, res) => {
   try {
-    const { name, description, fields, recipientEmail, discordWebhook } = req.body;
+    const { name, description, fields, recipientEmail, discordWebhook, emailEnabled, discordEnabled } = req.body;
 
     const form = await Form.findOne({
       _id: req.params.formId,
@@ -92,6 +95,8 @@ router.put('/:formId', ensureAuthenticated, async (req, res) => {
     form.recipientEmail = recipientEmail;
     form.theme = req.body.theme || 'dark';
     form.discordWebhook = discordWebhook || '';
+    form.emailEnabled = emailEnabled !== undefined ? emailEnabled : true;
+    form.discordEnabled = discordEnabled !== undefined ? discordEnabled : true;
     form.fields = fields.map((field, index) => ({
       name: field.name,
       type: field.type || 'text',
@@ -151,7 +156,7 @@ router.post('/submit/:formId', async (req, res) => {
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
-    const form = await Form.findOne({ formId: req.params.formId });
+    const form = await Form.findOne({ formId: req.params.formId }).populate('owner');
 
     if (!form) {
       return res.status(404).json({ error: 'Form not found' });
@@ -196,41 +201,23 @@ router.post('/submit/:formId', async (req, res) => {
     });
     await submission.save();
 
-    // Send email notification
-    try {
-      const transporter = nodemailer.createTransport({
-        host: config.mail.host,
-        port: config.mail.port,
-        secure: config.mail.secure,
-        auth: config.mail.auth
-      });
-
-      // Build email body
-      let emailBody = `<h2>New Submission for "${form.name}"</h2>`;
-      emailBody += `<p><strong>Submitted:</strong> ${new Date().toLocaleString()}</p>`;
-      emailBody += `<hr>`;
-
-      for (const field of form.fields) {
-        const value = submissionData.get(field.name) || '';
-        emailBody += `<p><strong>${field.label}:</strong> ${value}</p>`;
+    // Send email notification if enabled and verified
+    if (form.emailEnabled && form.owner.emailVerified) {
+      try {
+        await sendSubmissionEmail(
+          form.recipientEmail || form.owner.email,
+          form.name,
+          form.fields,
+          submissionData,
+          submission.ipAddress
+        );
+      } catch (emailError) {
+        console.error('Email sending error:', emailError);
       }
-
-      emailBody += `<hr>`;
-      emailBody += `<p><small>IP: ${submission.ipAddress}</small></p>`;
-
-      await transporter.sendMail({
-        from: config.mail.auth.user,
-        to: form.recipientEmail,
-        subject: `New Submission: ${form.name}`,
-        html: emailBody
-      });
-    } catch (emailError) {
-      console.error('Email sending error:', emailError);
-      // Don't fail the submission if email fails
     }
 
-    // Send Discord notification
-    if (form.discordWebhook && form.discordWebhook.trim() !== '') {
+    // Send Discord notification if enabled
+    if (form.discordEnabled && form.discordWebhook && form.discordWebhook.trim() !== '') {
       try {
         const embeds = [{
           title: `New Submission: ${form.name}`,

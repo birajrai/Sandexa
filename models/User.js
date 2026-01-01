@@ -19,6 +19,14 @@ const userSchema = new mongoose.Schema({
     required: false,
     default: ''
   },
+  emailVerified: {
+    type: Boolean,
+    default: false
+  },
+  verificationToken: {
+    type: String,
+    default: ''
+  },
   avatar: {
     type: String,
     default: ''

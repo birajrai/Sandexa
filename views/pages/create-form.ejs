@@ -44,7 +44,8 @@
               <label for="recipientEmail"
                 class="block text-xs font-bold text-text-secondary uppercase tracking-widest mb-3">Notification Email
                 *</label>
-              <input type="email" id="recipientEmail" name="recipientEmail" required placeholder="hello@company.com"
+              <input type="email" id="recipientEmail" name="recipientEmail" required value="<%= user.email || '' %>"
+                placeholder="hello@company.com"
                 class="w-full px-5 py-3.5 bg-bg-primary border border-border-color rounded-2xl text-white placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all">
               <p class="text-[10px] text-text-muted mt-2 font-medium">Where should we route the form data?</p>
             </div>
@@ -73,6 +74,45 @@
               class="w-full px-5 py-3.5 bg-bg-primary border border-border-color rounded-2xl text-white placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all">
             <p class="text-[10px] text-text-muted mt-2 font-medium">Get instant notifications in your Discord channel
               when someone submits the form.</p>
+          </div>
+
+          <!-- Notification Toggles -->
+          <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="flex items-center justify-between p-5 bg-bg-primary border border-border-color rounded-2xl">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-500">
+                  <i class="ti ti-mail"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-white">Email Notifications</p>
+                  <p class="text-[10px] text-text-muted">Route submissions to inbox</p>
+                </div>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" name="emailEnabled" class="sr-only peer" checked>
+                <div
+                  class="w-11 h-6 bg-bg-tertiary peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary">
+                </div>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between p-5 bg-bg-primary border border-border-color rounded-2xl">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-500">
+                  <i class="ti ti-brand-discord"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-white">Discord Notifications</p>
+                  <p class="text-[10px] text-text-muted">Push to Discord webhook</p>
+                </div>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" name="discordEnabled" class="sr-only peer" checked>
+                <div
+                  class="w-11 h-6 bg-bg-tertiary peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-500">
+                </div>
+              </label>
+            </div>
           </div>
 
           <div class="md:col-span-2">
@@ -241,6 +281,8 @@
         theme: formData.get('theme') || 'dark',
         website: formData.get('website') || '',
         discordWebhook: formData.get('discordWebhook') || '',
+        emailEnabled: formData.get('emailEnabled') === 'on',
+        discordEnabled: formData.get('discordEnabled') === 'on',
         fields: fields
       };
 

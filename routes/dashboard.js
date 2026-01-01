@@ -1,7 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const Form = require('../models/Form');
+const User = require('../models/User');
 const Submission = require('../models/Submission');
+const crypto = require('crypto');
+const { sendVerificationEmail } = require('../utils/mailer');
 
 
 const { ensureAuthenticated } = require('../utils/helpers');
@@ -12,7 +15,7 @@ router.get('/', ensureAuthenticated, async (req, res) => {
     const forms = await Form.find({ owner: req.user._id })
       .sort({ createdAt: -1 })
       .lean();
-    
+
     // Get submission counts for each form
     const formsWithCounts = await Promise.all(
       forms.map(async (form) => {
@@ -113,7 +116,7 @@ router.get('/form/:formId', ensureAuthenticated, async (req, res) => {
     const submissions = await Submission.find({ form: form._id })
       .sort({ createdAt: -1 })
       .limit(100);
-    
+
     // Convert Map to object for EJS template
     const submissionsData = submissions.map(sub => ({
       ...sub.toObject(),
@@ -184,6 +187,74 @@ router.get('/settings', ensureAuthenticated, async (req, res) => {
       title: 'Error',
       error: 'Failed to load settings'
     });
+  }
+});
+
+// Update global email settings
+router.post('/settings/email', ensureAuthenticated, async (req, res) => {
+  try {
+    const { email } = req.body;
+    if (!email) return res.status(400).json({ error: 'Email is required' });
+
+    const verificationToken = crypto.randomBytes(3).toString('hex').toUpperCase();
+
+    await User.findByIdAndUpdate(req.user._id, {
+      email,
+      emailVerified: false,
+      verificationToken
+    });
+
+    try {
+      await sendVerificationEmail(email, verificationToken);
+    } catch (mailError) {
+      console.error('Failed to send verification email:', mailError);
+    }
+
+    res.json({ success: true });
+  } catch (error) {
+    console.error('Update email error:', error);
+    res.status(500).json({ error: 'Failed to update email' });
+  }
+});
+
+// Verify email
+router.post('/settings/verify', ensureAuthenticated, async (req, res) => {
+  try {
+    const { token } = req.body;
+    if (!token) return res.status(400).json({ error: 'Token is required' });
+
+    const user = await User.findById(req.user._id);
+    if (user.verificationToken === token.toUpperCase()) {
+      user.emailVerified = true;
+      user.verificationToken = '';
+      await user.save();
+      res.json({ success: true });
+    } else {
+      res.status(400).json({ error: 'Invalid verification token' });
+    }
+  } catch (error) {
+    console.error('Verify email error:', error);
+    res.status(500).json({ error: 'Failed to verify email' });
+  }
+});
+
+// Resend verification
+router.post('/settings/resend-verification', ensureAuthenticated, async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id);
+    if (!user.email || user.emailVerified) {
+      return res.status(400).json({ error: 'Verification not required' });
+    }
+
+    const verificationToken = crypto.randomBytes(3).toString('hex').toUpperCase();
+    user.verificationToken = verificationToken;
+    await user.save();
+
+    await sendVerificationEmail(user.email, verificationToken);
+    res.json({ success: true });
+  } catch (error) {
+    console.error('Resend verification error:', error);
+    res.status(500).json({ error: 'Failed to resend verification' });
   }
 });
 

@@ -82,6 +82,49 @@
               when someone submits the form.</p>
           </div>
 
+          <!-- Notification Toggles -->
+          <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div
+              class="flex items-center justify-between p-5 bg-bg-primary border border-border-color rounded-2xl transition-all hover:border-primary/30">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-500">
+                  <i class="ti ti-mail"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-white">Email Notifications</p>
+                  <p class="text-[10px] text-text-muted">Route submissions to inbox</p>
+                </div>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" name="emailEnabled" class="sr-only peer" <%=form.emailEnabled !==false
+                  ? 'checked' : '' %>>
+                <div
+                  class="w-11 h-6 bg-bg-tertiary peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary">
+                </div>
+              </label>
+            </div>
+
+            <div
+              class="flex items-center justify-between p-5 bg-bg-primary border border-border-color rounded-2xl transition-all hover:border-indigo-500/30">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-500">
+                  <i class="ti ti-brand-discord"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-white">Discord Notifications</p>
+                  <p class="text-[10px] text-text-muted">Push to Discord webhook</p>
+                </div>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" name="discordEnabled" class="sr-only peer" <%=form.discordEnabled !==false
+                  ? 'checked' : '' %>>
+                <div
+                  class="w-11 h-6 bg-bg-tertiary peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-500">
+                </div>
+              </label>
+            </div>
+          </div>
+
           <div class="md:col-span-2">
             <label for="formDescription"
               class="block text-xs font-bold text-text-secondary uppercase tracking-widest mb-3">Internal Memo</label>
@@ -301,6 +344,8 @@
         theme: formData.get('theme') || 'dark',
         website: formData.get('website') || '',
         discordWebhook: formData.get('discordWebhook') || '',
+        emailEnabled: formData.get('emailEnabled') === 'on',
+        discordEnabled: formData.get('discordEnabled') === 'on',
         fields: fields
       };
 

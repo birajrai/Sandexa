@@ -71,6 +71,14 @@ const formSchema = new mongoose.Schema({
     default: '',
     trim: true
   },
+  emailEnabled: {
+    type: Boolean,
+    default: true
+  },
+  discordEnabled: {
+    type: Boolean,
+    default: true
+  },
   createdAt: {
     type: Date,
     default: Date.now
@@ -81,7 +89,7 @@ const formSchema = new mongoose.Schema({
   }
 });
 
-formSchema.pre('save', function(next) {
+formSchema.pre('save', function (next) {
   this.updatedAt = Date.now();
   next();
 });
