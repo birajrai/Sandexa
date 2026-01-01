@@ -9,5 +9,30 @@ router.get('/', (req, res) => {
   });
 });
 
+
+// About page
+router.get('/about', (req, res) => {
+  res.render('pages/about', {
+    title: 'About - Sandexa',
+    user: req.user
+  });
+});
+
+// Terms & Conditions page
+router.get('/terms', (req, res) => {
+  res.render('pages/terms', {
+    title: 'Terms & Conditions - Sandexa',
+    user: req.user
+  });
+});
+
+// Privacy Policy page
+router.get('/privacy', (req, res) => {
+  res.render('pages/privacy', {
+    title: 'Privacy Policy - Sandexa',
+    user: req.user
+  });
+});
+
 module.exports = router;
 
