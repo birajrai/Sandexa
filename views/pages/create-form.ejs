@@ -35,177 +35,210 @@
               <option value="auto">Auto (System)</option>
             </select>
             <p class="text-xs text-gray-400 mt-1">Choose the appearance theme for your form</p>
-          </div>
-        </div>
-      </div>
-      <div class="bg-[#161b22] rounded-lg border border-[#30363d] p-6">
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-lg font-bold">Form Fields</h2>
-          <button type="button" onclick="addField()" class="bg-primary hover:bg-blue-500 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-colors text-sm">
-            <i class="ti ti-plus text-lg"></i>
-            <span>Add Field</span>
-          </button>
-        </div>
-        <div id="fieldsContainer" class="space-y-3">
-          <!-- Fields will be added here -->
-        </div>
-      </div>
-      <div class="flex justify-end space-x-3">
-        <a href="/dashboard" class="px-6 py-2 bg-[#30363d] hover:bg-[#21262c] text-gray-200 rounded-lg transition-colors">Cancel</a>
-        <button type="submit" class="px-6 py-2 bg-primary hover:bg-blue-500 text-white rounded-lg transition-colors">Create Form</button>
-      </div>
-    </form>
-    <script>
-      let fieldCount = 0;
-      function addField() {
-        fieldCount++;
-        const container = document.getElementById('fieldsContainer');
-        const fieldDiv = document.createElement('div');
-        fieldDiv.className = 'bg-[#30363d] p-4 rounded-lg border border-[#30363d] draggable-field cursor-move hover:border-primary transition-colors';
-        fieldDiv.draggable = true;
-        fieldDiv.dataset.fieldIndex = fieldCount;
-        fieldDiv.innerHTML = `
-          <div class="flex items-center gap-3">
-            <div class="flex-shrink-0 text-gray-400 hover:text-primary transition-colors cursor-grab active:cursor-grabbing">
-              <i class="ti ti-grip-vertical text-xl"></i>
+          <%- include('../partials/dashboard-layout', {
+            user: user,
+            currentPage: 'create',
+            pageTitle: 'Create Form',
+            pageDescription: 'Create a new form',
+            showCreateButton: false,
+            body: null
+          }) %>
+          <%~ /* Page content for create-form.ejs */ %>
+          <form id="createFormForm" onsubmit="createForm(event)" class="max-w-4xl mx-auto space-y-6">
+            <div class="bg-[#161b22] rounded-lg border border-[#30363d] p-6">
+              <h2 class="text-lg font-bold mb-4">Form Details</h2>
+              <div class="space-y-4">
+                <div>
+                  <label for="formName" class="block text-sm font-medium text-gray-300 mb-2">Form Name *</label>
+                  <input type="text" id="formName" name="name" required class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus-border-transparent">
+                </div>
+                <div>
+                  <label for="formWebsite" class="block text-sm font-medium text-gray-300 mb-2">Allowed Website URL</label>
+                  <input type="text" id="formWebsite" name="website" placeholder="https://example.com" class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus-border-transparent">
+                  <p class="text-xs text-gray-400 mt-1">Requests will only be accepted from this domain. Leave empty to allow all.</p>
+                </div>
+                <div>
+                  <label for="formDescription" class="block text-sm font-medium text-gray-300 mb-2">Description</label>
+                  <textarea id="formDescription" name="description" class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus-border-transparent" rows="3"></textarea>
+                </div>
+                <div>
+                  <label for="recipientEmail" class="block text-sm font-medium text-gray-300 mb-2">Recipient Email *</label>
+                  <input type="email" id="recipientEmail" name="recipientEmail" required class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus-border-transparent">
+                  <p class="text-xs text-gray-400 mt-1">Submissions will be sent to this email address</p>
+                </div>
+                <div>
+                  <label for="formTheme" class="block text-sm font-medium text-gray-300 mb-2">Form Theme</label>
+                  <select id="formTheme" name="theme" class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary focus-border-transparent">
+                    <option value="dark" selected>Dark</option>
+                    <option value="light">Light</option>
+                    <option value="auto">Auto (System)</option>
+                  </select>
+                  <p class="text-xs text-gray-400 mt-1">Choose the appearance theme for your form</p>
+                </div>
+              </div>
             </div>
-            <div class="flex-1 grid grid-cols-12 gap-3 items-end">
-              <div class="col-span-4">
-                <input type="text" placeholder="Field name (e.g., name)" name="fieldName_${fieldCount}" required class="w-full px-3 py-2 bg-[#161b22] border border-[#30363d] rounded text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary text-sm">
-              </div>
-              <div class="col-span-4">
-                <input type="text" placeholder="Label (e.g., Your Name)" name="fieldLabel_${fieldCount}" required class="w-full px-3 py-2 bg-[#161b22] border border-[#30363d] rounded text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary text-sm">
-              </div>
-              <div class="col-span-2">
-                <select name="fieldType_${fieldCount}" class="w-full px-3 py-2 bg-[#161b22] border border-[#30363d] rounded text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary text-sm">
-                  <option value="text">Text</option>
-                  <option value="email">Email</option>
-                  <option value="textarea">Textarea</option>
-                  <option value="tel">Phone</option>
-                  <option value="url">URL</option>
-                  <option value="number">Number</option>
-                </select>
-              </div>
-              <div class="col-span-1 flex items-center">
-                <label class="flex items-center space-x-2 text-sm text-gray-300">
-                  <input type="checkbox" name="fieldRequired_${fieldCount}" class="rounded">
-                  <span>Required</span>
-                </label>
-              </div>
-              <div class="col-span-1">
-                <button type="button" onclick="this.closest('.draggable-field').remove()" class="w-full px-3 py-2 bg-red-600 hover:bg-red-700 text-white rounded transition-colors">
-                  <i class="ti ti-trash text-lg"></i>
+            <div class="bg-[#161b22] rounded-lg border border-[#30363d] p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-bold">Form Fields</h2>
+                <button type="button" onclick="addField()" class="bg-primary hover:bg-blue-500 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-colors text-sm">
+                  <i class="ti ti-plus text-lg"></i>
+                  <span>Add Field</span>
                 </button>
               </div>
+              <div id="fieldsContainer" class="space-y-3">
+              </div>
             </div>
-          </div>
-        `;
-        container.appendChild(fieldDiv);
-        setupDragAndDrop(fieldDiv);
-      }
-      function setupDragAndDrop(element) {
-        element.addEventListener('dragstart', function(e) {
-          this.classList.add('opacity-50', 'border-primary');
-          e.dataTransfer.effectAllowed = 'move';
-          e.dataTransfer.setData('text/html', this.outerHTML);
-          e.dataTransfer.setData('text/plain', this.dataset.fieldIndex);
-        });
-        element.addEventListener('dragend', function(e) {
-          this.classList.remove('opacity-50', 'border-primary');
-        });
-        element.addEventListener('dragover', function(e) {
-          if (e.preventDefault) {
-            e.preventDefault();
-          }
-          e.dataTransfer.dropEffect = 'move';
-          this.classList.add('border-primary', 'bg-gray-600');
-          return false;
-        });
-        element.addEventListener('dragenter', function(e) {
-          this.classList.add('border-primary', 'bg-gray-600');
-        });
-        element.addEventListener('dragleave', function(e) {
-          this.classList.remove('border-primary', 'bg-gray-600');
-        });
-        element.addEventListener('drop', function(e) {
-          if (e.stopPropagation) {
-            e.stopPropagation();
-          }
-          const draggedIndex = e.dataTransfer.getData('text/plain');
-          const draggedElement = document.querySelector(`[data-field-index="${draggedIndex}"]`);
-          const container = document.getElementById('fieldsContainer');
-          const allFields = Array.from(container.querySelectorAll('.draggable-field'));
-          const targetIndex = allFields.indexOf(this);
-          if (draggedElement !== this) {
-            if (allFields.indexOf(draggedElement) < targetIndex) {
-              container.insertBefore(draggedElement, this.nextSibling);
-            } else {
-              container.insertBefore(draggedElement, this);
+            <div class="flex justify-end space-x-3">
+              <a href="/dashboard" class="px-6 py-2 bg-[#30363d] hover:bg-[#21262c] text-gray-200 rounded-lg transition-colors">Cancel</a>
+              <button type="submit" class="px-6 py-2 bg-primary hover:bg-blue-500 text-white rounded-lg transition-colors">Create Form</button>
+            </div>
+          </form>
+          <script>
+            let fieldCount = 0;
+            function addField() {
+              fieldCount++;
+              const container = document.getElementById('fieldsContainer');
+              const fieldDiv = document.createElement('div');
+              fieldDiv.className = 'bg-[#30363d] p-4 rounded-lg border border-[#30363d] draggable-field cursor-move hover:border-primary transition-colors';
+              fieldDiv.draggable = true;
+              fieldDiv.dataset.fieldIndex = fieldCount;
+              fieldDiv.innerHTML = `
+                <div class="flex items-center gap-3">
+                  <div class="flex-shrink-0 text-gray-400 hover:text-primary transition-colors cursor-grab active:cursor-grabbing">
+                    <i class="ti ti-grip-vertical text-xl"></i>
+                  </div>
+                  <div class="flex-1 grid grid-cols-12 gap-3 items-end">
+                    <div class="col-span-4">
+                      <input type="text" placeholder="Field name" name="fieldName_${fieldCount}" required class="w-full px-3 py-2 bg-[#161b22] border border-[#30363d] rounded text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary text-sm">
+                    </div>
+                    <div class="col-span-4">
+                      <input type="text" placeholder="Label" name="fieldLabel_${fieldCount}" required class="w-full px-3 py-2 bg-[#161b22] border border-[#30363d] rounded text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary text-sm">
+                    </div>
+                    <div class="col-span-2">
+                      <select name="fieldType_${fieldCount}" class="w-full px-3 py-2 bg-[#161b22] border border-[#30363d] rounded text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary text-sm">
+                        <option value="text">Text</option>
+                        <option value="email">Email</option>
+                        <option value="textarea">Textarea</option>
+                        <option value="tel">Phone</option>
+                        <option value="url">URL</option>
+                        <option value="number">Number</option>
+                      </select>
+                    </div>
+                    <div class="col-span-1 flex items-center">
+                      <label class="flex items-center space-x-2 text-sm text-gray-300">
+                        <input type="checkbox" name="fieldRequired_${fieldCount}" class="rounded">
+                        <span>Required</span>
+                      </label>
+                    </div>
+                    <div class="col-span-1">
+                      <button type="button" onclick="this.closest('.draggable-field').remove()" class="w-full px-3 py-2 bg-red-600 hover:bg-red-700 text-white rounded transition-colors">
+                        <i class="ti ti-trash text-lg"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `;
+              container.appendChild(fieldDiv);
+              setupDragAndDrop(fieldDiv);
             }
-          }
-          this.classList.remove('border-primary', 'bg-gray-600');
-          return false;
-        });
-      }
-      document.addEventListener('DOMContentLoaded', function() {
-        const container = document.getElementById('fieldsContainer');
-        container.addEventListener('dragover', function(e) {
-          if (e.preventDefault) {
-            e.preventDefault();
-          }
-          e.dataTransfer.dropEffect = 'move';
-          return false;
-        });
-      });
-      async function createForm(event) {
-        event.preventDefault();
-        const formData = new FormData(event.target);
-        const container = document.getElementById('fieldsContainer');
-        const fieldElements = container.querySelectorAll('.draggable-field');
-        const fields = [];
-        fieldElements.forEach((fieldElement, index) => {
-          const fieldIndex = fieldElement.dataset.fieldIndex;
-          const name = formData.get(`fieldName_${fieldIndex}`);
-          if (name) {
-            fields.push({
-              name: name,
-              label: formData.get(`fieldLabel_${fieldIndex}`),
-              type: formData.get(`fieldType_${fieldIndex}`) || 'text',
-              required: formData.get(`fieldRequired_${fieldIndex}`) === 'on',
-              order: index
+            function setupDragAndDrop(element) {
+              element.addEventListener('dragstart', function(e) {
+                this.classList.add('opacity-50', 'border-primary');
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/html', this.outerHTML);
+                e.dataTransfer.setData('text/plain', this.dataset.fieldIndex);
+              });
+              element.addEventListener('dragend', function(e) {
+                this.classList.remove('opacity-50', 'border-primary');
+              });
+              element.addEventListener('dragover', function(e) {
+                if (e.preventDefault) {
+                  e.preventDefault();
+                }
+                e.dataTransfer.dropEffect = 'move';
+                this.classList.add('border-primary', 'bg-gray-600');
+                return false;
+              });
+              element.addEventListener('dragenter', function(e) {
+                this.classList.add('border-primary', 'bg-gray-600');
+              });
+              element.addEventListener('dragleave', function(e) {
+                this.classList.remove('border-primary', 'bg-gray-600');
+              });
+              element.addEventListener('drop', function(e) {
+                if (e.stopPropagation) {
+                  e.stopPropagation();
+                }
+                const draggedIndex = e.dataTransfer.getData('text/plain');
+                const draggedElement = document.querySelector(`[data-field-index="${draggedIndex}"]`);
+                const container = document.getElementById('fieldsContainer');
+                const allFields = Array.from(container.querySelectorAll('.draggable-field'));
+                const targetIndex = allFields.indexOf(this);
+                if (draggedElement !== this) {
+                  if (allFields.indexOf(draggedElement) < targetIndex) {
+                    container.insertBefore(draggedElement, this.nextSibling);
+                  } else {
+                    container.insertBefore(draggedElement, this);
+                  }
+                }
+                this.classList.remove('border-primary', 'bg-gray-600');
+                return false;
+              });
+            }
+            document.addEventListener('DOMContentLoaded', function() {
+              const container = document.getElementById('fieldsContainer');
+              container.addEventListener('dragover', function(e) {
+                if (e.preventDefault) {
+                  e.preventDefault();
+                }
+                e.dataTransfer.dropEffect = 'move';
+                return false;
+              });
             });
-          }
-        });
-        const data = {
-          name: formData.get('name'),
-          description: formData.get('description'),
-          recipientEmail: formData.get('recipientEmail'),
-          theme: formData.get('theme') || 'dark',
-          website: formData.get('website') || '',
-          fields: fields
-        };
-        try {
-          const response = await fetch('/api/form/create', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(data)
-          });
-          const result = await response.json();
-          if (result.success) {
-            window.location.href = '/dashboard';
-          } else {
-            alert('Error: ' + (result.error || 'Failed to create form'));
-          }
-        } catch (error) {
-          alert('Error: ' + error.message);
-        }
-      }
-      window.onload = function() {
-        addField();
-      }
-    </script>
-  `
-}) %>
+            async function createForm(event) {
+              event.preventDefault();
+              const formData = new FormData(event.target);
+              const container = document.getElementById('fieldsContainer');
+              const fieldElements = container.querySelectorAll('.draggable-field');
+              const fields = [];
+              fieldElements.forEach(function(fieldElement, index) {
+                const fieldIndex = fieldElement.dataset.fieldIndex;
+                const name = formData.get(`fieldName_${fieldIndex}`);
+                if (name) {
+                  fields.push({
+                    name: name,
+                    label: formData.get(`fieldLabel_${fieldIndex}`),
+                    type: formData.get(`fieldType_${fieldIndex}`) || 'text',
+                    required: formData.get(`fieldRequired_${fieldIndex}`) === 'on',
+                    order: index
+                  });
+                }
+              });
+              const data = {
+                name: formData.get('name'),
+                description: formData.get('description'),
+                recipientEmail: formData.get('recipientEmail'),
+                theme: formData.get('theme') || 'dark',
+                website: formData.get('website') || '',
+                fields: fields
+              };
+              try {
+                const response = await fetch('/api/form', {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json'
+                  },
+                  body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                if (result.success) {
+                  window.location.href = '/dashboard';
+                } else {
+                  alert('Error: ' + (result.error || 'Failed to create form'));
+                }
+              } catch (error) {
+                alert('Error: ' + error.message);
+              }
+            }
+          </script>
 
