@@ -1,0 +1,45 @@
+<%- include('../partials/header') %>
+
+  <div class="dashboard-container">
+    <div class="container">
+      <div class="dashboard-header">
+        <a href="/dashboard" class="btn btn-secondary">← Back to Dashboard</a>
+        <h1><%= form.name %></h1>
+      </div>
+
+      <% if (form.description) { %>
+        <p class="form-description"><%= form.description %></p>
+      <% } %>
+
+      <div class="submissions-section">
+        <h2>Submissions (<%= submissions.length %>)</h2>
+        
+        <% if (submissions && submissions.length > 0) { %>
+          <div class="submissions-list">
+            <% submissions.forEach(submission => { %>
+              <div class="submission-card">
+                <div class="submission-header">
+                  <span class="submission-date"><%= new Date(submission.createdAt).toLocaleString() %></span>
+                </div>
+                <div class="submission-data">
+                  <% form.fields.forEach(field => { %>
+                    <div class="submission-field">
+                      <strong><%= field.label %>:</strong>
+                      <span><%= submission.data[field.name] || 'N/A' %></span>
+                    </div>
+                  <% }); %>
+                </div>
+              </div>
+            <% }); %>
+          </div>
+        <% } else { %>
+          <div class="empty-state">
+            <p>No submissions yet. Share your form to start receiving submissions!</p>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+<%- include('../partials/footer') %>
+

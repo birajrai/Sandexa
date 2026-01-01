@@ -1,0 +1,187 @@
+const express = require('express');
+const router = express.Router();
+const Form = require('../../models/Form');
+const Submission = require('../../models/Submission');
+const nodemailer = require('nodemailer');
+const config = require('../../config');
+const { validateSubmission } = require('../../utils/validators');
+const { generateFormId, getClientIP, sanitizeInput } = require('../../utils/helpers');
+
+// Middleware to ensure user is authenticated
+function ensureAuthenticated(req, res, next) {
+  if (req.isAuthenticated()) {
+    return next();
+  }
+  res.status(401).json({ error: 'Unauthorized' });
+}
+
+// Create a new form
+router.post('/create', ensureAuthenticated, async (req, res) => {
+  try {
+    const { name, description, fields, recipientEmail } = req.body;
+
+    if (!name || !fields || !Array.isArray(fields) || fields.length === 0 || !recipientEmail) {
+      return res.status(400).json({ error: 'Missing required fields' });
+    }
+
+    const formId = generateFormId();
+    const form = new Form({
+      owner: req.user._id,
+      name,
+      description: description || '',
+      fields: fields.map((field, index) => ({
+        name: field.name,
+        type: field.type || 'text',
+        label: field.label || field.name,
+        placeholder: field.placeholder || '',
+        required: field.required || false,
+        order: index
+      })),
+      recipientEmail,
+      formId
+    });
+
+    await form.save();
+
+    res.json({
+      success: true,
+      form: {
+        id: form._id,
+        formId: form.formId,
+        name: form.name,
+        embedCode: `<script src="${config.baseURL}/js/embed.js" data-form-id="${form.formId}"></script>`
+      }
+    });
+  } catch (error) {
+    console.error('Form creation error:', error);
+    res.status(500).json({ error: 'Failed to create form' });
+  }
+});
+
+// Delete a form
+router.delete('/:formId', ensureAuthenticated, async (req, res) => {
+  try {
+    const form = await Form.findOne({
+      _id: req.params.formId,
+      owner: req.user._id
+    });
+
+    if (!form) {
+      return res.status(404).json({ error: 'Form not found' });
+    }
+
+    // Delete all submissions for this form
+    await Submission.deleteMany({ form: form._id });
+    
+    // Delete the form
+    await Form.deleteOne({ _id: form._id });
+
+    res.json({ success: true });
+  } catch (error) {
+    console.error('Form deletion error:', error);
+    res.status(500).json({ error: 'Failed to delete form' });
+  }
+});
+
+// Submit form data (public endpoint)
+router.post('/submit/:formId', async (req, res) => {
+  try {
+    const form = await Form.findOne({ formId: req.params.formId });
+
+    if (!form) {
+      return res.status(404).json({ error: 'Form not found' });
+    }
+
+    // Honeypot check
+    if (form.honeypot && req.body.website) {
+      // This is likely a bot
+      return res.json({ success: true }); // Silent fail
+    }
+
+    // Validate submission
+    const validation = validateSubmission(form, req.body);
+    if (!validation.valid) {
+      return res.status(400).json({ error: validation.errors.join(', ') });
+    }
+
+    // Sanitize and prepare submission data
+    const submissionData = new Map();
+    for (const field of form.fields) {
+      const value = req.body[field.name] || '';
+      submissionData.set(field.name, sanitizeInput(value));
+    }
+
+    // Save submission
+    const submission = new Submission({
+      form: form._id,
+      data: submissionData,
+      ipAddress: getClientIP(req),
+      userAgent: req.headers['user-agent'] || ''
+    });
+    await submission.save();
+
+    // Send email notification
+    try {
+      const transporter = nodemailer.createTransport({
+        host: config.mail.host,
+        port: config.mail.port,
+        secure: config.mail.secure,
+        auth: config.mail.auth
+      });
+
+      // Build email body
+      let emailBody = `<h2>New Submission for "${form.name}"</h2>`;
+      emailBody += `<p><strong>Submitted:</strong> ${new Date().toLocaleString()}</p>`;
+      emailBody += `<hr>`;
+      
+      for (const field of form.fields) {
+        const value = submissionData.get(field.name) || '';
+        emailBody += `<p><strong>${field.label}:</strong> ${value}</p>`;
+      }
+
+      emailBody += `<hr>`;
+      emailBody += `<p><small>IP: ${submission.ipAddress}</small></p>`;
+
+      await transporter.sendMail({
+        from: config.mail.auth.user,
+        to: form.recipientEmail,
+        subject: `New Submission: ${form.name}`,
+        html: emailBody
+      });
+    } catch (emailError) {
+      console.error('Email sending error:', emailError);
+      // Don't fail the submission if email fails
+    }
+
+    res.json({ success: true, message: 'Form submitted successfully' });
+  } catch (error) {
+    console.error('Form submission error:', error);
+    res.status(500).json({ error: 'Failed to submit form' });
+  }
+});
+
+// Get form details (for embed)
+router.get('/embed/:formId', async (req, res) => {
+  try {
+    const form = await Form.findOne({ formId: req.params.formId }).lean();
+
+    if (!form) {
+      return res.status(404).json({ error: 'Form not found' });
+    }
+
+    res.json({
+      success: true,
+      form: {
+        id: form.formId,
+        name: form.name,
+        fields: form.fields
+      }
+    });
+  } catch (error) {
+    console.error('Form fetch error:', error);
+    res.status(500).json({ error: 'Failed to fetch form' });
+  }
+});
+
+module.exports = router;
+

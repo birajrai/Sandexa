@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title || 'Sandexa' %></title>
+  <link rel="stylesheet" href="/css/main.css">
+  <% if (typeof dashboard !== 'undefined' && dashboard) { %>
+    <link rel="stylesheet" href="/css/dashboard.css">
+  <% } %>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="/" class="logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="9" y1="9" x2="15" y2="9"></line>
+            <line x1="9" y1="15" x2="15" y2="15"></line>
+          </svg>
+          <span>Sandexa</span>
+        </a>
+        <nav class="nav">
+          <% if (user) { %>
+            <a href="/dashboard" class="nav-link">Dashboard</a>
+            <a href="/auth/logout" class="nav-link">Logout</a>
+            <% if (user.avatar) { %>
+              <img src="<%= user.avatar %>" alt="<%= user.displayName %>" class="avatar">
+            <% } %>
+          <% } else { %>
+            <a href="/login" class="nav-link">Login</a>
+          <% } %>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="main-content">
+
