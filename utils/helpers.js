@@ -11,8 +11,9 @@ function generateFormId() {
  * Sanitize user input to prevent XSS
  */
 function sanitizeInput(input) {
-  if (typeof input !== 'string') return input;
-  return input
+  if (input === null || input === undefined) return '';
+  const str = String(input);
+  return str
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -39,10 +40,10 @@ function formatDate(date) {
  */
 function getClientIP(req) {
   return req.headers['x-forwarded-for']?.split(',')[0]?.trim() ||
-         req.headers['x-real-ip'] ||
-         req.connection.remoteAddress ||
-         req.socket.remoteAddress ||
-         'unknown';
+    req.headers['x-real-ip'] ||
+    req.connection.remoteAddress ||
+    req.socket.remoteAddress ||
+    'unknown';
 }
 
 module.exports = {
