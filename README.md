@@ -2,6 +2,8 @@
 
 A web platform that enables users to create contact forms without configuring SMTP. Users authenticate via GitHub OAuth, create forms, obtain embed codes, and receive submissions directly via email.
 
+🌐 **Live Demo:** [https://sandexa.calypsostudio.tech/](https://sandexa.calypsostudio.tech/)
+
 ## Features
 
 - 🔐 **GitHub OAuth Authentication** - Secure login with your GitHub account
@@ -44,6 +46,8 @@ A web platform that enables users to create contact forms without configuring SM
 3. **Set up environment variables**
 
    Create a `.env` file in the root directory:
+   
+   **For Development:**
    ```env
    GITHUB_CLIENT_ID=your-github-client-id
    GITHUB_CLIENT_SECRET=your-github-client-secret
@@ -58,12 +62,29 @@ A web platform that enables users to create contact forms without configuring SM
    PORT=3000
    BASE_URL=http://localhost:3000
    ```
+   
+   **For Production:**
+   ```env
+   GITHUB_CLIENT_ID=your-github-client-id
+   GITHUB_CLIENT_SECRET=your-github-client-secret
+   GITHUB_CALLBACK_URL=https://sandexa.calypsostudio.tech/auth/github/callback
+   SESSION_SECRET=your-super-secret-session-key
+   MONGO_URI=your-mongodb-connection-string
+   MAIL_HOST=smtp.gmail.com
+   MAIL_PORT=587
+   MAIL_SECURE=false
+   MAIL_USER=your-email@gmail.com
+   MAIL_PASS=your-app-password
+   PORT=10000
+   BASE_URL=https://sandexa.calypsostudio.tech
+   ```
 
 4. **Set up GitHub OAuth App**
 
    - Go to GitHub Settings → Developer settings → OAuth Apps
    - Create a new OAuth App
-   - Set Authorization callback URL to: `http://localhost:3000/auth/github/callback`
+   - For development: Set Authorization callback URL to: `http://localhost:3000/auth/github/callback`
+   - For production: Set Authorization callback URL to: `https://sandexa.calypsostudio.tech/auth/github/callback`
    - Copy Client ID and Client Secret to your `.env` file
 
 5. **Set up MongoDB**
