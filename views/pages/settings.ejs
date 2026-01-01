@@ -1,43 +1,43 @@
 <%- include('../partials/dashboard-header', { user, currentPage: 'settings' , pageTitle: 'Account Settings' ,
   pageDescription: 'Manage your profile and account preferences' }) %>
 
-  <div class="max-w-4xl mx-auto space-y-8 pb-10">
+  <div class="max-w-4xl mx-auto space-y-5 pb-6">
     <!-- Profile Section -->
-    <div class="bg-bg-secondary rounded-[32px] border border-border-color p-8 shadow-sm">
-      <h2 class="text-xl font-bold mb-6 flex items-center space-x-2">
+    <div class="bg-bg-secondary rounded-2xl border border-border-color p-5 shadow-sm">
+      <h2 class="text-lg font-bold mb-4 flex items-center space-x-2">
         <i class="ti ti-user-circle text-primary"></i>
         <span>Profile Information</span>
       </h2>
-      <div class="flex flex-col md:flex-row md:items-center space-y-6 md:space-y-0 md:space-x-8">
+      <div class="flex flex-col md:flex-row md:items-center space-y-4 md:space-y-0 md:space-x-6">
         <div class="relative group">
           <% if (user && user.avatar) { %>
             <img src="<%= user.avatar %>" alt="<%= user.displayName %>"
-              class="w-32 h-32 rounded-[2rem] border-2 border-border-color shadow-xl">
+              class="w-20 h-20 rounded-2xl border-2 border-border-color shadow-xl">
             <% } else { %>
               <div
-                class="w-32 h-32 rounded-[2rem] bg-bg-tertiary flex items-center justify-center border-2 border-border-color">
-                <i class="ti ti-user text-5xl text-text-muted"></i>
+                class="w-20 h-20 rounded-2xl bg-bg-tertiary flex items-center justify-center border-2 border-border-color">
+                <i class="ti ti-user text-3xl text-text-muted"></i>
               </div>
               <% } %>
-                <div class="absolute -bottom-2 -right-2 bg-primary text-white p-2 rounded-xl shadow-lg">
-                  <i class="ti ti-brand-github text-lg"></i>
+                <div class="absolute -bottom-1.5 -right-1.5 bg-primary text-white p-1.5 rounded-lg shadow-lg">
+                  <i class="ti ti-brand-github text-sm"></i>
                 </div>
         </div>
 
         <div class="flex-1 space-y-1">
-          <h3 class="text-2xl font-extrabold text-white">
+          <h3 class="text-xl font-extrabold text-white">
             <%= user ? user.displayName : 'Guest User' %>
           </h3>
-          <p class="text-text-secondary font-mono">@<%= user ? user.username : 'guest' %>
+          <p class="text-text-secondary font-mono text-sm">@<%= user ? user.username : 'guest' %>
           </p>
-          <div class="flex items-center space-x-4 mt-3">
-            <div class="flex items-center space-x-2 text-sm text-text-muted">
+          <div class="flex items-center space-x-4 mt-2">
+            <div class="flex items-center space-x-2 text-xs text-text-muted">
               <i class="ti ti-mail"></i>
               <span>
                 <%= user && user.email ? user.email : 'No email linked' %>
               </span>
             </div>
-            <div class="flex items-center space-x-2 text-sm text-text-muted">
+            <div class="flex items-center space-x-2 text-xs text-text-muted">
               <i class="ti ti-calendar"></i>
               <span>Joined <%= user && user.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'Today' %>
               </span>
@@ -46,10 +46,10 @@
         </div>
       </div>
 
-      <div class="mt-8 pt-6 border-t border-border-color/50">
+      <div class="mt-5 pt-4 border-t border-border-color/50">
         <div
-          class="flex items-start space-x-3 text-xs text-text-muted bg-primary/5 p-4 rounded-2xl border border-primary/10">
-          <i class="ti ti-info-circle text-primary text-base"></i>
+          class="flex items-start space-x-3 text-[10px] text-text-muted bg-primary/5 p-3 rounded-xl border border-primary/10">
+          <i class="ti ti-info-circle text-primary text-sm"></i>
           <p class="leading-relaxed">
             Your profile data is automatically synchronized with your GitHub account. To modify your display name,
             avatar, or email, please update your settings directly on GitHub.
@@ -59,26 +59,26 @@
     </div>
 
     <!-- Email Delivery Settings -->
-    <div class="bg-bg-secondary rounded-[32px] border border-border-color p-8 shadow-sm">
-      <h2 class="text-xl font-bold mb-6 flex items-center space-x-2">
+    <div class="bg-bg-secondary rounded-2xl border border-border-color p-5 shadow-sm">
+      <h2 class="text-lg font-bold mb-4 flex items-center space-x-2">
         <i class="ti ti-mail-check text-primary"></i>
         <span>Verified Delivery Email</span>
       </h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-        <div class="space-y-4">
-          <p class="text-sm text-text-secondary">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        <div class="space-y-3">
+          <p class="text-xs text-text-secondary">
             Set a global recipient email for all your forms. You will receive a verification link to confirm this
             address.
           </p>
 
           <% if (locals.cooldownDaysLeft> 0) { %>
-            <div class="p-4 bg-bg-tertiary rounded-2xl border border-border-color">
-              <div class="flex items-center space-x-3 text-yellow-500 mb-2">
-                <i class="ti ti-lock text-xl"></i>
-                <span class="font-bold">Email Update Locked</span>
+            <div class="p-3 bg-bg-tertiary rounded-xl border border-border-color">
+              <div class="flex items-center space-x-3 text-yellow-500 mb-1.5">
+                <i class="ti ti-lock text-lg"></i>
+                <span class="font-bold text-sm">Email Update Locked</span>
               </div>
-              <p class="text-xs text-text-muted leading-relaxed">
+              <p class="text-[10px] text-text-muted leading-relaxed">
                 For security reasons, you cannot change your email address right now.
                 <br>
                 You will be able to update your email again in <strong class="text-white">
@@ -91,45 +91,45 @@
               <div class="relative">
                 <input type="email" id="globalEmailInput" placeholder="verified@yourdomain.com"
                   value="<%= user.email || '' %>"
-                  class="w-full px-5 py-3.5 bg-bg-primary border border-border-color rounded-2xl text-white placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all">
+                  class="w-full px-4 py-2.5 bg-bg-primary border border-border-color rounded-xl text-white placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm">
               </div>
 
               <!-- Turnstile -->
               <div class="cf-turnstile" data-sitekey="<%= turnstileSiteKey %>" data-theme="dark"></div>
 
               <button onclick="updateGlobalEmail()" id="saveEmailBtn"
-                class="w-full md:w-auto px-8 py-3 bg-primary text-white rounded-xl font-bold hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary/20">
+                class="w-full md:w-auto px-6 py-2.5 bg-primary text-white rounded-xl font-bold hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary/20 text-xs">
                 Update & Verify
               </button>
               <% } %>
         </div>
 
-        <div class="p-6 bg-bg-tertiary/30 rounded-3xl border border-border-color space-y-4">
+        <div class="p-4 bg-bg-tertiary/30 rounded-2xl border border-border-color space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-text-secondary uppercase tracking-widest">Verification Status</span>
+            <span class="text-[10px] font-bold text-text-secondary uppercase tracking-widest">Verification Status</span>
             <% if (user.emailVerified) { %>
               <span
-                class="px-3 py-1 bg-accent/20 text-accent rounded-full text-[10px] font-bold uppercase tracking-widest border border-accent/20">Verified</span>
+                class="px-2.5 py-0.5 bg-accent/20 text-accent rounded-full text-[10px] font-bold uppercase tracking-widest border border-accent/20">Verified</span>
               <% } else if (user.email) { %>
                 <span
-                  class="px-3 py-1 bg-yellow-500/20 text-yellow-500 rounded-full text-[10px] font-bold uppercase tracking-widest border border-yellow-500/20">Pending
+                  class="px-2.5 py-0.5 bg-yellow-500/20 text-yellow-500 rounded-full text-[10px] font-bold uppercase tracking-widest border border-yellow-500/20">Pending
                   Verification</span>
                 <% } else { %>
                   <span
-                    class="px-3 py-1 bg-bg-tertiary text-text-muted rounded-full text-[10px] font-bold uppercase tracking-widest border border-border-color">Not
+                    class="px-2.5 py-0.5 bg-bg-tertiary text-text-muted rounded-full text-[10px] font-bold uppercase tracking-widest border border-border-color">Not
                     Set</span>
                   <% } %>
           </div>
 
           <% if (user.email && !user.emailVerified) { %>
-            <div class="space-y-3">
+            <div class="space-y-2">
               <p class="text-[10px] text-text-muted font-medium">
                 We've sent a verification link to <span class="text-white">
                   <%= user.email %>
                 </span>.
                 Please check your inbox (and spam folder).
               </p>
-              <div class="p-3 bg-yellow-500/10 rounded-xl border border-yellow-500/20">
+              <div class="p-2.5 bg-yellow-500/10 rounded-lg border border-yellow-500/20">
                 <p class="text-[10px] text-yellow-500">
                   <i class="ti ti-alert-triangle mr-1"></i>
                   Forms will not send emails to this address until it is verified.
@@ -137,7 +137,7 @@
               </div>
             </div>
             <% } else if (user.emailVerified) { %>
-              <div class="p-3 bg-accent/10 rounded-xl border border-accent/20">
+              <div class="p-2.5 bg-accent/10 rounded-lg border border-accent/20">
                 <p class="text-[10px] text-accent">
                   <i class="ti ti-check mr-1"></i>
                   You are all set! Submissions will be sent to this email.
@@ -156,40 +156,40 @@
     </div>
 
     <!-- Account & Status -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <div class="bg-bg-secondary rounded-[32px] border border-border-color p-8 shadow-sm">
-        <h2 class="text-lg font-bold mb-4 flex items-center space-x-2">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-bg-secondary rounded-2xl border border-border-color p-5 shadow-sm">
+        <h2 class="text-lg font-bold mb-3 flex items-center space-x-2">
           <i class="ti ti-shield-check text-accent"></i>
           <span>Account Status</span>
         </h2>
-        <div class="space-y-4">
-          <div class="flex items-center justify-between p-4 bg-bg-tertiary/30 rounded-2xl border border-border-color">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between p-3 bg-bg-tertiary/30 rounded-xl border border-border-color">
             <div>
-              <p class="text-sm font-bold text-white uppercase tracking-tight">Access Level</p>
-              <p class="text-xs text-text-secondary mt-0.5">Community Plan</p>
+              <p class="text-xs font-bold text-white uppercase tracking-tight">Access Level</p>
+              <p class="text-[10px] text-text-secondary mt-0.5">Community Plan</p>
             </div>
             <span
-              class="px-3 py-1 bg-accent/20 text-accent rounded-full text-[10px] font-bold uppercase tracking-widest border border-accent/20">Verified</span>
+              class="px-2.5 py-0.5 bg-accent/20 text-accent rounded-full text-[10px] font-bold uppercase tracking-widest border border-accent/20">Verified</span>
           </div>
         </div>
       </div>
 
-      <div class="bg-bg-secondary rounded-[32px] border border-border-color p-8 shadow-sm">
-        <h2 class="text-lg font-bold mb-4 flex items-center space-x-2">
+      <div class="bg-bg-secondary rounded-2xl border border-border-color p-5 shadow-sm">
+        <h2 class="text-lg font-bold mb-3 flex items-center space-x-2">
           <i class="ti ti-chart-pie text-purple-400"></i>
           <span>Usage Limits</span>
         </h2>
-        <div class="space-y-4">
-          <div class="flex items-center justify-between p-4 bg-bg-tertiary/30 rounded-2xl border border-border-color">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between p-3 bg-bg-tertiary/30 rounded-xl border border-border-color">
             <div>
-              <p class="text-sm font-bold text-white uppercase tracking-tight">Active Forms</p>
-              <p class="text-xs text-text-secondary mt-0.5">Maximum form endpoints</p>
+              <p class="text-xs font-bold text-white uppercase tracking-tight">Active Forms</p>
+              <p class="text-[10px] text-text-secondary mt-0.5">Maximum form endpoints</p>
             </div>
             <div class="text-right">
-              <span class="text-lg font-bold text-white">
+              <span class="text-base font-bold text-white">
                 <%= activeFormCount %>
               </span>
-              <span class="text-xs text-text-muted">/ <%= maxForms %></span>
+              <span class="text-[10px] text-text-muted">/ <%= maxForms %></span>
             </div>
           </div>
         </div>
@@ -197,19 +197,19 @@
     </div>
 
     <!-- Danger Zone -->
-    <div class="bg-bg-secondary rounded-[32px] border border-red-500/20 p-8 shadow-sm">
-      <h2 class="text-xl font-bold mb-6 text-red-500 flex items-center space-x-2">
+    <div class="bg-bg-secondary rounded-2xl border border-red-500/20 p-5 shadow-sm">
+      <h2 class="text-lg font-bold mb-4 text-red-500 flex items-center space-x-2">
         <i class="ti ti-alert-octagon"></i>
         <span>Danger Zone</span>
       </h2>
       <div
-        class="flex flex-col sm:flex-row items-center justify-between p-6 bg-red-500/5 rounded-3xl border border-red-500/10 space-y-4 sm:space-y-0 text-center sm:text-left">
+        class="flex flex-col sm:flex-row items-center justify-between p-4 bg-red-500/5 rounded-xl border border-red-500/10 space-y-3 sm:space-y-0 text-center sm:text-left">
         <div>
-          <h3 class="font-bold text-white">Sign out of all sessions</h3>
-          <p class="text-sm text-text-muted mt-1">This will log you out of Sandexa on this device.</p>
+          <h3 class="font-bold text-white text-sm">Sign out of all sessions</h3>
+          <p class="text-xs text-text-muted mt-0.5">This will log you out of Sandexa on this device.</p>
         </div>
         <a href="/auth/logout"
-          class="px-8 py-3 bg-red-600 hover:bg-red-700 text-white rounded-2xl font-bold transition-all shadow-lg shadow-red-600/20 active:scale-95">
+          class="px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold transition-all shadow-lg shadow-red-600/20 active:scale-95 text-xs">
           Logout Now
         </a>
       </div>
