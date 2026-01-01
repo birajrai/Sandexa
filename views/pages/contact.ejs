@@ -1,8 +1,8 @@
 <%- include('../partials/header', { title: 'Contact - Sandexa', description: 'Contact Sandexa for support, feedback, or business inquiries.', canonicalPath: '/contact' }) %>
 
 <div class="container mx-auto px-4 py-12 max-w-2xl">
-  <h1 class="text-3xl font-bold mb-4">Contact Us</h1>
-  <p class="mb-6 text-text-secondary">Have a question, feedback, or business inquiry? Fill out the form below and we’ll get back to you as soon as possible.</p>
+  <h1 class="text-2xl font-bold mb-4">Contact Us</h1>
+  <p class="mb-4 text-text-secondary text-sm">Fill out the form and we’ll reply soon.</p>
   <form action="/contact" method="POST" class="space-y-6" id="contactForm">
     <div>
       <label for="name" class="block text-sm font-bold mb-1">Your Name</label>
@@ -23,7 +23,7 @@
     </div>
     <div>
       <label for="message" class="block text-sm font-bold mb-1">Message</label>
-      <textarea id="message" name="message" rows="5" class="w-full rounded-lg border border-border-color bg-bg-secondary px-4 py-2 text-text-primary focus:outline-none focus:ring-2 focus:ring-primary" required></textarea>
+      <textarea id="message" name="message" rows="3" class="w-full rounded-lg border border-border-color bg-bg-secondary px-4 py-2 text-text-primary focus:outline-none focus:ring-2 focus:ring-primary" required></textarea>
     </div>
     <div>
       <!-- Cloudflare Turnstile CAPTCHA -->
