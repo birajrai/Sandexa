@@ -23,6 +23,10 @@ const userSchema = new mongoose.Schema({
     type: Boolean,
     default: false
   },
+  emailLastUpdated: {
+    type: Date,
+    default: null
+  },
   verificationToken: {
     type: String,
     default: ''

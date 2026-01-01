@@ -25,6 +25,12 @@ module.exports = {
 
   // App settings
   port: 10000,
-  baseURL: 'https://sandexa.calypsostudio.tech'
+  baseURL: 'https://sandexa.calypsostudio.tech',
+
+  // Cloudflare Turnstile
+  turnstile: {
+    siteKey: '0x4AAAAAAB-b-PLsOvYxdt0U', // Testing key
+    secretKey: '0x4AAAAAAB-b-DRsuGx2zIXb1c-RvqTRO1I' // Testing key
+  }
 };
 

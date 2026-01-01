@@ -20,11 +20,14 @@ async function sendVerificationEmail(email, token) {
       <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #eee; border-radius: 10px;">
         <h2 style="color: #58a6ff;">Verify your email</h2>
         <p>Hello,</p>
-        <p>You requested to set this email as your global delivery address for Sandexa forms. Please use the following token to verify your email:</p>
-        <div style="background: #f6f8fa; padding: 15px; border-radius: 5px; text-align: center; font-size: 24px; font-weight: bold; letter-spacing: 5px; color: #333;">
-          ${token}
+        <p>You requested to update your global delivery address for Sandexa forms. Please click the button below to verify your email address:</p>
+        <div style="text-align: center; margin: 30px 0;">
+          <a href="${config.baseURL}/dashboard/settings/verify-email?token=${token}" style="background-color: #238636; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 16px;">Verify Email Address</a>
         </div>
-        <p>This token will expire in 24 hours.</p>
+        <p style="color: #666; font-size: 14px;">Or copy and paste this link into your browser:</p>
+        <p style="background: #f6f8fa; padding: 10px; border-radius: 5px; font-size: 12px; color: #333; word-break: break-all;">
+          ${config.baseURL}/dashboard/settings/verify-email?token=${token}
+        </p>
         <p>If you didn't request this, you can safely ignore this email.</p>
         <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;">
         <p style="font-size: 12px; color: #888;">&copy; ${new Date().getFullYear()} Sandexa Form Service</p>

@@ -4,6 +4,7 @@ const Form = require('../models/Form');
 const User = require('../models/User');
 const Submission = require('../models/Submission');
 const crypto = require('crypto');
+const config = require('../config');
 const { sendVerificationEmail } = require('../utils/mailer');
 
 
@@ -179,7 +180,9 @@ router.get('/settings', ensureAuthenticated, async (req, res) => {
   try {
     res.render('pages/settings', {
       title: 'Settings - Sandexa',
-      user: req.user
+      user: req.user,
+      turnstileSiteKey: config.turnstile.siteKey,
+      verified: req.query.verified
     });
   } catch (error) {
     console.error('Settings page error:', error);
@@ -193,33 +196,106 @@ router.get('/settings', ensureAuthenticated, async (req, res) => {
 // Update global email settings
 router.post('/settings/email', ensureAuthenticated, async (req, res) => {
   try {
-    const email = req.body.email.trim();
+    const { email, turnstileToken } = req.body;
     if (!email) return res.status(400).json({ error: 'Email is required' });
 
-    const verificationToken = crypto.randomBytes(3).toString('hex').toUpperCase();
-    console.log(`[DEBUG] Generated verification token for ${email}: ${verificationToken}`);
+    // START: Turnstile Verification
+    if (!turnstileToken) return res.status(400).json({ error: 'Please complete the security check' });
+
+    // Note: Actual implementation would fetch Cloudflare here. 
+    // Using a mocked check if secret is testing key or implementing the fetch.
+    try {
+      const turnstileVerify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          secret: config.turnstile.secretKey,
+          response: turnstileToken
+        })
+      });
+      const turnstileData = await turnstileVerify.json();
+      if (!turnstileData.success) {
+        return res.status(400).json({ error: 'Security check failed' });
+      }
+    } catch (err) {
+      console.error('Turnstile error:', err);
+      // Fail open or closed? Safer to fail closed but for dev maybe log?
+      return res.status(500).json({ error: 'Security validation error' });
+    }
+    // END: Turnstile Verification
+
+    const user = await User.findById(req.user._id);
+
+    // 30-day cooldown check
+    if (user.emailVerified && user.emailLastUpdated) {
+      const daysSinceUpdate = (Date.now() - new Date(user.emailLastUpdated).getTime()) / (1000 * 60 * 60 * 24);
+      if (daysSinceUpdate < 30) {
+        return res.status(400).json({
+          error: `You can only change your verified email once every 30 days. Please wait ${Math.ceil(30 - daysSinceUpdate)} days.`
+        });
+      }
+    }
+
+    const verificationToken = crypto.randomBytes(32).toString('hex');
+    console.log(`[DEBUG] Generated verification link for ${email}: ${config.baseURL}/dashboard/settings/verify-email?token=${verificationToken}`);
 
     await User.findByIdAndUpdate(req.user._id, {
-      email,
+      email: email.trim(),
       emailVerified: false,
-      verificationToken
+      verificationToken,
+      emailLastUpdated: Date.now()
     });
 
     try {
-      await sendVerificationEmail(email, verificationToken);
+      await sendVerificationEmail(email.trim(), verificationToken);
     } catch (mailError) {
       console.error('Failed to send verification email:', mailError);
     }
 
-    res.json({ success: true });
+    res.json({ success: true, message: 'Verification link sent!' });
   } catch (error) {
     console.error('Update email error:', error);
     res.status(500).json({ error: 'Failed to update email' });
   }
 });
 
-// Verify email
-router.post('/settings/verify', ensureAuthenticated, async (req, res) => {
+// Verify email via Link
+router.get('/settings/verify-email', async (req, res) => {
+  try {
+    const { token } = req.query;
+    if (!token) return res.render('pages/error', { title: 'Error', error: 'Invalid verification link' });
+
+    const user = await User.findOne({ verificationToken: token });
+
+    if (user) {
+      user.emailVerified = true;
+      user.verificationToken = '';
+      await user.save();
+
+      // If user is logged in, redirect to settings with success
+      // If not logged in, they might need to login. 
+      // Current flow: "ensureAuthenticated" isn't on this specific route handler wrapper?
+      // Wait, I should probably redirect to login if they aren't logged in, but email verification 
+      // often works without login effectively if the token is unique enough.
+      // However, for security, maybe require login?
+      // The user object was found via token, so we know who it is.
+      // I'll redirect to dashboard/settings with a query param for success toast.
+
+      // Re-login might be needed if session is separate.
+      // But I'll just redirect to /dashboard/settings
+
+      return res.redirect('/dashboard/settings?verified=true');
+    } else {
+      return res.render('pages/error', { title: 'Invalid Link', error: 'Verification link is invalid or expired.' });
+    }
+  } catch (error) {
+    console.error('Verify email link error:', error);
+    res.status(500).render('pages/error', { title: 'Error', error: 'Verification failed' });
+  }
+});
+
+// Legacy/Manual Verify (Optional, could remove or keep for testing)
+router.post('/settings/verify-legacy', ensureAuthenticated, async (req, res) => {
   try {
     const { token } = req.body;
     if (!token) return res.status(400).json({ error: 'Token is required' });
