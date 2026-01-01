@@ -15,16 +15,10 @@
                 <h3><%= form.name %></h3>
                 <div class="form-actions">
                   <button class="btn-icon" onclick="copyEmbedCode('<%= form.formId %>')" title="Copy Embed Code">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
+                    <i class="ti ti-copy"></i>
                   </button>
                   <button class="btn-icon btn-danger" onclick="deleteForm('<%= form._id %>')" title="Delete Form">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <polyline points="3 6 5 6 21 6"></polyline>
-                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                    </svg>
+                    <i class="ti ti-trash"></i>
                   </button>
                 </div>
               </div>
@@ -59,10 +53,7 @@
       <div class="modal-header">
         <h2>Create New Form</h2>
         <button class="btn-icon" onclick="closeCreateFormModal()">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
+          <i class="ti ti-x"></i>
         </button>
       </div>
       <form id="createFormForm" onsubmit="createForm(event)">
@@ -128,10 +119,7 @@
             <input type="checkbox" name="fieldRequired_${fieldCount}"> Required
           </label>
           <button type="button" class="btn-icon" onclick="this.parentElement.parentElement.remove()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
+            <i class="ti ti-x"></i>
           </button>
         </div>
       `;

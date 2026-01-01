@@ -24,7 +24,7 @@ module.exports = {
   },
   
   // App settings
-  port: process.env.PORT || 3000,
-  baseURL: process.env.BASE_URL || 'http://localhost:3000'
+  port: process.env.PORT || 10000,
+  baseURL: process.env.BASE_URL || 'http://localhost:10000'
 };
 
