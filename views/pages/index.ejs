@@ -1,53 +1,72 @@
 <%- include('../partials/header') %>
 
-  <section class="hero">
+  <div class="dashboard-container dashboard-hero">
     <div class="container">
-      <h1 class="hero-title">Create Contact Forms Without SMTP</h1>
-      <p class="hero-subtitle">Build beautiful forms, get embed codes, and receive submissions via email. No server configuration needed.</p>
-      <% if (!user) { %>
-        <a href="/login" class="btn btn-primary btn-large">Get Started with GitHub</a>
-      <% } else { %>
-        <a href="/dashboard" class="btn btn-primary btn-large">Go to Dashboard</a>
-      <% } %>
-    </div>
-  </section>
+      <!-- Hero Section -->
+      <section class="hero">
+        <h1 class="hero-title">Create Contact Forms Without SMTP</h1>
+        <p class="hero-subtitle">Build beautiful forms, get embed codes, and receive submissions via email. No server configuration needed.</p>
+        <div style="margin-top: 32px;">
+          <% if (!user) { %>
+            <a href="/login" class="btn btn-primary btn-large">Get Started with GitHub</a>
+          <% } else { %>
+            <a href="/dashboard" class="btn btn-primary btn-large">Go to Dashboard</a>
+          <% } %>
+        </div>
+      </section>
 
-  <section class="features">
-    <div class="container">
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon"><i class="ti ti-shield-lock"></i></div>
-          <h3>GitHub Authentication</h3>
-          <p>Secure login with your GitHub account. No passwords to remember.</p>
+      <!-- Features Grid (Dashboard Style) -->
+      <section class="forms-grid" style="margin-top: 60px;">
+        <div class="form-card dashboard-card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+            <div style="font-size: 28px; color: var(--accent);"><i class="ti ti-shield-lock"></i></div>
+          </div>
+          <h3 style="color: var(--text-primary); font-size: 18px; margin: 0 0 8px 0;">GitHub Authentication</h3>
+          <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">Secure login with your GitHub account. No passwords to remember.</p>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon"><i class="ti ti-forms"></i></div>
-          <h3>Custom Forms</h3>
-          <p>Create forms with multiple field types. Configure labels, placeholders, and validation.</p>
+
+        <div class="form-card dashboard-card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+            <div style="font-size: 28px; color: var(--accent);"><i class="ti ti-forms"></i></div>
+          </div>
+          <h3 style="color: var(--text-primary); font-size: 18px; margin: 0 0 8px 0;">Custom Forms</h3>
+          <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">Create forms with multiple field types. Configure labels, placeholders, and validation.</p>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon"><i class="ti ti-code"></i></div>
-          <h3>Easy Embedding</h3>
-          <p>Get a simple script tag to embed your form on any website. Works everywhere.</p>
+
+        <div class="form-card dashboard-card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+            <div style="font-size: 28px; color: var(--accent);"><i class="ti ti-code"></i></div>
+          </div>
+          <h3 style="color: var(--text-primary); font-size: 18px; margin: 0 0 8px 0;">Easy Embedding</h3>
+          <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">Get a simple script tag to embed your form on any website. Works everywhere.</p>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon"><i class="ti ti-mail"></i></div>
-          <h3>Email Notifications</h3>
-          <p>Receive form submissions directly in your inbox. No SMTP setup required.</p>
+
+        <div class="form-card dashboard-card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+            <div style="font-size: 28px; color: var(--accent);"><i class="ti ti-mail"></i></div>
+          </div>
+          <h3 style="color: var(--text-primary); font-size: 18px; margin: 0 0 8px 0;">Email Notifications</h3>
+          <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">Receive form submissions directly in your inbox. No SMTP setup required.</p>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon"><i class="ti ti-palette"></i></div>
-          <h3>GitHub Dark Theme</h3>
-          <p>Beautiful dark theme inspired by GitHub's modern interface.</p>
+
+        <div class="form-card dashboard-card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+            <div style="font-size: 28px; color: var(--accent);"><i class="ti ti-palette"></i></div>
+          </div>
+          <h3 style="color: var(--text-primary); font-size: 18px; margin: 0 0 8px 0;">GitHub Dark Theme</h3>
+          <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">Beautiful dark theme inspired by GitHub's modern interface.</p>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon"><i class="ti ti-chart-bar"></i></div>
-          <h3>Submission Dashboard</h3>
-          <p>View and manage all your form submissions in one place.</p>
+
+        <div class="form-card dashboard-card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+            <div style="font-size: 28px; color: var(--accent);"><i class="ti ti-chart-bar"></i></div>
+          </div>
+          <h3 style="color: var(--text-primary); font-size: 18px; margin: 0 0 8px 0;">Submission Dashboard</h3>
+          <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">View and manage all your form submissions in one place.</p>
         </div>
-      </div>
+      </section>
     </div>
-  </section>
+  </div>
 
 <%- include('../partials/footer') %>
 

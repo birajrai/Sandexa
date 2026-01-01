@@ -228,3 +228,13 @@
   }
 }
 
+/* Homepage Dashboard Styling */
+.dashboard-hero {
+  background-color: #0d1117;
+  padding: 60px 0;
+}
+
+.dashboard-card {
+  background-color: #161b22;
+}
+
