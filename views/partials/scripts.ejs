@@ -31,4 +31,77 @@
             e.preventDefault();
         }
     }
+
+    // Mobile nav + dashboard sidebar toggles
+    document.addEventListener('DOMContentLoaded', () => {
+        const body = document.body;
+
+        // Landing/header nav
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+
+        const openMobileMenu = () => {
+            if (!mobileMenu) return;
+            mobileMenu.classList.remove('translate-x-full');
+            mobileMenuOverlay?.classList.remove('hidden');
+            mobileMenuButton?.setAttribute('aria-expanded', 'true');
+            body.classList.add('overflow-hidden');
+        };
+
+        const closeMobileMenu = () => {
+            if (!mobileMenu) return;
+            mobileMenu.classList.add('translate-x-full');
+            mobileMenuOverlay?.classList.add('hidden');
+            mobileMenuButton?.setAttribute('aria-expanded', 'false');
+            body.classList.remove('overflow-hidden');
+        };
+
+        mobileMenuButton?.addEventListener('click', openMobileMenu);
+        mobileMenuClose?.addEventListener('click', closeMobileMenu);
+        mobileMenuOverlay?.addEventListener('click', closeMobileMenu);
+
+        // Dashboard sidebar
+        const sidebar = document.getElementById('dashboardSidebar');
+        const sidebarToggle = document.getElementById('dashboardSidebarToggle');
+        const sidebarClose = document.getElementById('dashboardSidebarClose');
+        const sidebarOverlay = document.getElementById('dashboardSidebarOverlay');
+
+        const openSidebar = () => {
+            if (!sidebar) return;
+            sidebar.classList.remove('-translate-x-full');
+            sidebarOverlay?.classList.remove('hidden');
+            body.classList.add('overflow-hidden');
+        };
+
+        const closeSidebar = () => {
+            if (!sidebar) return;
+            sidebar.classList.add('-translate-x-full');
+            sidebarOverlay?.classList.add('hidden');
+            body.classList.remove('overflow-hidden');
+        };
+
+        sidebarToggle?.addEventListener('click', openSidebar);
+        sidebarClose?.addEventListener('click', closeSidebar);
+        sidebarOverlay?.addEventListener('click', closeSidebar);
+
+        // Close on Escape
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeMobileMenu();
+                closeSidebar();
+            }
+        });
+
+        // Reset on desktop resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1024) {
+                closeMobileMenu();
+                sidebar?.classList.remove('-translate-x-full');
+                sidebarOverlay?.classList.add('hidden');
+                body.classList.remove('overflow-hidden');
+            }
+        });
+    });
 </script>

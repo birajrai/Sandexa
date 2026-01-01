@@ -1,9 +1,15 @@
-<aside class="w-64 bg-bg-secondary border-r border-border-color flex flex-col z-20">
-  <!-- Logo -->
-  <div class="p-4 border-b border-border-color">
+<aside id="dashboardSidebar"
+  class="fixed lg:relative inset-y-0 left-0 w-64 bg-bg-secondary border-r border-border-color flex flex-col z-40 transform -translate-x-full lg:translate-x-0 lg:transform-none transition-transform duration-300">
+  <!-- Logo + Close -->
+  <div class="p-4 border-b border-border-color flex items-center justify-between">
     <a href="/" class="flex items-center space-x-2 group">
       <span class="text-lg font-bold tracking-tight">SANDEXA</span>
     </a>
+    <button id="dashboardSidebarClose"
+      class="lg:hidden w-9 h-9 inline-flex items-center justify-center rounded-lg border border-border-color text-text-secondary hover:text-primary hover:border-primary transition-colors"
+      aria-label="Close sidebar">
+      <i class="ti ti-x"></i>
+    </button>
   </div>
 
   <!-- Navigation -->
