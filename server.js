@@ -96,6 +96,9 @@ app.use('/api/form', formApiRoutes);
 
 // Login page route
 app.get('/login', (req, res) => {
+  if (req.user) {
+    return res.redirect('/dashboard');
+  }
   res.render('pages/login', {
     title: 'Login - Sandexa',
     user: req.user
