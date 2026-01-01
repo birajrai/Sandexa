@@ -18,38 +18,33 @@ const { sendVerificationEmail, sendSubmissionEmail } = require('../utils/mailer'
 router.post('/contact', async (req, res) => {
   const { name, email, type, message } = req.body;
   // TODO: Validate Turnstile here
-  try {
-    await sendSubmissionEmail(
-      'support@calypsostudio.tech',
-      'Contact Form',
-      [
-        { name: 'name', label: 'Name' },
-        { name: 'email', label: 'Email' },
-        { name: 'type', label: 'Type of Contact' },
-        { name: 'message', label: 'Message' }
-      ],
-      new Map([
-        ['name', name],
-        ['email', email],
-        ['type', type],
-        ['message', message]
-      ]),
-      req.ip
-    );
-    res.render('pages/contact', {
-      title: 'Contact - Sandexa',
-      user: req.user,
-      turnstileSiteKey: config.turnstile.siteKey,
-      message: 'Thank you for contacting us! We will get back to you soon.'
-    });
-  } catch (err) {
-    res.render('pages/contact', {
-      title: 'Contact - Sandexa',
-      user: req.user,
-      turnstileSiteKey: config.turnstile.siteKey,
-      message: 'Sorry, there was an error sending your message. Please try again later.'
-    });
-  }
+  // Respond to user immediately
+  res.render('pages/contact', {
+    title: 'Contact - Sandexa',
+    user: req.user,
+    turnstileSiteKey: config.turnstile.siteKey,
+    message: 'Thank you for contacting us! We will get back to you soon.'
+  });
+  // Send email asynchronously (fire-and-forget)
+  sendSubmissionEmail(
+    'support@calypsostudio.tech',
+    'Contact Form',
+    [
+      { name: 'name', label: 'Name' },
+      { name: 'email', label: 'Email' },
+      { name: 'type', label: 'Type of Contact' },
+      { name: 'message', label: 'Message' }
+    ],
+    new Map([
+      ['name', name],
+      ['email', email],
+      ['type', type],
+      ['message', message]
+    ]),
+    req.ip
+  ).catch((err) => {
+    console.error('Failed to send contact form email:', err);
+  });
 });
 
 // Landing page
