@@ -26,16 +26,76 @@ router.get('/', ensureAuthenticated, async (req, res) => {
       })
     );
 
+    const formCount = formsWithCounts.length;
+    const canCreateForm = formCount < 3;
+
     res.render('pages/dashboard', {
       title: 'Dashboard - Sandexa',
       user: req.user,
-      forms: formsWithCounts
+      forms: formsWithCounts,
+      formCount: formCount,
+      maxForms: 3,
+      canCreateForm: canCreateForm
     });
   } catch (error) {
     console.error('Dashboard error:', error);
     res.status(500).render('pages/error', {
       title: 'Error',
       error: 'Failed to load dashboard'
+    });
+  }
+});
+
+// Create form page
+router.get('/create', ensureAuthenticated, async (req, res) => {
+  try {
+    const formCount = await Form.countDocuments({ owner: req.user._id });
+    const canCreateForm = formCount < 3;
+
+    if (!canCreateForm) {
+      return res.redirect('/dashboard');
+    }
+
+    res.render('pages/create-form', {
+      title: 'Create Form - Sandexa',
+      user: req.user,
+      formCount: formCount,
+      maxForms: 3
+    });
+  } catch (error) {
+    console.error('Create form page error:', error);
+    res.status(500).render('pages/error', {
+      title: 'Error',
+      error: 'Failed to load create form page'
+    });
+  }
+});
+
+// Edit form page
+router.get('/edit/:formId', ensureAuthenticated, async (req, res) => {
+  try {
+    const form = await Form.findOne({
+      _id: req.params.formId,
+      owner: req.user._id
+    });
+
+    if (!form) {
+      return res.status(404).render('pages/error', {
+        title: 'Not Found',
+        error: 'Form not found'
+      });
+    }
+
+    res.render('pages/edit-form', {
+      title: `Edit ${form.name} - Sandexa`,
+      user: req.user,
+      form: form.toObject()
+    });
+  } catch (error) {
+    console.error('Edit form page error:', error);
+    res.status(500).render('pages/error', {
+      title: 'Error',
+      error: 'Failed to load edit form page'
     });
   }
 });
@@ -76,6 +136,58 @@ router.get('/form/:formId', ensureAuthenticated, async (req, res) => {
     res.status(500).render('pages/error', {
       title: 'Error',
       error: 'Failed to load form'
+    });
+  }
+});
+
+// Responses page (all submissions across all forms)
+router.get('/responses', ensureAuthenticated, async (req, res) => {
+  try {
+    const forms = await Form.find({ owner: req.user._id }).lean();
+    const formIds = forms.map(f => f._id);
+
+    const submissions = await Submission.find({ form: { $in: formIds } })
+      .sort({ createdAt: -1 })
+      .limit(200)
+      .populate('form', 'name formId')
+      .lean();
+
+    // Convert Map to object for EJS template
+    const submissionsData = submissions.map(sub => {
+      const dataObj = sub.data instanceof Map ? Object.fromEntries(sub.data) : sub.data;
+      return {
+        ...sub,
+        data: dataObj
+      };
+    });
+
+    res.render('pages/responses', {
+      title: 'Responses - Sandexa',
+      user: req.user,
+      submissions: submissionsData,
+      forms: forms
+    });
+  } catch (error) {
+    console.error('Responses page error:', error);
+    res.status(500).render('pages/error', {
+      title: 'Error',
+      error: 'Failed to load responses'
+    });
+  }
+});
+
+// Settings page
+router.get('/settings', ensureAuthenticated, async (req, res) => {
+  try {
+    res.render('pages/settings', {
+      title: 'Settings - Sandexa',
+      user: req.user
+    });
+  } catch (error) {
+    console.error('Settings page error:', error);
+    res.status(500).render('pages/error', {
+      title: 'Error',
+      error: 'Failed to load settings'
     });
   }
 });

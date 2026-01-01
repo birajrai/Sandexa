@@ -40,6 +40,14 @@
           <i class="ti ti-layout-dashboard"></i>
           <span>Dashboard</span>
         </a>
+        <a href="/dashboard/responses" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-700 transition-colors text-gray-300">
+          <i class="ti ti-mail"></i>
+          <span>Responses</span>
+        </a>
+        <a href="/dashboard/settings" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-700 transition-colors text-gray-300">
+          <i class="ti ti-settings"></i>
+          <span>Settings</span>
+        </a>
         <a href="/" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-700 transition-colors text-gray-300">
           <i class="ti ti-home"></i>
           <span>Home</span>
@@ -73,11 +81,27 @@
           <div>
             <h1 class="text-2xl font-bold">Dashboard</h1>
             <p class="text-sm text-gray-400 mt-1">Manage your contact forms and view submissions</p>
+            <% if (typeof canCreateForm !== 'undefined' && !canCreateForm) { %>
+              <div class="mt-2 px-3 py-2 bg-yellow-900 bg-opacity-30 border border-yellow-700 rounded-lg">
+                <p class="text-sm text-yellow-400">
+                  <i class="ti ti-alert-triangle"></i> You've reached the limit of <%= typeof maxForms !== 'undefined' ? maxForms : 3 %> forms. Delete a form to create a new one.
+                </p>
+              </div>
+            <% } else if (typeof formCount !== 'undefined') { %>
+              <p class="text-xs text-gray-500 mt-1">Forms: <%= formCount %>/<%= typeof maxForms !== 'undefined' ? maxForms : 3 %></p>
+            <% } %>
           </div>
-          <button onclick="showCreateFormModal()" class="bg-primary hover:bg-blue-500 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-colors">
-            <i class="ti ti-plus"></i>
-            <span>Create Form</span>
-          </button>
+          <% if (typeof canCreateForm !== 'undefined' && canCreateForm) { %>
+            <a href="/dashboard/create" class="bg-primary hover:bg-blue-500 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-colors">
+              <i class="ti ti-plus"></i>
+              <span>Create Form</span>
+            </a>
+          <% } else { %>
+            <button disabled class="bg-gray-700 text-gray-500 px-4 py-2 rounded-lg flex items-center space-x-2 cursor-not-allowed">
+              <i class="ti ti-plus"></i>
+              <span>Create Form</span>
+            </button>
+          <% } %>
         </div>
       </header>
 
@@ -123,10 +147,24 @@
         <div class="bg-gray-800 rounded-lg border border-gray-700 overflow-hidden">
           <div class="p-6 border-b border-gray-700 flex items-center justify-between">
             <h2 class="text-xl font-bold">Your Forms</h2>
-            <button onclick="showCreateFormModal()" class="bg-primary hover:bg-blue-500 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-colors text-sm">
-              <i class="ti ti-plus"></i>
-              <span>New Form</span>
-            </button>
+            <% if (typeof canCreateForm !== 'undefined' && canCreateForm) { %>
+            <% if (typeof canCreateForm !== 'undefined' && canCreateForm) { %>
+              <a href="/dashboard/create" class="bg-primary hover:bg-blue-500 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-colors text-sm">
+                <i class="ti ti-plus"></i>
+                <span>New Form</span>
+              </a>
+            <% } else { %>
+              <button disabled class="bg-gray-700 text-gray-500 px-4 py-2 rounded-lg flex items-center space-x-2 cursor-not-allowed text-sm">
+                <i class="ti ti-plus"></i>
+                <span>New Form</span>
+              </button>
+            <% } %>
+            <% } else { %>
+              <button disabled class="bg-gray-700 text-gray-500 px-4 py-2 rounded-lg flex items-center space-x-2 cursor-not-allowed text-sm">
+                <i class="ti ti-plus"></i>
+                <span>New Form</span>
+              </button>
+            <% } %>
           </div>
 
           <% if (forms && forms.length > 0) { %>
@@ -165,19 +203,22 @@
                       <td class="px-6 py-4 text-sm text-gray-400">
                         <%= new Date(form.createdAt).toLocaleDateString() %>
                       </td>
-                      <td class="px-6 py-4 text-right text-sm font-medium">
-                        <div class="flex items-center justify-end space-x-2">
-                          <a href="/dashboard/form/<%= form._id %>" class="text-primary hover:text-blue-400 transition-colors" title="View Submissions">
-                            <i class="ti ti-eye"></i>
-                          </a>
-                          <button onclick="copyEmbedCode('<%= form.formId %>')" class="text-gray-400 hover:text-gray-200 transition-colors" title="Copy Embed Code">
-                            <i class="ti ti-copy"></i>
-                          </button>
-                          <button onclick="deleteForm('<%= form._id %>')" class="text-red-400 hover:text-red-300 transition-colors" title="Delete Form">
-                            <i class="ti ti-trash"></i>
-                          </button>
-                        </div>
-                      </td>
+              <td class="px-6 py-4 text-right text-sm font-medium">
+                <div class="flex items-center justify-end space-x-2">
+                  <a href="/dashboard/form/<%= form._id %>" class="text-primary hover:text-blue-400 transition-colors" title="View Submissions">
+                    <i class="ti ti-eye"></i>
+                  </a>
+                  <a href="/dashboard/edit/<%= form._id %>" class="text-gray-400 hover:text-gray-200 transition-colors" title="Edit Form">
+                    <i class="ti ti-edit"></i>
+                  </a>
+                  <button onclick="copyEmbedCode('<%= form.formId %>')" class="text-gray-400 hover:text-gray-200 transition-colors" title="Copy Embed Code">
+                    <i class="ti ti-copy"></i>
+                  </button>
+                  <button onclick="deleteForm('<%= form._id %>')" class="text-red-400 hover:text-red-300 transition-colors" title="Delete Form">
+                    <i class="ti ti-trash"></i>
+                  </button>
+                </div>
+              </td>
                     </tr>
                   <% }); %>
                 </tbody>
@@ -188,10 +229,14 @@
               <i class="ti ti-forms text-6xl text-gray-600 mb-4"></i>
               <h3 class="text-lg font-medium text-gray-300 mb-2">No forms yet</h3>
               <p class="text-gray-400 mb-6">Get started by creating your first contact form</p>
-              <button onclick="showCreateFormModal()" class="bg-primary hover:bg-blue-500 text-white px-6 py-3 rounded-lg inline-flex items-center space-x-2 transition-colors">
-                <i class="ti ti-plus"></i>
-                <span>Create Your First Form</span>
-              </button>
+              <% if (typeof canCreateForm !== 'undefined' && canCreateForm) { %>
+                <a href="/dashboard/create" class="bg-primary hover:bg-blue-500 text-white px-6 py-3 rounded-lg inline-flex items-center space-x-2 transition-colors">
+                  <i class="ti ti-plus"></i>
+                  <span>Create Your First Form</span>
+                </a>
+              <% } else { %>
+                <p class="text-yellow-400 text-sm">You've reached the maximum limit of <%= typeof maxForms !== 'undefined' ? maxForms : 3 %> forms.</p>
+              <% } %>
             </div>
           <% } %>
         </div>
@@ -239,8 +284,14 @@
 
   <script>
     let fieldCount = 0;
+    const maxForms = <%= typeof maxForms !== 'undefined' ? maxForms : 3 %>;
+    const canCreateForm = <%= typeof canCreateForm !== 'undefined' ? canCreateForm : true %>;
 
     function showCreateFormModal() {
+      if (!canCreateForm) {
+        showToast('You have reached the maximum limit of ' + maxForms + ' forms. Please delete an existing form to create a new one.', 'error');
+        return;
+      }
       document.getElementById('createFormModal').classList.remove('hidden');
       if (fieldCount === 0) {
         addField();
@@ -327,7 +378,7 @@
         if (result.success) {
           location.reload();
         } else {
-          alert('Error: ' + (result.error || 'Failed to create form'));
+          showToast('Error: ' + (result.error || 'Failed to create form'), 'error');
         }
       } catch (error) {
         alert('Error: ' + error.message);
@@ -372,14 +423,15 @@
       });
     }
 
-    function showToast(message) {
+    function showToast(message, type = 'success') {
       const toast = document.createElement('div');
-      toast.className = 'fixed top-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+      const bgColor = type === 'error' ? 'bg-red-600' : 'bg-green-600';
+      toast.className = `fixed top-4 right-4 ${bgColor} text-white px-6 py-3 rounded-lg shadow-lg z-50`;
       toast.textContent = message;
       document.body.appendChild(toast);
       setTimeout(() => {
         toast.remove();
-      }, 3000);
+      }, 4000);
     }
 
     window.onclick = function(event) {

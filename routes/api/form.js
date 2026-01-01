@@ -24,6 +24,12 @@ router.post('/create', ensureAuthenticated, async (req, res) => {
       return res.status(400).json({ error: 'Missing required fields' });
     }
 
+    // Check form limit (3 forms per user)
+    const formCount = await Form.countDocuments({ owner: req.user._id });
+    if (formCount >= 3) {
+      return res.status(403).json({ error: 'You have reached the maximum limit of 3 forms. Please delete an existing form to create a new one.' });
+    }
+
     const formId = generateFormId();
     const form = new Form({
       owner: req.user._id,
@@ -55,6 +61,53 @@ router.post('/create', ensureAuthenticated, async (req, res) => {
   } catch (error) {
     console.error('Form creation error:', error);
     res.status(500).json({ error: 'Failed to create form' });
+  }
+});
+
+// Update a form
+router.put('/:formId', ensureAuthenticated, async (req, res) => {
+  try {
+    const { name, description, fields, recipientEmail } = req.body;
+
+    const form = await Form.findOne({
+      _id: req.params.formId,
+      owner: req.user._id
+    });
+
+    if (!form) {
+      return res.status(404).json({ error: 'Form not found' });
+    }
+
+    if (!name || !fields || !Array.isArray(fields) || fields.length === 0 || !recipientEmail) {
+      return res.status(400).json({ error: 'Missing required fields' });
+    }
+
+    form.name = name;
+    form.description = description || '';
+    form.recipientEmail = recipientEmail;
+    form.fields = fields.map((field, index) => ({
+      name: field.name,
+      type: field.type || 'text',
+      label: field.label || field.name,
+      placeholder: field.placeholder || '',
+      required: field.required || false,
+      order: index
+    }));
+    form.updatedAt = Date.now();
+
+    await form.save();
+
+    res.json({
+      success: true,
+      form: {
+        id: form._id,
+        formId: form.formId,
+        name: form.name
+      }
+    });
+  } catch (error) {
+    console.error('Form update error:', error);
+    res.status(500).json({ error: 'Failed to update form' });
   }
 });
 
