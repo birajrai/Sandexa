@@ -74,8 +74,8 @@ Sandexa is a web platform that enables users to create contact forms without con
 - **nodemailer** – Sending emails for form submissions
 - **ejs** – Templating engine for server-rendered pages
 - **body-parser** (or built-in Express parser) – Parsing form submissions
-- **cors** – Optional, for cross-origin requests to embed forms
-- **dotenv** – Optional, if migrating from config.js to environment variables
+- **cors** – For cross-origin requests to embed forms
+- **connect-mongo** – MongoDB session store for production
 
 ## User Flow
 

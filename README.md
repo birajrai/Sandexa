@@ -43,60 +43,49 @@ A web platform that enables users to create contact forms without configuring SM
    npm install
    ```
 
-3. **Set up environment variables**
+3. **Configure the application**
 
-   Create a `.env` file in the root directory:
-   
-   **For Development:**
-   ```env
-   GITHUB_CLIENT_ID=your-github-client-id
-   GITHUB_CLIENT_SECRET=your-github-client-secret
-   GITHUB_CALLBACK_URL=http://localhost:3000/auth/github/callback
-   SESSION_SECRET=your-super-secret-session-key
-   MONGO_URI=mongodb://localhost:27017/sandexa
-   MAIL_HOST=smtp.gmail.com
-   MAIL_PORT=587
-   MAIL_SECURE=false
-   MAIL_USER=your-email@gmail.com
-   MAIL_PASS=your-app-password
-   PORT=3000
-   BASE_URL=http://localhost:3000
-   ```
-   
-   **For Production:**
-   ```env
-   GITHUB_CLIENT_ID=your-github-client-id
-   GITHUB_CLIENT_SECRET=your-github-client-secret
-   GITHUB_CALLBACK_URL=https://sandexa.calypsostudio.tech/auth/github/callback
-   SESSION_SECRET=your-super-secret-session-key
-   MONGO_URI=your-mongodb-connection-string
-   MAIL_HOST=smtp.gmail.com
-   MAIL_PORT=587
-   MAIL_SECURE=false
-   MAIL_USER=your-email@gmail.com
-   MAIL_PASS=your-app-password
-   PORT=10000
-   BASE_URL=https://sandexa.calypsostudio.tech
+   Edit `config.js` file in the root directory with your settings:
+   ```javascript
+   module.exports = {
+     github: {
+       clientID: 'your-github-client-id',
+       clientSecret: 'your-github-client-secret',
+       callbackURL: 'http://localhost:3000/auth/github/callback'
+     },
+     sessionSecret: 'your-super-secret-session-key',
+     mongoURI: 'mongodb://localhost:27017/sandexa',
+     mail: {
+       host: 'smtp.gmail.com',
+       port: 587,
+       secure: false,
+       auth: {
+         user: 'your-email@gmail.com',
+         pass: 'your-app-password'
+       }
+     },
+     port: 3000,
+     baseURL: 'http://localhost:3000'
+   };
    ```
 
 4. **Set up GitHub OAuth App**
 
    - Go to GitHub Settings → Developer settings → OAuth Apps
    - Create a new OAuth App
-   - For development: Set Authorization callback URL to: `http://localhost:3000/auth/github/callback`
-   - For production: Set Authorization callback URL to: `https://sandexa.calypsostudio.tech/auth/github/callback`
-   - Copy Client ID and Client Secret to your `.env` file
+   - Set Authorization callback URL to match your `callbackURL` in `config.js`
+   - Copy Client ID and Client Secret to `config.js`
 
 5. **Set up MongoDB**
 
    - Install MongoDB locally or use MongoDB Atlas (cloud)
-   - Update `MONGO_URI` in `.env` with your connection string
+   - Update `mongoURI` in `config.js` with your connection string
 
 6. **Configure Email (Gmail example)**
 
    - For Gmail, you'll need to create an App Password
    - Go to Google Account → Security → 2-Step Verification → App passwords
-   - Generate an app password and use it in `MAIL_PASS`
+   - Generate an app password and use it in `config.js` under `mail.auth.pass`
 
 ## Running the Application
 
