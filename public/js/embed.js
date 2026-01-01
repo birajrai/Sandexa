@@ -199,6 +199,18 @@
     });
 
   function renderForm(form) {
+    // Inject Turnstile script if siteKey is present
+    if (form.turnstileSiteKey) {
+      // Check if script already exists to avoid duplicates
+      if (!document.querySelector('script[src^="https://challenges.cloudflare.com/turnstile/v0/api.js"]')) {
+        const script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+        script.async = true;
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+    }
+
     const formHTML = `
       <form class="sandexa-form" id="sandexa-form-${form.id}">
         ${form.name ? `<h2 class="sandexa-form-title">${escapeHtml(form.name)}</h2>` : ''}
@@ -228,6 +240,13 @@
       }
           </div>
         `).join('')}
+        
+        ${form.turnstileSiteKey ? `
+          <div class="sandexa-form-group">
+            <div class="cf-turnstile" data-sitekey="${form.turnstileSiteKey}"></div>
+          </div>
+        ` : ''}
+
         <button type="submit" class="sandexa-form-submit">Submit</button>
         <div id="sandexa-message"></div>
       </form>
@@ -255,9 +274,15 @@
     const formData = new FormData(form);
     const data = {};
     for (const [key, value] of formData.entries()) {
-      if (key !== 'website') { // Skip honeypot
+      if (key !== 'website' && key !== 'cf-turnstile-response') { // Skip honeypot and raw turnstile response
         data[key] = value;
       }
+    }
+
+    // Add Turnstile token manually if present
+    const turnstileResponse = formData.get('cf-turnstile-response');
+    if (turnstileResponse) {
+      data.turnstileToken = turnstileResponse;
     }
 
     try {

@@ -31,6 +31,32 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static('public'));
 
+// Rate Limiting
+const rateLimit = require('express-rate-limit');
+
+// General limiter for most routes
+const generalLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 100, // Limit each IP to 100 requests per windowMs
+  standardHeaders: true, // Return rate limit info in the `RateLimit-*` headers
+  legacyHeaders: false, // Disable the `X-RateLimit-*` headers
+  message: 'Too many requests, please try again later.'
+});
+
+// Stricter limiter for form submissions and auth
+const strictLimiter = rateLimit({
+  windowMs: 1 * 60 * 1000, // 1 minute
+  max: 10, // Limit each IP to 10 requests per minute
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: 'Too many attempts, please slow down.'
+});
+
+// Apply rate limits
+app.use('/api/', strictLimiter); // Apply strict limit to API
+app.use('/auth/', strictLimiter); // Apply strict limit to Auth
+app.use('/', generalLimiter); // Apply general limit to other routes
+
 // Session configuration with MongoDB store
 app.use(session({
   secret: config.sessionSecret,
