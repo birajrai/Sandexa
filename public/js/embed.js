@@ -3,7 +3,7 @@
  * Automatically loads and renders forms based on data-form-id attribute
  */
 
-(function() {
+(function () {
   'use strict';
 
   // Get the script tag that loaded this file
@@ -16,7 +16,7 @@
   // Get base URL from script src or use data attribute
   const scriptSrc = scriptTag.src;
   let baseURL = scriptTag.getAttribute('data-base-url');
-  
+
   if (!baseURL) {
     // Extract base URL from script src
     if (scriptSrc) {
@@ -45,7 +45,7 @@
   function injectThemeCSS(theme) {
     const themeClass = getThemeClass(theme);
     const isDark = themeClass === 'dark';
-    
+
     const style = document.createElement('style');
     style.id = 'sandexa-form-styles';
     style.textContent = `
@@ -144,13 +144,13 @@
         opacity: 0;
       }
     `;
-    
+
     // Remove existing style if any
     const existingStyle = document.getElementById('sandexa-form-styles');
     if (existingStyle) {
       existingStyle.remove();
     }
-    
+
     document.head.appendChild(style);
   }
 
@@ -182,7 +182,7 @@
       const form = data.form;
       // Apply theme
       injectThemeCSS(form.theme || 'dark');
-      
+
       // Listen for theme changes if auto theme
       if (form.theme === 'auto') {
         const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
@@ -190,7 +190,7 @@
           injectThemeCSS('auto');
         });
       }
-      
+
       renderForm(form);
     })
     .catch(error => {
@@ -211,21 +211,21 @@
               ${escapeHtml(field.label)}
               ${field.required ? '<span style="color: #f85149;">*</span>' : ''}
             </label>
-            ${field.type === 'textarea' 
-              ? `<textarea 
+            ${field.type === 'textarea'
+        ? `<textarea 
                    class="sandexa-form-textarea" 
                    name="${escapeHtml(field.name)}" 
                    placeholder="${escapeHtml(field.placeholder || '')}"
                    ${field.required ? 'required' : ''}
                  ></textarea>`
-              : `<input 
+        : `<input 
                    type="${escapeHtml(field.type)}" 
                    class="sandexa-form-input" 
                    name="${escapeHtml(field.name)}" 
                    placeholder="${escapeHtml(field.placeholder || '')}"
                    ${field.required ? 'required' : ''}
                  />`
-            }
+      }
           </div>
         `).join('')}
         <button type="submit" class="sandexa-form-submit">Submit</button>

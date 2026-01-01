@@ -71,8 +71,11 @@
                 </td>
                 <td class="px-8 py-6 text-right">
                   <div class="flex items-center justify-end space-x-2">
-                    <button onclick='openSubmissionModal(<%- JSON.stringify(submission) %>)'
-                      class="p-2.5 bg-bg-tertiary hover:bg-primary/20 hover:text-primary rounded-xl transition-all shadow-sm border border-border-color/50 group/btn"
+                    <button
+                      onclick="const data = JSON.parse(this.getAttribute('data-submission')); openSubmissionModal(data)"
+                      data-submission='<%- JSON.stringify(submission).replace(/' /g, "&#39;" ) %>'
+                      class="p-2.5 bg-bg-tertiary hover:bg-primary/20 hover:text-primary rounded-xl transition-all
+                      shadow-sm border border-border-color/50 group/btn"
                       title="View Full Response">
                       <i class="ti ti-maximize group-hover:scale-110 transition-transform"></i>
                     </button>
