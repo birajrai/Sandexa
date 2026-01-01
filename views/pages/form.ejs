@@ -1,55 +1,55 @@
 <%- include('../partials/dashboard-header', { user, currentPage: 'forms' , pageTitle: form.name,
   pageDescription: 'View and manage form submissions' }) %>
 
-  <div class="mb-8 flex items-center justify-between">
+  <div class="mb-4 flex items-center justify-between">
     <a href="/dashboard"
-      class="group flex items-center space-x-2 text-text-secondary hover:text-text-primary transition-colors text-sm font-medium">
+      class="group flex items-center space-x-2 text-text-secondary hover:text-text-primary transition-colors text-xs font-medium">
       <i class="ti ti-arrow-left group-hover:translate-x-[-4px] transition-transform"></i>
       <span>Return to Dashboard</span>
     </a>
     <div class="flex items-center space-x-3">
       <a href="/dashboard/edit/<%= form._id %>"
-        class="px-4 py-2 bg-bg-secondary border border-border-color text-text-primary rounded-xl text-sm font-bold hover:bg-bg-tertiary transition-all">
-        <i class="ti ti-settings mr-2"></i>Edit Form
+        class="px-3 py-1.5 bg-bg-secondary border border-border-color text-text-primary rounded-lg text-xs font-bold hover:bg-bg-tertiary transition-all">
+        <i class="ti ti-settings mr-1.5"></i>Edit Form
       </a>
       <button onclick="copyEmbedCode('<%= form.formId %>')"
-        class="px-4 py-2 bg-primary text-white rounded-xl text-sm font-bold hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-primary/20">
-        <i class="ti ti-code mr-2"></i>Embed Code
+        class="px-3 py-1.5 bg-primary text-white rounded-lg text-xs font-bold hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-primary/20">
+        <i class="ti ti-code mr-1.5"></i>Embed Code
       </button>
     </div>
   </div>
 
   <!-- Form Stats Overview -->
-  <div class="bg-bg-secondary rounded-[32px] border border-border-color p-8 mb-10 shadow-sm relative overflow-hidden">
-    <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-3xl rounded-full"></div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+  <div class="bg-bg-secondary rounded-2xl border border-border-color p-5 mb-5 shadow-sm relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 blur-3xl rounded-full"></div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div>
-        <h3 class="text-3xl font-extrabold text-white">
+        <h3 class="text-2xl font-extrabold text-white">
           <%= submissions.length %>
         </h3>
-        <p class="text-xs text-text-secondary uppercase tracking-widest font-bold mt-1">Total Submissions</p>
+        <p class="text-[10px] text-text-secondary uppercase tracking-widest font-bold mt-1">Total Submissions</p>
       </div>
       <div>
-        <h3 class="text-3xl font-extrabold text-white">
+        <h3 class="text-2xl font-extrabold text-white">
           <%= form.fields.length %>
         </h3>
-        <p class="text-xs text-text-secondary uppercase tracking-widest font-bold mt-1">Form Fields</p>
+        <p class="text-[10px] text-text-secondary uppercase tracking-widest font-bold mt-1">Form Fields</p>
       </div>
       <div>
-        <h3 class="text-3xl font-extrabold text-white">
+        <h3 class="text-2xl font-extrabold text-white">
           <%= new Date(form.createdAt).toLocaleDateString() %>
         </h3>
-        <p class="text-xs text-text-secondary uppercase tracking-widest font-bold mt-1">Creation Date</p>
+        <p class="text-[10px] text-text-secondary uppercase tracking-widest font-bold mt-1">Creation Date</p>
       </div>
     </div>
   </div>
 
   <!-- Submissions Table -->
-  <div class="bg-bg-secondary rounded-[32px] border border-border-color overflow-hidden shadow-2xl shadow-black/20">
-    <div class="p-8 border-b border-border-color flex items-center justify-between bg-bg-secondary/50">
-      <h3 class="text-xl font-bold">Submission Timeline</h3>
+  <div class="bg-bg-secondary rounded-2xl border border-border-color overflow-hidden shadow-2xl shadow-black/20">
+    <div class="p-5 border-b border-border-color flex items-center justify-between bg-bg-secondary/50">
+      <h3 class="text-lg font-bold">Submission Timeline</h3>
       <span
-        class="px-4 py-1.5 bg-bg-tertiary text-text-primary rounded-full text-xs font-bold border border-border-color">
+        class="px-3 py-1 bg-bg-tertiary text-text-primary rounded-full text-[10px] font-bold border border-border-color">
         LIVE DATA
       </span>
     </div>
@@ -60,40 +60,40 @@
           <thead>
             <tr class="bg-bg-tertiary/30">
               <th
-                class="px-8 py-4 text-xs font-bold text-text-secondary uppercase tracking-widest border-b border-border-color">
+                class="px-5 py-3 text-[10px] font-bold text-text-secondary uppercase tracking-widest border-b border-border-color">
                 Timestamp</th>
               <% form.fields.forEach(field=> { %>
                 <th
-                  class="px-8 py-4 text-xs font-bold text-text-secondary uppercase tracking-widest border-b border-border-color whitespace-nowrap">
+                  class="px-5 py-3 text-[10px] font-bold text-text-secondary uppercase tracking-widest border-b border-border-color whitespace-nowrap">
                   <%= field.label %>
                 </th>
                 <% }) %>
                   <th
-                    class="px-8 py-4 text-xs font-bold text-text-secondary uppercase tracking-widest border-b border-border-color text-right">
+                    class="px-5 py-3 text-[10px] font-bold text-text-secondary uppercase tracking-widest border-b border-border-color text-right">
                     Action</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-border-color/50">
             <% submissions.forEach(submission=> { %>
               <tr class="hover:bg-primary/5 transition-colors group">
-                <td class="px-8 py-6 text-sm text-text-secondary font-mono whitespace-nowrap">
+                <td class="px-5 py-4 text-xs text-text-secondary font-mono whitespace-nowrap">
                   <%= new Date(submission.createdAt).toLocaleString() %>
                 </td>
                 <% form.fields.forEach(field=> { %>
-                  <td class="px-8 py-6 text-sm text-text-primary">
-                    <div class="max-w-[200px] truncate" title="<%= submission.data[field.name] || 'N/A' %>">
+                  <td class="px-5 py-4 text-xs text-text-primary">
+                    <div class="max-w-[180px] truncate" title="<%= submission.data[field.name] || 'N/A' %>">
                       <%= submission.data[field.name] || 'N/A' %>
                     </div>
                   </td>
                   <% }) %>
-                    <td class="px-8 py-6 text-right">
+                    <td class="px-5 py-4 text-right">
                       <button
                         onclick="const data = JSON.parse(this.getAttribute('data-submission')); openSubmissionModal(data)"
                         data-submission='<%- JSON.stringify(submission).replace(/' /g, "&#39;" ) %>'
-                        class="p-2.5 bg-bg-tertiary hover:bg-primary/20 hover:text-primary rounded-xl transition-all
+                        class="p-2 bg-bg-tertiary hover:bg-primary/20 hover:text-primary rounded-lg transition-all
                         shadow-sm border border-border-color/50 group/btn"
                         title="Read Full Response">
-                        <i class="ti ti-maximize group-hover:scale-110 transition-transform"></i>
+                        <i class="ti ti-maximize group-hover:scale-110 transition-transform text-xs"></i>
                       </button>
                     </td>
               </tr>
@@ -102,16 +102,17 @@
         </table>
       </div>
       <% } else { %>
-        <div class="p-24 text-center flex flex-col items-center justify-center">
-          <div class="w-24 h-24 rounded-full bg-bg-tertiary flex items-center justify-center mb-8">
-            <i class="ti ti-database-off text-5xl text-text-muted"></i>
+        <div class="p-12 text-center flex flex-col items-center justify-center">
+          <div class="w-16 h-16 rounded-full bg-bg-tertiary flex items-center justify-center mb-6">
+            <i class="ti ti-database-off text-3xl text-text-muted"></i>
           </div>
-          <h3 class="text-2xl font-bold text-white mb-3">No data captured yet</h3>
-          <p class="text-text-secondary mb-10 max-w-sm">Integrate the embed code into your website to start populating
+          <h3 class="text-xl font-bold text-white mb-2">No data captured yet</h3>
+          <p class="text-text-secondary mb-6 max-w-sm text-sm">Integrate the embed code into your website to start
+            populating
             this table with real customer data.</p>
           <button onclick="copyEmbedCode('<%= form.formId %>')"
-            class="bg-primary hover:bg-blue-500 text-white px-8 py-3.5 rounded-2xl flex items-center space-x-3 transition-all font-bold shadow-xl shadow-primary/20">
-            <i class="ti ti-code text-lg"></i><span>Copy Embed Code</span>
+            class="bg-primary hover:bg-blue-500 text-white px-6 py-2.5 rounded-xl flex items-center space-x-2 transition-all font-bold shadow-xl shadow-primary/20 text-sm">
+            <i class="ti ti-code"></i><span>Copy Embed Code</span>
           </button>
         </div>
         <% } %>
@@ -121,22 +122,22 @@
   <div id="submissionModal" class="fixed inset-0 z-50 hidden overflow-y-auto px-4 py-6 sm:px-0">
     <div class="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity" onclick="closeSubmissionModal()"></div>
     <div
-      class="relative mx-auto max-w-2xl bg-bg-secondary rounded-[32px] border border-border-color shadow-2xl animate-in fade-in zoom-in-95 duration-200">
-      <div class="p-8 border-b border-border-color flex items-center justify-between">
+      class="relative mx-auto max-w-2xl bg-bg-secondary rounded-2xl border border-border-color shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+      <div class="p-5 border-b border-border-color flex items-center justify-between">
         <div>
-          <h3 class="text-xl font-bold">Response Details</h3>
-          <p class="text-xs text-text-muted mt-1 uppercase tracking-widest font-bold" id="modalTimestamp"></p>
+          <h3 class="text-lg font-bold">Response Details</h3>
+          <p class="text-[10px] text-text-muted mt-0.5 uppercase tracking-widest font-bold" id="modalTimestamp"></p>
         </div>
-        <button onclick="closeSubmissionModal()" class="p-2 hover:bg-bg-tertiary rounded-xl transition-colors">
-          <i class="ti ti-x text-xl"></i>
+        <button onclick="closeSubmissionModal()" class="p-2 hover:bg-bg-tertiary rounded-lg transition-colors">
+          <i class="ti ti-x text-lg"></i>
         </button>
       </div>
-      <div class="p-8">
-        <div class="space-y-6" id="modalContent"></div>
+      <div class="p-5">
+        <div class="space-y-4" id="modalContent"></div>
       </div>
-      <div class="p-8 border-t border-border-color flex justify-end">
+      <div class="p-5 border-t border-border-color flex justify-end">
         <button onclick="closeSubmissionModal()"
-          class="px-8 py-3 bg-bg-tertiary text-text-primary rounded-xl font-bold hover:bg-border-color transition-all">
+          class="px-6 py-2.5 bg-bg-tertiary text-text-primary rounded-xl font-bold hover:bg-border-color transition-all text-xs">
           Close Inspector
         </button>
       </div>
@@ -167,14 +168,14 @@
       let contentHtml = '';
       Object.entries(submission.data || {}).forEach(([key, value]) => {
         contentHtml += `
-            <div class="bg-bg-primary/50 p-5 rounded-2xl border border-border-color/50">
-              <label class="block text-[10px] font-extrabold text-text-muted uppercase tracking-[0.2em] mb-2">${key}</label>
-              <div class="text-text-primary break-words font-medium leading-relaxed">${String(value)}</div>
+            <div class="bg-bg-primary/50 p-4 rounded-xl border border-border-color/50">
+              <label class="block text-[10px] font-extrabold text-text-muted uppercase tracking-[0.2em] mb-1.5">${key}</label>
+              <div class="text-text-primary break-words font-medium leading-relaxed text-sm">${String(value)}</div>
             </div>
           `;
       });
 
-      modalContent.innerHTML = contentHtml || '<p class="text-text-muted italic text-center py-10">No data attachment found.</p>';
+      modalContent.innerHTML = contentHtml || '<p class="text-text-muted italic text-center py-6 text-sm">No data attachment found.</p>';
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }

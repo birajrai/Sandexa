@@ -8,136 +8,142 @@
 
     <div class="container mx-auto px-4">
       <!-- Hero Section -->
-      <section class="py-24 md:py-32 text-center max-w-4xl mx-auto">
+      <section class="py-12 md:py-16 text-center max-w-4xl mx-auto">
         <div
-          class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider mb-6 animate-in fade-in slide-in-from-bottom-2 duration-700">
+          class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider mb-4 animate-in fade-in slide-in-from-bottom-2 duration-700">
           <i class="ti ti-sparkles"></i>
           <span>The modern way to handle forms</span>
         </div>
 
         <h1
-          class="text-5xl md:text-7xl font-extrabold tracking-tight mb-8 bg-gradient-to-b from-white to-text-secondary bg-clip-text text-transparent animate-in fade-in slide-in-from-bottom-4 duration-1000">
+          class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 bg-gradient-to-b from-white to-text-secondary bg-clip-text text-transparent animate-in fade-in slide-in-from-bottom-4 duration-1000">
           Create Contact Forms <br />
           <span class="text-primary italic">Without</span> SMTP
         </h1>
 
         <p
-          class="text-xl text-text-secondary mb-12 leading-relaxed max-w-2xl mx-auto animate-in fade-in slide-in-from-bottom-6 duration-1000">
+          class="text-lg text-text-secondary mb-8 leading-relaxed max-w-2xl mx-auto animate-in fade-in slide-in-from-bottom-6 duration-1000">
           Build beautiful forms, get a single-line embed code, and receive submissions directly in your inbox. No server
           configuration required.
         </p>
 
         <div
-          class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6 animate-in fade-in slide-in-from-bottom-8 duration-1000">
+          class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4 animate-in fade-in slide-in-from-bottom-8 duration-1000">
           <% if (!user) { %>
             <a href="/login"
-              class="group relative px-8 py-4 bg-primary text-white rounded-2xl font-bold flex items-center space-x-3 shadow-xl shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
-              <i class="ti ti-brand-github text-xl"></i>
+              class="group relative px-6 py-3 bg-primary text-white rounded-xl font-bold flex items-center space-x-2 shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all text-sm">
+              <i class="ti ti-brand-github text-lg"></i>
               <span>Get Started Free</span>
               <i class="ti ti-arrow-right group-hover:translate-x-1 transition-transform"></i>
             </a>
             <% } else { %>
               <a href="/dashboard"
-                class="group relative px-8 py-4 bg-primary text-white rounded-2xl font-bold flex items-center space-x-3 shadow-xl shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
-                <i class="ti ti-layout-dashboard text-xl"></i>
+                class="group relative px-6 py-3 bg-primary text-white rounded-xl font-bold flex items-center space-x-2 shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all text-sm">
+                <i class="ti ti-layout-dashboard text-lg"></i>
                 <span>Go to Dashboard</span>
                 <i class="ti ti-arrow-right group-hover:translate-x-1 transition-transform"></i>
               </a>
               <% } %>
                 <a href="#features"
-                  class="px-8 py-4 bg-bg-secondary border border-border-color text-text-primary rounded-2xl font-bold hover:bg-bg-tertiary transition-all">
+                  class="px-6 py-3 bg-bg-secondary border border-border-color text-text-primary rounded-xl font-bold hover:bg-bg-tertiary transition-all text-sm">
                   Explore Features
                 </a>
         </div>
       </section>
 
       <!-- Features Grid -->
-      <section id="features" class="py-24 border-t border-border-color/50">
-        <div class="text-center mb-16">
-          <h2 class="text-3xl font-bold mb-4">Everything you need</h2>
-          <p class="text-text-secondary">Streamlined workflow for developers and creators</p>
+      <section id="features" class="py-12 border-t border-border-color/50">
+        <div class="text-center mb-10">
+          <h2 class="text-2xl font-bold mb-3">Everything you need</h2>
+          <p class="text-text-secondary text-sm">Streamlined workflow for developers and creators</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <!-- Feature cards with glass effect and hover animations -->
           <div
-            class="group p-8 rounded-3xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5">
+            class="group p-6 rounded-2xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
             <div
-              class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
-              <i class="ti ti-shield-lock text-2xl"></i>
+              class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+              <i class="ti ti-shield-lock text-xl"></i>
             </div>
-            <h3 class="text-xl font-bold mb-3">GitHub Auth</h3>
-            <p class="text-text-secondary leading-relaxed">Secure, passwordless authentication with your GitHub account.
+            <h3 class="text-lg font-bold mb-2">GitHub Auth</h3>
+            <p class="text-text-secondary leading-relaxed text-sm">Secure, passwordless authentication with your GitHub
+              account.
               One click and you're in.</p>
           </div>
 
           <div
-            class="group p-8 rounded-3xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5">
+            class="group p-6 rounded-2xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
             <div
-              class="w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center text-accent mb-6 group-hover:scale-110 transition-transform">
-              <i class="ti ti-forms text-2xl"></i>
+              class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-4 group-hover:scale-110 transition-transform">
+              <i class="ti ti-forms text-xl"></i>
             </div>
-            <h3 class="text-xl font-bold mb-3">Dynamic Forms</h3>
-            <p class="text-text-secondary leading-relaxed">Create forms with custom fields, validation, and types.
+            <h3 class="text-lg font-bold mb-2">Dynamic Forms</h3>
+            <p class="text-text-secondary leading-relaxed text-sm">Create forms with custom fields, validation, and
+              types.
               Perfectly tailored to your needs.</p>
           </div>
 
           <div
-            class="group p-8 rounded-3xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5">
+            class="group p-6 rounded-2xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
             <div
-              class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center text-purple-400 mb-6 group-hover:scale-110 transition-transform">
-              <i class="ti ti-code text-2xl"></i>
+              class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 mb-4 group-hover:scale-110 transition-transform">
+              <i class="ti ti-code text-xl"></i>
             </div>
-            <h3 class="text-xl font-bold mb-3">Simple Embedding</h3>
-            <p class="text-text-secondary leading-relaxed">Just copy-paste a single script tag. Works on any CMS, static
+            <h3 class="text-lg font-bold mb-2">Simple Embedding</h3>
+            <p class="text-text-secondary leading-relaxed text-sm">Just copy-paste a single script tag. Works on any
+              CMS, static
               site, or framework.</p>
           </div>
 
           <div
-            class="group p-8 rounded-3xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5">
+            class="group p-6 rounded-2xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
             <div
-              class="w-12 h-12 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6 group-hover:scale-110 transition-transform">
-              <i class="ti ti-mail text-2xl"></i>
+              class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-4 group-hover:scale-110 transition-transform">
+              <i class="ti ti-mail text-xl"></i>
             </div>
-            <h3 class="text-xl font-bold mb-3">Instant Notifications</h3>
-            <p class="text-text-secondary leading-relaxed">Receive submissions in real-time. We handle the email
+            <h3 class="text-lg font-bold mb-2">Instant Notifications</h3>
+            <p class="text-text-secondary leading-relaxed text-sm">Receive submissions in real-time. We handle the email
               delivery so you don't have to.</p>
           </div>
 
           <div
-            class="group p-8 rounded-3xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5">
+            class="group p-6 rounded-2xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
             <div
-              class="w-12 h-12 rounded-2xl bg-orange-500/10 flex items-center justify-center text-orange-400 mb-6 group-hover:scale-110 transition-transform">
-              <i class="ti ti-palette text-2xl"></i>
+              class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 mb-4 group-hover:scale-110 transition-transform">
+              <i class="ti ti-palette text-xl"></i>
             </div>
-            <h3 class="text-xl font-bold mb-3">Modern UI</h3>
-            <p class="text-text-secondary leading-relaxed">Beautiful dark theme inspired by the best developer tools.
+            <h3 class="text-lg font-bold mb-2">Modern UI</h3>
+            <p class="text-text-secondary leading-relaxed text-sm">Beautiful dark theme inspired by the best developer
+              tools.
               Sleek and professional.</p>
           </div>
 
           <div
-            class="group p-8 rounded-3xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5">
+            class="group p-6 rounded-2xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
             <div
-              class="w-12 h-12 rounded-2xl bg-green-500/10 flex items-center justify-center text-green-400 mb-6 group-hover:scale-110 transition-transform">
-              <i class="ti ti-chart-bar text-2xl"></i>
+              class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center text-green-400 mb-4 group-hover:scale-110 transition-transform">
+              <i class="ti ti-chart-bar text-xl"></i>
             </div>
-            <h3 class="text-xl font-bold mb-3">Insights</h3>
-            <p class="text-text-secondary leading-relaxed">Track your form performance with a clean dashboard and
+            <h3 class="text-lg font-bold mb-2">Insights</h3>
+            <p class="text-text-secondary leading-relaxed text-sm">Track your form performance with a clean dashboard
+              and
               submission archives.</p>
           </div>
         </div>
       </section>
 
       <!-- Call to Action -->
-      <section class="py-24">
+      <section class="py-12">
         <div
-          class="relative p-12 md:p-20 rounded-[40px] bg-gradient-to-br from-bg-secondary to-bg-tertiary border border-border-color overflow-hidden text-center">
+          class="relative p-8 md:p-12 rounded-[24px] bg-gradient-to-br from-bg-secondary to-bg-tertiary border border-border-color overflow-hidden text-center">
           <div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 blur-[100px] -z-10"></div>
-          <h2 class="text-4xl font-bold mb-6">Ready to simplify your forms?</h2>
-          <p class="text-text-secondary mb-10 max-w-xl mx-auto">Join developers using Sandexa to power their contact
+          <h2 class="text-3xl font-bold mb-4">Ready to simplify your forms?</h2>
+          <p class="text-text-secondary mb-8 max-w-xl mx-auto text-sm">Join developers using Sandexa to power their
+            contact
             forms without the headach of SMTP servers.</p>
           <a href="/login"
-            class="inline-flex items-center space-x-3 px-8 py-4 bg-white text-bg-primary rounded-2xl font-bold hover:scale-105 active:scale-95 transition-all">
+            class="inline-flex items-center space-x-3 px-6 py-3 bg-white text-bg-primary rounded-xl font-bold hover:scale-105 active:scale-95 transition-all text-sm">
             <span>Get Started Now</span>
             <i class="ti ti-bolt text-lg"></i>
           </a>

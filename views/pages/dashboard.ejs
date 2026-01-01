@@ -8,81 +8,80 @@
 
     <% if (user && !user.emailVerified) { %>
       <div
-        class="mb-10 p-5 bg-yellow-500/10 border border-yellow-500/20 rounded-[2rem] flex items-center justify-between shadow-lg shadow-yellow-500/5">
+        class="mb-6 p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-xl flex items-center justify-between shadow-lg shadow-yellow-500/5">
         <div class="flex items-center space-x-4">
-          <div class="w-12 h-12 rounded-2xl bg-yellow-500/20 flex items-center justify-center text-yellow-500">
-            <i class="ti ti-mail-exclamation text-2xl"></i>
+          <div class="w-10 h-10 rounded-xl bg-yellow-500/20 flex items-center justify-center text-yellow-500">
+            <i class="ti ti-mail-exclamation text-xl"></i>
           </div>
           <div>
-            <h3 class="text-white font-bold">Email Verification Required</h3>
-            <p class="text-sm text-text-muted">Form notifications are currently paused. Please verify your email in
+            <h3 class="text-white font-bold text-sm">Email Verification Required</h3>
+            <p class="text-xs text-text-muted">Form notifications are currently paused. Please verify your email in
               settings.</p>
           </div>
         </div>
         <a href="/dashboard/settings"
-          class="px-6 py-2.5 bg-yellow-500 text-black font-bold rounded-xl hover:scale-105 transition-all shadow-lg shadow-yellow-500/20">
+          class="px-4 py-2 bg-yellow-500 text-black font-bold rounded-lg hover:scale-105 transition-all shadow-lg shadow-yellow-500/20 text-xs">
           Verify Now
         </a>
       </div>
       <% } %>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
           <div
-            class="bg-bg-secondary rounded-3xl p-8 border border-border-color shadow-sm hover:shadow-primary/5 transition-all group">
-            <div class="flex items-center justify-between mb-4">
-              <p class="text-sm font-semibold text-text-secondary uppercase tracking-wider">Total Forms</p>
-              <div class="bg-primary/10 p-3 rounded-2xl group-hover:scale-110 transition-transform">
-                <i class="ti ti-forms text-2xl text-primary"></i>
+            class="bg-bg-secondary rounded-2xl p-5 border border-border-color shadow-sm hover:shadow-primary/5 transition-all group">
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-xs font-semibold text-text-secondary uppercase tracking-wider">Total Forms</p>
+              <div class="bg-primary/10 p-2 rounded-xl group-hover:scale-110 transition-transform">
+                <i class="ti ti-forms text-xl text-primary"></i>
               </div>
             </div>
-            <p class="text-4xl font-extrabold text-white">
+            <p class="text-3xl font-extrabold text-white">
               <%= stats.totalForms %>
             </p>
-            <p class="text-xs text-text-muted mt-2">Active form endpoints</p>
+            <p class="text-[10px] text-text-muted mt-1">Active form endpoints</p>
           </div>
 
           <div
-            class="bg-bg-secondary rounded-3xl p-8 border border-border-color shadow-sm hover:shadow-primary/5 transition-all group">
-            <div class="flex items-center justify-between mb-4">
-              <p class="text-sm font-semibold text-text-secondary uppercase tracking-wider">Submissions</p>
-              <div class="bg-accent/10 p-3 rounded-2xl group-hover:scale-110 transition-transform">
-                <i class="ti ti-mail text-2xl text-accent"></i>
+            class="bg-bg-secondary rounded-2xl p-5 border border-border-color shadow-sm hover:shadow-primary/5 transition-all group">
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-xs font-semibold text-text-secondary uppercase tracking-wider">Submissions</p>
+              <div class="bg-accent/10 p-2 rounded-xl group-hover:scale-110 transition-transform">
+                <i class="ti ti-mail text-xl text-accent"></i>
               </div>
             </div>
-            <p class="text-4xl font-extrabold text-white">
+            <p class="text-3xl font-extrabold text-white">
               <%= stats.totalSubmissions %>
             </p>
-            <p class="text-xs text-text-muted mt-2">Total responses received</p>
+            <p class="text-[10px] text-text-muted mt-1">Total responses received</p>
           </div>
 
           <div
-            class="bg-bg-secondary rounded-3xl p-8 border border-border-color shadow-sm hover:shadow-primary/5 transition-all group">
-            <div class="flex items-center justify-between mb-4">
-              <p class="text-sm font-semibold text-text-secondary uppercase tracking-wider">Active Status</p>
-              <div class="bg-purple-500/10 p-3 rounded-2xl group-hover:scale-110 transition-transform">
-                <i class="ti ti-activity text-2xl text-purple-400"></i>
+            class="bg-bg-secondary rounded-2xl p-5 border border-border-color shadow-sm hover:shadow-primary/5 transition-all group">
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-xs font-semibold text-text-secondary uppercase tracking-wider">Active Status</p>
+              <div class="bg-purple-500/10 p-2 rounded-xl group-hover:scale-110 transition-transform">
+                <i class="ti ti-activity text-xl text-purple-400"></i>
               </div>
             </div>
-            <p class="text-4xl font-extrabold text-white">Online</p>
-            <p class="text-xs text-text-muted mt-2">Service is operational</p>
+            <p class="text-3xl font-extrabold text-white">Online</p>
+            <p class="text-[10px] text-text-muted mt-1">Service is operational</p>
           </div>
         </div>
 
-        <div
-          class="bg-bg-secondary rounded-[32px] border border-border-color overflow-hidden shadow-2xl shadow-black/20">
-          <div class="p-8 border-b border-border-color flex items-center justify-between bg-bg-secondary/50">
+        <div class="bg-bg-secondary rounded-xl border border-border-color overflow-hidden shadow-2xl shadow-black/20">
+          <div class="p-5 border-b border-border-color flex items-center justify-between bg-bg-secondary/50">
             <div>
-              <h2 class="text-xl font-bold">Your Forms</h2>
-              <p class="text-sm text-text-secondary mt-1">Manage and embed your forms</p>
+              <h2 class="text-lg font-bold">Your Forms</h2>
+              <p class="text-xs text-text-secondary mt-1">Manage and embed your forms</p>
             </div>
             <% if (typeof canCreateForm !=='undefined' && canCreateForm) { %>
               <button onclick="showCreateFormModal()"
-                class="bg-primary hover:bg-blue-500 text-white px-6 py-2.5 rounded-xl flex items-center space-x-2 transition-all font-medium text-sm shadow-lg shadow-primary/20 hover:scale-105 active:scale-95">
+                class="bg-primary hover:bg-blue-500 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-all font-medium text-xs shadow-lg shadow-primary/20 hover:scale-105 active:scale-95">
                 <i class="ti ti-plus"></i><span>New Form</span>
               </button>
               <% } else { %>
                 <div
-                  class="flex items-center space-x-2 px-4 py-2 bg-bg-tertiary rounded-xl text-text-muted text-sm border border-border-color">
+                  class="flex items-center space-x-2 px-3 py-1.5 bg-bg-tertiary rounded-lg text-text-muted text-xs border border-border-color">
                   <i class="ti ti-lock"></i><span>Limit Reached</span>
                 </div>
                 <% } %>
@@ -94,32 +93,32 @@
                 <thead>
                   <tr class="bg-bg-tertiary/30">
                     <th
-                      class="px-8 py-4 text-xs font-bold text-text-secondary uppercase tracking-widest border-b border-border-color">
+                      class="px-4 py-2 text-[10px] font-bold text-text-secondary uppercase tracking-widest border-b border-border-color">
                       Form Identity</th>
                     <th
-                      class="px-8 py-4 text-xs font-bold text-text-secondary uppercase tracking-widest border-b border-border-color">
+                      class="px-4 py-2 text-[10px] font-bold text-text-secondary uppercase tracking-widest border-b border-border-color">
                       Configuration</th>
                     <th
-                      class="px-8 py-4 text-xs font-bold text-text-secondary uppercase tracking-widest border-b border-border-color">
+                      class="px-4 py-2 text-[10px] font-bold text-text-secondary uppercase tracking-widest border-b border-border-color">
                       Stats</th>
                     <th
-                      class="px-8 py-4 text-xs font-bold text-text-secondary uppercase tracking-widest border-b border-border-color">
+                      class="px-4 py-2 text-[10px] font-bold text-text-secondary uppercase tracking-widest border-b border-border-color">
                       Created</th>
                     <th
-                      class="px-8 py-4 text-xs font-bold text-text-secondary uppercase tracking-widest border-b border-border-color text-right">
+                      class="px-4 py-2 text-[10px] font-bold text-text-secondary uppercase tracking-widest border-b border-border-color text-right">
                       Actions</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-border-color/50">
                   <% forms.forEach(form=> { %>
                     <tr class="hover:bg-primary/5 transition-colors group">
-                      <td class="px-8 py-6">
+                      <td class="px-4 py-3">
                         <div>
                           <div class="text-sm font-bold text-white group-hover:text-primary transition-colors">
                             <%= form.name %>
                           </div>
                           <% if (form.description) { %>
-                            <div class="text-xs text-text-secondary mt-1 font-mono">
+                            <div class="text-[10px] text-text-secondary mt-1 font-mono">
                               <%= form.description.length> 50 ? form.description.substring(0, 50) + '...' :
                                 form.description
                                 %>
@@ -127,38 +126,38 @@
                             <% } %>
                         </div>
                       </td>
-                      <td class="px-8 py-6">
+                      <td class="px-4 py-3">
                         <span
-                          class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold bg-bg-tertiary text-text-primary border border-border-color uppercase tracking-wider">
+                          class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-bg-tertiary text-text-primary border border-border-color uppercase tracking-wider">
                           <%= form.fields.length %> Fields
                         </span>
                       </td>
-                      <td class="px-8 py-6">
+                      <td class="px-4 py-3">
                         <div class="flex items-center space-x-2">
-                          <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
-                          <span class="text-sm font-medium text-text-primary">
+                          <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+                          <span class="text-xs font-medium text-text-primary">
                             <%= form.submissionCount || 0 %> Submissions
                           </span>
                         </div>
                       </td>
-                      <td class="px-8 py-6 text-sm text-text-secondary font-mono">
+                      <td class="px-4 py-3 text-xs text-text-secondary font-mono">
                         <%= new Date(form.createdAt).toLocaleDateString() %>
                       </td>
-                      <td class="px-8 py-6 text-right">
+                      <td class="px-4 py-3 text-right">
                         <div
-                          class="flex items-center justify-end space-x-3 opacity-60 group-hover:opacity-100 transition-opacity">
+                          class="flex items-center justify-end space-x-2 opacity-60 group-hover:opacity-100 transition-opacity">
                           <a href="/dashboard/form/<%= form._id %>"
-                            class="p-2 bg-bg-tertiary hover:bg-primary/20 hover:text-primary rounded-lg transition-all"
-                            title="View Submissions"><i class="ti ti-eye"></i></a>
+                            class="p-1.5 bg-bg-tertiary hover:bg-primary/20 hover:text-primary rounded-md transition-all"
+                            title="View Submissions"><i class="ti ti-eye text-sm"></i></a>
                           <a href="/dashboard/edit/<%= form._id %>"
-                            class="p-2 bg-bg-tertiary hover:bg-blue-500/20 hover:text-blue-400 rounded-lg transition-all"
-                            title="Edit Configuration"><i class="ti ti-settings"></i></a>
+                            class="p-1.5 bg-bg-tertiary hover:bg-blue-500/20 hover:text-blue-400 rounded-md transition-all"
+                            title="Edit Configuration"><i class="ti ti-settings text-sm"></i></a>
                           <button onclick="copyEmbedCode('<%= form.formId %>')"
-                            class="p-2 bg-bg-tertiary hover:bg-accent/20 hover:text-accent rounded-lg transition-all"
-                            title="Copy Code"><i class="ti ti-code"></i></button>
+                            class="p-1.5 bg-bg-tertiary hover:bg-accent/20 hover:text-accent rounded-md transition-all"
+                            title="Copy Code"><i class="ti ti-code text-sm"></i></button>
                           <button onclick="deleteForm('<%= form._id %>')"
-                            class="p-2 bg-bg-tertiary hover:bg-red-500/20 hover:text-red-400 rounded-lg transition-all"
-                            title="Delete"><i class="ti ti-trash"></i></button>
+                            class="p-1.5 bg-bg-tertiary hover:bg-red-500/20 hover:text-red-400 rounded-md transition-all"
+                            title="Delete"><i class="ti ti-trash text-sm"></i></button>
                         </div>
                       </td>
                     </tr>
@@ -167,20 +166,20 @@
               </table>
             </div>
             <% } else { %>
-              <div class="p-20 text-center flex flex-col items-center justify-center">
-                <div class="w-20 h-20 rounded-full bg-bg-tertiary flex items-center justify-center mb-6">
-                  <i class="ti ti-forms text-4xl text-text-muted"></i>
+              <div class="p-10 text-center flex flex-col items-center justify-center">
+                <div class="w-16 h-16 rounded-full bg-bg-tertiary flex items-center justify-center mb-4">
+                  <i class="ti ti-forms text-3xl text-text-muted"></i>
                 </div>
-                <h3 class="text-2xl font-bold text-white mb-2">No forms created yet</h3>
-                <p class="text-text-secondary mb-10 max-w-sm">Start collecting data by creating your first highly
+                <h3 class="text-xl font-bold text-white mb-2">No forms created yet</h3>
+                <p class="text-text-secondary mb-6 max-w-sm text-sm">Start collecting data by creating your first highly
                   customizable contact form.</p>
                 <% if (typeof canCreateForm !=='undefined' && canCreateForm) { %>
                   <button onclick="showCreateFormModal()"
-                    class="bg-primary hover:bg-blue-500 text-white px-8 py-3 rounded-2xl flex items-center space-x-3 transition-all font-bold shadow-xl shadow-primary/20">
-                    <i class="ti ti-plus text-lg"></i><span>Create Your First Form</span>
+                    class="bg-primary hover:bg-blue-500 text-white px-6 py-2 rounded-xl flex items-center space-x-2 transition-all font-bold shadow-xl shadow-primary/20 text-sm">
+                    <i class="ti ti-plus text-base"></i><span>Create Your First Form</span>
                   </button>
                   <% } else { %>
-                    <p class="text-orange-400 text-sm font-medium flex items-center space-x-2">
+                    <p class="text-orange-400 text-xs font-medium flex items-center space-x-2">
                       <i class="ti ti-alert-triangle"></i>
                       <span>You've reached the maximum limit of <%= typeof maxForms !=='undefined' ? maxForms : 3 %>
                           forms.

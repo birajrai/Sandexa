@@ -1,115 +1,118 @@
 <%- include('../partials/dashboard-header', { user: user, currentPage: 'create' , pageTitle: 'Construct New Form' ,
   pageDescription: 'Deploy a new contact endpoint in seconds' , showCreateButton: false }) %>
 
-  <div class="max-w-4xl mx-auto pb-20">
-    <div class="mb-8">
+  <div class="max-w-4xl mx-auto pb-10">
+    <div class="mb-4">
       <a href="/dashboard"
-        class="group flex items-center space-x-2 text-text-secondary hover:text-text-primary transition-colors text-sm font-medium">
+        class="group flex items-center space-x-2 text-text-secondary hover:text-text-primary transition-colors text-xs font-medium">
         <i class="ti ti-arrow-left group-hover:translate-x-[-4px] transition-transform"></i>
         <span>Return to Dashboard</span>
       </a>
     </div>
 
-    <form id="createFormForm" onsubmit="createForm(event)" class="space-y-10">
+    <form id="createFormForm" onsubmit="createForm(event)" class="space-y-6">
       <!-- Core Settings Card -->
-      <div class="bg-bg-secondary rounded-[32px] border border-border-color p-8 shadow-sm">
-        <h2 class="text-xl font-bold mb-8 flex items-center space-x-3">
-          <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+      <div class="bg-bg-secondary rounded-2xl border border-border-color p-5 shadow-sm">
+        <h2 class="text-lg font-bold mb-4 flex items-center space-x-3">
+          <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
             <i class="ti ti-plus"></i>
           </div>
           <span>Form Blueprint</span>
         </h2>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-4">
             <div>
               <label for="formName"
-                class="block text-xs font-bold text-text-secondary uppercase tracking-widest mb-3">Form Name *</label>
+                class="block text-[10px] font-bold text-text-secondary uppercase tracking-widest mb-2">Form Name
+                *</label>
               <input type="text" id="formName" name="name" required placeholder="e.g. Website Contact"
-                class="w-full px-5 py-3.5 bg-bg-primary border border-border-color rounded-2xl text-white placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all">
+                class="w-full px-4 py-2.5 bg-bg-primary border border-border-color rounded-xl text-white text-sm placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all">
             </div>
             <div>
               <label for="formWebsite"
-                class="block text-xs font-bold text-text-secondary uppercase tracking-widest mb-3">Origin URL
+                class="block text-[10px] font-bold text-text-secondary uppercase tracking-widest mb-2">Origin URL
                 (Optional)</label>
               <input type="text" id="formWebsite" name="website" placeholder="https://your-site.com"
-                class="w-full px-5 py-3.5 bg-bg-primary border border-border-color rounded-2xl text-white placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all">
-              <p class="text-[10px] text-text-muted mt-2 font-medium">Security: Restricts submissions to this domain
+                class="w-full px-4 py-2.5 bg-bg-primary border border-border-color rounded-xl text-white text-sm placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all">
+              <p class="text-[10px] text-text-muted mt-1.5 font-medium">Security: Restricts submissions to this domain
                 only.</p>
             </div>
           </div>
 
-          <div class="space-y-6">
+          <div class="space-y-4">
             <div>
               <label for="recipientEmail"
-                class="block text-xs font-bold text-text-secondary uppercase tracking-widest mb-3">Notification Email
+                class="block text-[10px] font-bold text-text-secondary uppercase tracking-widest mb-2">Notification
+                Email
                 *</label>
               <input type="email" id="recipientEmail" name="recipientEmail" required value="<%= user.email || '' %>"
                 placeholder="hello@company.com"
-                class="w-full px-5 py-3.5 bg-bg-primary border border-border-color rounded-2xl text-white placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all">
-              <p class="text-[10px] text-text-muted mt-2 font-medium">Where should we route the form data?</p>
+                class="w-full px-4 py-2.5 bg-bg-primary border border-border-color rounded-xl text-white text-sm placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all">
+              <p class="text-[10px] text-text-muted mt-1.5 font-medium">Where should we route the form data?</p>
             </div>
             <div>
               <label for="formTheme"
-                class="block text-xs font-bold text-text-secondary uppercase tracking-widest mb-3">Default Theme</label>
+                class="block text-[10px] font-bold text-text-secondary uppercase tracking-widest mb-2">Default
+                Theme</label>
               <div class="relative">
                 <select id="formTheme" name="theme"
-                  class="w-full px-5 py-3.5 bg-bg-primary border border-border-color rounded-2xl text-white appearance-none focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all">
+                  class="w-full px-4 py-2.5 bg-bg-primary border border-border-color rounded-xl text-white text-sm appearance-none focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all">
                   <option value="dark">Midnight (Dark)</option>
                   <option value="light">Arctic (Light)</option>
                   <option value="auto">System (Auto)</option>
                 </select>
                 <i
-                  class="ti ti-chevron-down absolute right-5 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none"></i>
+                  class="ti ti-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none text-xs"></i>
               </div>
             </div>
           </div>
 
           <div class="md:col-span-2">
             <label for="discordWebhook"
-              class="block text-xs font-bold text-text-secondary uppercase tracking-widest mb-3">Discord Webhook URL
+              class="block text-[10px] font-bold text-text-secondary uppercase tracking-widest mb-2">Discord Webhook URL
               (Optional)</label>
             <input type="url" id="discordWebhook" name="discordWebhook"
               placeholder="https://discord.com/api/webhooks/..."
-              class="w-full px-5 py-3.5 bg-bg-primary border border-border-color rounded-2xl text-white placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all">
-            <p class="text-[10px] text-text-muted mt-2 font-medium">Get instant notifications in your Discord channel
+              class="w-full px-4 py-2.5 bg-bg-primary border border-border-color rounded-xl text-white text-sm placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all">
+            <p class="text-[10px] text-text-muted mt-1.5 font-medium">Get instant notifications in your Discord channel
               when someone submits the form.</p>
           </div>
 
           <!-- Notification Toggles -->
           <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="flex items-center justify-between p-5 bg-bg-primary border border-border-color rounded-2xl">
+            <div class="flex items-center justify-between p-4 bg-bg-primary border border-border-color rounded-xl">
               <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-500">
+                <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-500">
                   <i class="ti ti-mail"></i>
                 </div>
                 <div>
-                  <p class="text-sm font-bold text-white">Email Notifications</p>
+                  <p class="text-xs font-bold text-white">Email Notifications</p>
                   <p class="text-[10px] text-text-muted">Route submissions to inbox</p>
                 </div>
               </div>
               <label class="relative inline-flex items-center cursor-pointer">
                 <input type="checkbox" name="emailEnabled" class="sr-only peer" checked>
                 <div
-                  class="w-11 h-6 bg-bg-tertiary peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary">
+                  class="w-9 h-5 bg-bg-tertiary peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary">
                 </div>
               </label>
             </div>
 
-            <div class="flex items-center justify-between p-5 bg-bg-primary border border-border-color rounded-2xl">
+            <div class="flex items-center justify-between p-4 bg-bg-primary border border-border-color rounded-xl">
               <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-500">
+                <div class="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-500">
                   <i class="ti ti-brand-discord"></i>
                 </div>
                 <div>
-                  <p class="text-sm font-bold text-white">Discord Notifications</p>
+                  <p class="text-xs font-bold text-white">Discord Notifications</p>
                   <p class="text-[10px] text-text-muted">Push to Discord webhook</p>
                 </div>
               </div>
               <label class="relative inline-flex items-center cursor-pointer">
                 <input type="checkbox" name="discordEnabled" class="sr-only peer" checked>
                 <div
-                  class="w-11 h-6 bg-bg-tertiary peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-500">
+                  class="w-9 h-5 bg-bg-tertiary peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-500">
                 </div>
               </label>
             </div>
@@ -117,40 +120,41 @@
 
           <div class="md:col-span-2">
             <label for="formDescription"
-              class="block text-xs font-bold text-text-secondary uppercase tracking-widest mb-3">Internal Note</label>
+              class="block text-[10px] font-bold text-text-secondary uppercase tracking-widest mb-2">Internal
+              Note</label>
             <textarea id="formDescription" name="description" placeholder="Notes for your team..."
-              class="w-full px-5 py-3.5 bg-bg-primary border border-border-color rounded-2xl text-white placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all resize-none"
-              rows="3"></textarea>
+              class="w-full px-4 py-2.5 bg-bg-primary border border-border-color rounded-xl text-white text-sm placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all resize-none"
+              rows="2"></textarea>
           </div>
         </div>
       </div>
 
       <!-- Dynamic Fields Builder -->
-      <div class="bg-bg-secondary rounded-[32px] border border-border-color shadow-sm overflow-hidden">
-        <div class="p-8 border-b border-border-color flex items-center justify-between bg-bg-secondary/50">
-          <h2 class="text-xl font-bold flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent">
+      <div class="bg-bg-secondary rounded-2xl border border-border-color shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-border-color flex items-center justify-between bg-bg-secondary/50">
+          <h2 class="text-lg font-bold flex items-center space-x-3">
+            <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
               <i class="ti ti-forms"></i>
             </div>
             <span>Field Schema</span>
           </h2>
           <button type="button" onclick="addField()"
-            class="bg-primary hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl flex items-center space-x-2 transition-all font-bold text-sm shadow-lg shadow-primary/20">
+            class="bg-primary hover:bg-blue-500 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-all font-bold text-xs shadow-lg shadow-primary/20">
             <i class="ti ti-plus"></i>
             <span>Add Field</span>
           </button>
         </div>
 
-        <div id="fieldsContainer" class="p-8 space-y-4 max-h-[500px] overflow-y-auto custom-scrollbar">
+        <div id="fieldsContainer" class="p-5 space-y-3 max-h-[400px] overflow-y-auto custom-scrollbar">
           <!-- Initial fields will be injected by script -->
         </div>
       </div>
 
-      <div class="flex items-center justify-end space-x-4 pt-4">
+      <div class="flex items-center justify-end space-x-3 pt-2">
         <a href="/dashboard"
-          class="px-8 py-4 bg-bg-secondary text-text-primary rounded-2xl font-bold hover:bg-bg-tertiary transition-all">Discard</a>
+          class="px-6 py-3 bg-bg-secondary text-text-primary rounded-xl font-bold hover:bg-bg-tertiary transition-all text-xs">Discard</a>
         <button type="submit"
-          class="px-10 py-4 bg-primary text-white rounded-2xl font-extrabold hover:scale-105 active:scale-95 transition-all shadow-xl shadow-primary/25">
+          class="px-8 py-3 bg-primary text-white rounded-xl font-extrabold hover:scale-105 active:scale-95 transition-all shadow-xl shadow-primary/25 text-xs">
           Initialize Form Endpoint
         </button>
       </div>
@@ -172,27 +176,27 @@
       fieldCount++;
       const container = document.getElementById('fieldsContainer');
       const fieldDiv = document.createElement('div');
-      fieldDiv.className = 'bg-bg-primary p-6 rounded-2xl border border-border-color draggable-field group hover:border-primary/50 transition-all shadow-sm';
+      fieldDiv.className = 'bg-bg-primary p-4 rounded-xl border border-border-color draggable-field group hover:border-primary/50 transition-all shadow-sm';
       fieldDiv.draggable = true;
       fieldDiv.dataset.fieldIndex = fieldCount;
       fieldDiv.innerHTML = `
-          <div class="flex items-center gap-6">
+          <div class="flex items-center gap-4">
             <div class="flex-shrink-0 text-text-muted group-hover:text-primary transition-colors cursor-grab active:cursor-grabbing">
-              <i class="ti ti-grip-vertical text-xl"></i>
+              <i class="ti ti-grip-vertical text-lg"></i>
             </div>
             
-            <div class="flex-1 grid grid-cols-12 gap-5 items-end">
+            <div class="flex-1 grid grid-cols-12 gap-3 items-end">
               <div class="col-span-4">
-                <label class="block text-[10px] font-bold text-text-muted uppercase tracking-widest mb-2 px-1">Backend ID</label>
-                <input type="text" placeholder="e.g. user_query" name="fieldName_${fieldCount}" required value="${name}" class="w-full px-4 py-2.5 bg-bg-secondary border border-border-color rounded-xl text-white text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all">
+                <label class="block text-[10px] font-bold text-text-muted uppercase tracking-widest mb-1.5 px-1">Backend ID</label>
+                <input type="text" placeholder="e.g. user_query" name="fieldName_${fieldCount}" required value="${name}" class="w-full px-3 py-2 bg-bg-secondary border border-border-color rounded-lg text-white text-xs focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all">
               </div>
               <div class="col-span-4">
-                 <label class="block text-[10px] font-bold text-text-muted uppercase tracking-widest mb-2 px-1">Input Label</label>
-                <input type="text" placeholder="e.g. Your Message" name="fieldLabel_${fieldCount}" required value="${label}" class="w-full px-4 py-2.5 bg-bg-secondary border border-border-color rounded-xl text-white text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all">
+                 <label class="block text-[10px] font-bold text-text-muted uppercase tracking-widest mb-1.5 px-1">Input Label</label>
+                <input type="text" placeholder="e.g. Your Message" name="fieldLabel_${fieldCount}" required value="${label}" class="w-full px-3 py-2 bg-bg-secondary border border-border-color rounded-lg text-white text-xs focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all">
               </div>
               <div class="col-span-2">
-                 <label class="block text-[10px] font-bold text-text-muted uppercase tracking-widest mb-2 px-1">Input Type</label>
-                <select name="fieldType_${fieldCount}" class="w-full px-4 py-2.5 bg-bg-secondary border border-border-color rounded-xl text-white text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all">
+                 <label class="block text-[10px] font-bold text-text-muted uppercase tracking-widest mb-1.5 px-1">Input Type</label>
+                <select name="fieldType_${fieldCount}" class="w-full px-3 py-2 bg-bg-secondary border border-border-color rounded-lg text-white text-xs focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all">
                   <option value="text" ${type === 'text' ? 'selected' : ''}>Text</option>
                   <option value="email" ${type === 'email' ? 'selected' : ''}>Email</option>
                   <option value="textarea" ${type === 'textarea' ? 'selected' : ''}>Textarea</option>
@@ -201,15 +205,15 @@
                   <option value="number" ${type === 'number' ? 'selected' : ''}>Number</option>
                 </select>
               </div>
-              <div class="col-span-1 flex items-center justify-center pb-2.5">
+              <div class="col-span-1 flex items-center justify-center pb-2">
                 <label class="flex items-center space-x-2 cursor-pointer group/req">
-                  <input type="checkbox" name="fieldRequired_${fieldCount}" class="w-4 h-4 rounded border-border-color bg-bg-secondary text-primary focus:ring-primary" ${required ? 'checked' : ''}>
+                  <input type="checkbox" name="fieldRequired_${fieldCount}" class="w-3.5 h-3.5 rounded border-border-color bg-bg-secondary text-primary focus:ring-primary" ${required ? 'checked' : ''}>
                   <span class="text-[10px] font-bold text-text-muted group-hover/req:text-text-primary uppercase transition-colors">Req</span>
                 </label>
               </div>
-              <div class="col-span-1 pb-1">
-                <button type="button" onclick="this.closest('.draggable-field').remove()" class="p-2.5 bg-red-500/10 hover:bg-red-500 text-red-500 hover:text-white rounded-xl transition-all w-full flex items-center justify-center">
-                  <i class="ti ti-trash"></i>
+              <div class="col-span-1 pb-0.5">
+                <button type="button" onclick="this.closest('.draggable-field').remove()" class="p-2 bg-red-500/10 hover:bg-red-500 text-red-500 hover:text-white rounded-lg transition-all w-full flex items-center justify-center">
+                  <i class="ti ti-trash text-xs"></i>
                 </button>
               </div>
             </div>
