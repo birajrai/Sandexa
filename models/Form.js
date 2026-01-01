@@ -52,6 +52,16 @@ const formSchema = new mongoose.Schema({
     required: true,
     unique: true
   },
+  theme: {
+    type: String,
+    enum: ['light', 'dark', 'auto'],
+    default: 'dark'
+  },
+  website: {
+    type: String,
+    default: '',
+    trim: true
+  },
   honeypot: {
     type: Boolean,
     default: true

@@ -49,9 +49,10 @@ router.post('/create', ensureAuthenticated, async (req, res) => {
         label: field.label || field.name,
         placeholder: field.placeholder || '',
         required: field.required || false,
-        order: index
+        order: field.order !== undefined ? field.order : index
       })),
       recipientEmail,
+      theme: req.body.theme || 'dark',
       formId
     });
 
@@ -93,13 +94,14 @@ router.put('/:formId', ensureAuthenticated, async (req, res) => {
     form.name = name;
     form.description = description || '';
     form.recipientEmail = recipientEmail;
+    form.theme = req.body.theme || 'dark';
     form.fields = fields.map((field, index) => ({
       name: field.name,
       type: field.type || 'text',
       label: field.label || field.name,
       placeholder: field.placeholder || '',
       required: field.required || false,
-      order: index
+      order: field.order !== undefined ? field.order : index
     }));
     form.updatedAt = Date.now();
 
@@ -156,6 +158,17 @@ router.post('/submit/:formId', async (req, res) => {
 
     if (!form) {
       return res.status(404).json({ error: 'Form not found' });
+    }
+
+    // Website restriction: if set, only allow requests with matching referer/origin
+    if (form.website && form.website.trim() !== '') {
+      const checkDomain = form.website.trim().replace(/^https?:\/\//, '').replace(/\/$/, '');
+      const referer = (req.get('referer') || req.get('origin') || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+      if (!referer || !referer.toLowerCase().startsWith(checkDomain.toLowerCase())) {
+        return res.status(403).json({
+          error: 'Submissions are restricted to ' + checkDomain
+        });
+      }
     }
 
     // Honeypot check
@@ -238,6 +251,18 @@ router.get('/embed/:formId', async (req, res) => {
       });
     }
 
+    // Website restriction: if set, only allow requests with matching referer/origin
+    if (form.website && form.website.trim() !== '') {
+      const checkDomain = form.website.trim().replace(/^https?:\/\//, '').replace(/\/$/, '');
+      const referer = (req.get('referer') || req.get('origin') || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+      if (!referer || !referer.toLowerCase().startsWith(checkDomain.toLowerCase())) {
+        return res.status(403).json({
+          success: false,
+          error: 'Embedding is restricted to ' + checkDomain
+        });
+      }
+    }
+
     // Set CORS headers explicitly
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
@@ -249,6 +274,7 @@ router.get('/embed/:formId', async (req, res) => {
         id: form.formId,
         name: form.name,
         description: form.description || '',
+        theme: form.theme || 'dark',
         fields: form.fields
       }
     });

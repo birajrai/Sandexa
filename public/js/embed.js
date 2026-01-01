@@ -33,105 +33,129 @@
   container.className = 'sandexa-form-container';
   scriptTag.parentNode.insertBefore(container, scriptTag);
 
-  // Inject CSS
-  const style = document.createElement('style');
-  style.textContent = `
-    .sandexa-form-container {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
-      max-width: 600px;
-      margin: 0 auto;
+  // Function to get theme class
+  function getThemeClass(theme) {
+    if (theme === 'auto') {
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
-    .sandexa-form {
-      background-color: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 6px;
-      padding: 24px;
-      color: #c9d1d9;
+    return theme || 'dark';
+  }
+
+  // Function to inject CSS based on theme
+  function injectThemeCSS(theme) {
+    const themeClass = getThemeClass(theme);
+    const isDark = themeClass === 'dark';
+    
+    const style = document.createElement('style');
+    style.id = 'sandexa-form-styles';
+    style.textContent = `
+      .sandexa-form-container {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .sandexa-form {
+        background-color: ${isDark ? '#161b22' : '#ffffff'};
+        border: 1px solid ${isDark ? '#30363d' : '#d1d9e0'};
+        border-radius: 6px;
+        padding: 24px;
+        color: ${isDark ? '#c9d1d9' : '#24292f'};
+      }
+      .sandexa-form-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: ${isDark ? '#c9d1d9' : '#24292f'};
+      }
+      .sandexa-form-description {
+        color: ${isDark ? '#8b949e' : '#57606a'};
+        margin-bottom: 24px;
+        font-size: 14px;
+      }
+      .sandexa-form-group {
+        margin-bottom: 20px;
+      }
+      .sandexa-form-label {
+        display: block;
+        margin-bottom: 8px;
+        color: ${isDark ? '#c9d1d9' : '#24292f'};
+        font-weight: 500;
+        font-size: 14px;
+      }
+      .sandexa-form-input,
+      .sandexa-form-textarea {
+        width: 100%;
+        padding: 8px 12px;
+        background-color: ${isDark ? '#0d1117' : '#ffffff'};
+        border: 1px solid ${isDark ? '#30363d' : '#d1d9e0'};
+        border-radius: 6px;
+        color: ${isDark ? '#c9d1d9' : '#24292f'};
+        font-size: 14px;
+        font-family: inherit;
+        transition: border-color 0.2s;
+      }
+      .sandexa-form-input:focus,
+      .sandexa-form-textarea:focus {
+        outline: none;
+        border-color: #58a6ff;
+        box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.1);
+      }
+      .sandexa-form-textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+      .sandexa-form-submit {
+        background-color: #58a6ff;
+        border: 1px solid #58a6ff;
+        color: #fff;
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-weight: 500;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background-color 0.2s;
+      }
+      .sandexa-form-submit:hover {
+        background-color: #79c0ff;
+      }
+      .sandexa-form-submit:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .sandexa-form-message {
+        padding: 12px;
+        border-radius: 6px;
+        margin-bottom: 16px;
+        font-size: 14px;
+      }
+      .sandexa-form-message.success {
+        background-color: rgba(63, 185, 80, 0.1);
+        border: 1px solid #3fb950;
+        color: #3fb950;
+      }
+      .sandexa-form-message.error {
+        background-color: rgba(248, 81, 73, 0.1);
+        border: 1px solid #f85149;
+        color: #f85149;
+      }
+      .sandexa-form-honeypot {
+        position: absolute;
+        left: -9999px;
+        opacity: 0;
+      }
+    `;
+    
+    // Remove existing style if any
+    const existingStyle = document.getElementById('sandexa-form-styles');
+    if (existingStyle) {
+      existingStyle.remove();
     }
-    .sandexa-form-title {
-      font-size: 20px;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: #c9d1d9;
-    }
-    .sandexa-form-description {
-      color: #8b949e;
-      margin-bottom: 24px;
-      font-size: 14px;
-    }
-    .sandexa-form-group {
-      margin-bottom: 20px;
-    }
-    .sandexa-form-label {
-      display: block;
-      margin-bottom: 8px;
-      color: #c9d1d9;
-      font-weight: 500;
-      font-size: 14px;
-    }
-    .sandexa-form-input,
-    .sandexa-form-textarea {
-      width: 100%;
-      padding: 8px 12px;
-      background-color: #0d1117;
-      border: 1px solid #30363d;
-      border-radius: 6px;
-      color: #c9d1d9;
-      font-size: 14px;
-      font-family: inherit;
-      transition: border-color 0.2s;
-    }
-    .sandexa-form-input:focus,
-    .sandexa-form-textarea:focus {
-      outline: none;
-      border-color: #58a6ff;
-      box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.1);
-    }
-    .sandexa-form-textarea {
-      resize: vertical;
-      min-height: 100px;
-    }
-    .sandexa-form-submit {
-      background-color: #58a6ff;
-      border: 1px solid #58a6ff;
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 6px;
-      font-weight: 500;
-      cursor: pointer;
-      font-size: 14px;
-      transition: background-color 0.2s;
-    }
-    .sandexa-form-submit:hover {
-      background-color: #79c0ff;
-    }
-    .sandexa-form-submit:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-    .sandexa-form-message {
-      padding: 12px;
-      border-radius: 6px;
-      margin-bottom: 16px;
-      font-size: 14px;
-    }
-    .sandexa-form-message.success {
-      background-color: rgba(63, 185, 80, 0.1);
-      border: 1px solid #3fb950;
-      color: #3fb950;
-    }
-    .sandexa-form-message.error {
-      background-color: rgba(248, 81, 73, 0.1);
-      border: 1px solid #f85149;
-      color: #f85149;
-    }
-    .sandexa-form-honeypot {
-      position: absolute;
-      left: -9999px;
-      opacity: 0;
-    }
-  `;
-  document.head.appendChild(style);
+    
+    document.head.appendChild(style);
+  }
+
+  // Inject default dark theme CSS initially
+  injectThemeCSS('dark');
 
   // Fetch form data
   fetch(`${baseURL}/api/form/embed/${formId}`, {
@@ -156,6 +180,17 @@
       }
 
       const form = data.form;
+      // Apply theme
+      injectThemeCSS(form.theme || 'dark');
+      
+      // Listen for theme changes if auto theme
+      if (form.theme === 'auto') {
+        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        mediaQuery.addEventListener('change', () => {
+          injectThemeCSS('auto');
+        });
+      }
+      
       renderForm(form);
     })
     .catch(error => {
