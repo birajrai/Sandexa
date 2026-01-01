@@ -7,6 +7,14 @@ const config = require('../../config');
 const { validateSubmission } = require('../../utils/validators');
 const { generateFormId, getClientIP, sanitizeInput } = require('../../utils/helpers');
 
+// Handle CORS preflight for all routes
+router.options('*', (req, res) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.sendStatus(200);
+});
+
 // Middleware to ensure user is authenticated
 function ensureAuthenticated(req, res, next) {
   if (req.isAuthenticated()) {
@@ -139,6 +147,11 @@ router.delete('/:formId', ensureAuthenticated, async (req, res) => {
 // Submit form data (public endpoint)
 router.post('/submit/:formId', async (req, res) => {
   try {
+    // Set CORS headers
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
     const form = await Form.findOne({ formId: req.params.formId });
 
     if (!form) {
@@ -219,20 +232,33 @@ router.get('/embed/:formId', async (req, res) => {
     const form = await Form.findOne({ formId: req.params.formId }).lean();
 
     if (!form) {
-      return res.status(404).json({ error: 'Form not found' });
+      return res.status(404).json({ 
+        success: false,
+        error: 'Form not found' 
+      });
     }
+
+    // Set CORS headers explicitly
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
     res.json({
       success: true,
       form: {
         id: form.formId,
         name: form.name,
+        description: form.description || '',
         fields: form.fields
       }
     });
   } catch (error) {
     console.error('Form fetch error:', error);
-    res.status(500).json({ error: 'Failed to fetch form' });
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.status(500).json({ 
+      success: false,
+      error: 'Failed to fetch form' 
+    });
   }
 });
 

@@ -13,9 +13,20 @@
   const formId = scriptTag.getAttribute('data-form-id');
   if (!formId) return;
 
-  // Get base URL from script src
+  // Get base URL from script src or use data attribute
   const scriptSrc = scriptTag.src;
-  const baseURL = scriptSrc.substring(0, scriptSrc.lastIndexOf('/'));
+  let baseURL = scriptTag.getAttribute('data-base-url');
+  
+  if (!baseURL) {
+    // Extract base URL from script src
+    if (scriptSrc) {
+      const url = new URL(scriptSrc);
+      baseURL = url.origin;
+    } else {
+      // Fallback to current origin
+      baseURL = window.location.origin;
+    }
+  }
 
   // Create container for the form
   const container = document.createElement('div');
@@ -123,11 +134,24 @@
   document.head.appendChild(style);
 
   // Fetch form data
-  fetch(`${baseURL}/api/form/embed/${formId}`)
-    .then(response => response.json())
+  fetch(`${baseURL}/api/form/embed/${formId}`, {
+    method: 'GET',
+    headers: {
+      'Accept': 'application/json',
+      'Content-Type': 'application/json'
+    },
+    mode: 'cors',
+    credentials: 'omit'
+  })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      return response.json();
+    })
     .then(data => {
       if (!data.success || !data.form) {
-        container.innerHTML = '<p style="color: #f85149;">Form not found</p>';
+        container.innerHTML = '<p style="color: #f85149; padding: 12px;">Form not found. Please check the form ID.</p>';
         return;
       }
 
@@ -136,7 +160,7 @@
     })
     .catch(error => {
       console.error('Error loading form:', error);
-      container.innerHTML = '<p style="color: #f85149;">Error loading form</p>';
+      container.innerHTML = '<p style="color: #f85149; padding: 12px;">Error loading form. Please check your connection and try again.</p>';
     });
 
   function renderForm(form) {
