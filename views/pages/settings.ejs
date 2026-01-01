@@ -198,7 +198,6 @@
         if (!email) return alert('Please enter an email address');
 
         // Get Turnstile token
-        // Use try-catch to avoid error if turnstile undefined yet (race condition)
         let turnstileToken;
         try {
           turnstileToken = turnstile.getResponse();
@@ -207,9 +206,11 @@
         if (!turnstileToken) return alert('Please complete the security check');
 
         const btn = document.getElementById('saveEmailBtn');
-        const originalText = btn.innerText;
-        btn.innerText = 'Sending...';
+        const originalText = btn.innerText; // "Update & Verify"
+
+        // Optimistic UI disable to prevent double clicks immediately
         btn.disabled = true;
+        btn.innerText = 'Sending...';
 
         try {
           const response = await fetch('/dashboard/settings/email', {
@@ -218,17 +219,56 @@
             body: JSON.stringify({ email, turnstileToken })
           });
           const result = await response.json();
+
           if (result.success) {
             if (typeof showToast === 'function') showToast(result.message || 'Verification link sent!');
             else alert(result.message || 'Verification link sent!');
-            setTimeout(() => window.location.reload(), 2000);
+
+            // Start 30s cooldown
+            let timeLeft = 30;
+            const timer = setInterval(() => {
+              btn.innerText = `Wait ${timeLeft}s`;
+              timeLeft--;
+              if (timeLeft < 0) {
+                clearInterval(timer);
+                btn.innerText = originalText;
+                btn.disabled = false;
+                try { turnstile.reset(); } catch (e) { }
+              }
+            }, 1000);
+
+            // Do not immediately reload, let them see the toast and countdown status
+            // The user might want to re-click if email didn't arrive (after 30s)
+            // But we should update the UI "Pending" status maybe?
+            // A full page reload was there before. If we reload, verify status is updated.
+            // But reloading kills the JS timer.
+            // So we delay reload? Or just don't reload if we want the timer visible?
+            // If I reload, the "Pending Verification" badge won't show up unless we update DOM.
+            // Let's reload after a delay or just update DOM manually?
+            // A reload is cleaner for state, but cooldown needs persistent storage or just re-disable on load?
+            // If I reload, the "Wait 30s" is gone.
+            // The server prevents spam anyway.
+            // Let's just NOT reload and update the UI message manually or let the user see "Verification sent".
+
+            // Update status text manually
+            const statusContainer = document.querySelector('.bg-bg-tertiary\\/30');
+            if (statusContainer) {
+              // Simple hack to update badge text
+              const badge = statusContainer.querySelector('.text-xs.font-bold + div span');
+              if (badge) {
+                badge.className = "px-3 py-1 bg-yellow-500/20 text-yellow-500 rounded-full text-[10px] font-bold uppercase tracking-widest border border-yellow-500/20";
+                badge.innerText = "Check Email";
+              }
+            }
+
           } else {
             alert(result.error || 'Failed to update email');
+            btn.innerText = originalText;
+            btn.disabled = false;
             try { turnstile.reset(); } catch (e) { }
           }
         } catch (error) {
           alert('Error: ' + error.message);
-        } finally {
           btn.innerText = originalText;
           btn.disabled = false;
         }

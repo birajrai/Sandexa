@@ -226,24 +226,59 @@ router.post('/settings/email', ensureAuthenticated, async (req, res) => {
 
     const user = await User.findById(req.user._id);
 
-    // 30-day cooldown check
-    if (user.emailVerified && user.emailLastUpdated) {
-      const daysSinceUpdate = (Date.now() - new Date(user.emailLastUpdated).getTime()) / (1000 * 60 * 60 * 24);
-      if (daysSinceUpdate < 30) {
-        return res.status(400).json({
-          error: `You can only change your verified email once every 30 days. Please wait ${Math.ceil(30 - daysSinceUpdate)} days.`
+    // Rate Limit: 30 seconds
+    if (user.lastVerificationRequest) {
+      const secondsSinceRequest = (Date.now() - new Date(user.lastVerificationRequest).getTime()) / 1000;
+      if (secondsSinceRequest < 30) {
+        return res.status(429).json({
+          error: `Please wait ${Math.ceil(30 - secondsSinceRequest)} seconds before requesting another email.`
         });
       }
     }
 
-    const verificationToken = crypto.randomBytes(32).toString('hex');
-    console.log(`[DEBUG] Generated verification link for ${email}: ${config.baseURL}/dashboard/settings/verify-email?token=${verificationToken}`);
+    // 7-day cooldown check (only if attempting to CHANGE a verified email)
+    // If the new email is DIFFERENT from the current verified email
+    if (user.emailVerified && user.emailLastUpdated && user.email !== email.trim()) {
+      const daysSinceUpdate = (Date.now() - new Date(user.emailLastUpdated).getTime()) / (1000 * 60 * 60 * 24);
+      if (daysSinceUpdate < 7) {
+        return res.status(400).json({
+          error: `You can only change your verified email once every 7 days. Please wait ${Math.ceil(7 - daysSinceUpdate)} days.`
+        });
+      }
+    }
+
+    // If trying to verify the SAME email that is already set but unverified, or a new email
+    // Reuse token if it exists and we are just retrying the same email?
+    // The user said "same one link can work". 
+    // If we generate a new token every time, the old link dies. 
+    // If the email hasn't changed, let's keep the existing token if present.
+
+    let verificationToken = user.verificationToken;
+    // Only generate new token if:
+    // 1. No token exists
+    // 2. Email is changing
+    // 3. User specifically requested resend (implied by hitting this endpoint again? logic above handles rate limit so maybe okay to refresh or keep)
+
+    // To support "same link works", we should try to keep the token if the email provided matches the user's current (unverified) email.
+    if (!verificationToken || user.email !== email.trim()) {
+      verificationToken = crypto.randomBytes(32).toString('hex');
+    }
+
+    console.log(`[DEBUG] Verification link for ${email}: ${config.baseURL}/dashboard/settings/verify-email?token=${verificationToken}`);
 
     await User.findByIdAndUpdate(req.user._id, {
       email: email.trim(),
       emailVerified: false,
       verificationToken,
-      emailLastUpdated: Date.now()
+      lastVerificationRequest: Date.now(),
+      // Only update emailLastUpdated if we are actually completing a verification? 
+      // Or when we START the process? usually when we start a change that locks the account?
+      // Actually, better to update 'emailLastUpdated' only when it becomes VERIFIED to start the 7 day timer?
+      // The previous code updated it here. If I update it here, people can't change it back if they made a typo?
+      // "to change email after verification we need 7days cooldown" implies the cooldown starts AFTER verification.
+      // So I will remove emailLastUpdated from here and move it to the verification success handler.
+      // BUT, we need to distinguish between "I just set this email" and "I verified it".
+      // Let's stick to updating it ON VERIFICATION.
     });
 
     try {
@@ -270,6 +305,7 @@ router.get('/settings/verify-email', async (req, res) => {
     if (user) {
       user.emailVerified = true;
       user.verificationToken = '';
+      user.emailLastUpdated = Date.now(); // Start the 7-day cooldown NOW
       await user.save();
 
       // If user is logged in, redirect to settings with success
