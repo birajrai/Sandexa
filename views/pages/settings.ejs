@@ -200,7 +200,7 @@
       }
 
       async function verifyEmail() {
-        const token = document.getElementById('verificationCodeInput').value;
+        const token = document.getElementById('verificationCodeInput').value.trim();
         if (!token) return alert('Please enter the verification token');
 
         try {

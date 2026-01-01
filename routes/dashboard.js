@@ -193,10 +193,11 @@ router.get('/settings', ensureAuthenticated, async (req, res) => {
 // Update global email settings
 router.post('/settings/email', ensureAuthenticated, async (req, res) => {
   try {
-    const { email } = req.body;
+    const email = req.body.email.trim();
     if (!email) return res.status(400).json({ error: 'Email is required' });
 
     const verificationToken = crypto.randomBytes(3).toString('hex').toUpperCase();
+    console.log(`[DEBUG] Generated verification token for ${email}: ${verificationToken}`);
 
     await User.findByIdAndUpdate(req.user._id, {
       email,
@@ -224,7 +225,9 @@ router.post('/settings/verify', ensureAuthenticated, async (req, res) => {
     if (!token) return res.status(400).json({ error: 'Token is required' });
 
     const user = await User.findById(req.user._id);
-    if (user.verificationToken === token.toUpperCase()) {
+    const providedToken = token.trim().toUpperCase();
+
+    if (user.verificationToken === providedToken) {
       user.emailVerified = true;
       user.verificationToken = '';
       await user.save();
@@ -247,6 +250,7 @@ router.post('/settings/resend-verification', ensureAuthenticated, async (req, re
     }
 
     const verificationToken = crypto.randomBytes(3).toString('hex').toUpperCase();
+    console.log(`[DEBUG] Resending verification token for ${user.email}: ${verificationToken}`);
     user.verificationToken = verificationToken;
     await user.save();
 
