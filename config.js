@@ -1,16 +1,16 @@
 module.exports = {
   // GitHub OAuth credentials
   github: {
-    clientID: process.env.GITHUB_CLIENT_ID || 'your-github-client-id',
-    clientSecret: process.env.GITHUB_CLIENT_SECRET || 'your-github-client-secret',
-    callbackURL: process.env.GITHUB_CALLBACK_URL || 'http://localhost:3000/auth/github/callback'
+    clientID: process.env.GITHUB_CLIENT_ID || 'Iv1.760ca6d1252e9b5d',
+    clientSecret: process.env.GITHUB_CLIENT_SECRET || 'fdad1c41a32d9621e82a448bdbf1cb62b58d2074',
+    callbackURL: process.env.GITHUB_CALLBACK_URL || 'https://sandexa.calypsostudio.tech/auth/github/callback'
   },
   
   // Session secret
-  sessionSecret: process.env.SESSION_SECRET || 'your-super-secret-session-key-change-this',
+  sessionSecret: process.env.SESSION_SECRET || 'd87043644811a07438845135f2865885',
   
   // MongoDB connection
-  mongoURI: process.env.MONGO_URI || 'mongodb://localhost:27017/sandexa',
+  mongoURI: process.env.MONGO_URI || 'mongodb+srv://sandexa:sandexa@sandexa.p66bpox.mongodb.net/?appName=Sandexa',
   
   // Nodemailer configuration
   mail: {
@@ -25,6 +25,6 @@ module.exports = {
   
   // App settings
   port: process.env.PORT || 10000,
-  baseURL: process.env.BASE_URL || 'http://localhost:10000'
+  baseURL: process.env.BASE_URL || 'https://sandexa.calypsostudio.tech'
 };
 
