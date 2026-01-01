@@ -10,12 +10,16 @@ passport.use(new GitHubStrategy({
 }, async (accessToken, refreshToken, profile, done) => {
   try {
     let user = await User.findOne({ githubId: profile.id });
-    
-    // Get email from profile, or use fallback
-    const email = profile.emails && profile.emails[0] && profile.emails[0].value 
-      ? profile.emails[0].value 
-      : `${profile.username}@github.local`;
-    
+
+    // Get primary verified email from profile, or fallback
+    let email = `${profile.username}@github.local`;
+    if (profile.emails && profile.emails.length > 0) {
+      const primaryEmail = profile.emails.find(e => e.primary) || profile.emails[0];
+      if (primaryEmail && primaryEmail.value) {
+        email = primaryEmail.value;
+      }
+    }
+
     if (user) {
       // Update user info
       user.username = profile.username;
