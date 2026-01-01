@@ -2,13 +2,13 @@
   pageDescription: 'View all form submissions across all your forms' }) %>
 
   <% if (submissions && submissions.length> 0) { %>
-    <div class="bg-bg-secondary rounded-[32px] border border-border-color overflow-hidden shadow-2xl shadow-black/20">
+    <div class="bg-bg-secondary rounded-2xl border border-border-color overflow-hidden shadow-2xl shadow-black/20">
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
             <tr class="bg-bg-tertiary/30">
               <th
-                class="px-8 py-4 text-xs font-bold text-text-secondary uppercase tracking-widest border-b border-border-color">
+                class="px-6 py-3 text-xs font-bold text-text-secondary uppercase tracking-widest border-b border-border-color">
                 Form Identity</th>
               <th
                 class="px-8 py-4 text-xs font-bold text-text-secondary uppercase tracking-widest border-b border-border-color">
@@ -24,14 +24,14 @@
           <tbody class="divide-y divide-border-color/50">
             <% submissions.forEach(submission=> { %>
               <tr class="hover:bg-primary/5 transition-colors group">
-                <td class="px-8 py-6">
+                <td class="px-6 py-4">
                   <div class="flex items-center space-x-3">
                     <div
-                      class="w-10 h-10 rounded-xl bg-bg-tertiary flex items-center justify-center text-primary border border-border-color shadow-inner">
-                      <i class="ti ti-forms text-lg"></i>
+                      class="w-8 h-8 rounded-lg bg-bg-tertiary flex items-center justify-center text-primary border border-border-color shadow-inner">
+                      <i class="ti ti-forms text-base"></i>
                     </div>
                     <div>
-                      <div class="text-sm font-bold text-white group-hover:text-primary transition-colors">
+                      <div class="text-xs font-bold text-white group-hover:text-primary transition-colors">
                         <%= submission.form ? submission.form.name : 'Unknown Form' %>
                       </div>
                       <div class="text-[10px] text-text-muted mt-0.5 font-mono uppercase tracking-tighter">
@@ -40,9 +40,9 @@
                     </div>
                   </div>
                 </td>
-                <td class="px-8 py-6">
+                <td class="px-6 py-4">
                   <div class="flex flex-col">
-                    <span class="text-sm text-text-primary font-medium">
+                    <span class="text-xs text-text-primary font-medium">
                       <%= new Date(submission.createdAt).toLocaleDateString() %>
                     </span>
                     <span class="text-[10px] text-text-muted font-mono">
@@ -50,7 +50,7 @@
                     </span>
                   </div>
                 </td>
-                <td class="px-8 py-6">
+                <td class="px-6 py-4">
                   <div class="grid grid-cols-1 gap-1 max-w-lg">
                     <% Object.entries(submission.data || {}).slice(0, 2).forEach(([key, value])=> { %>
                       <div class="flex items-baseline space-x-2 text-xs">
@@ -69,19 +69,19 @@
                           <% } %>
                   </div>
                 </td>
-                <td class="px-8 py-6 text-right">
+                <td class="px-6 py-4 text-right">
                   <div class="flex items-center justify-end space-x-2">
                     <button
                       onclick="const data = JSON.parse(this.getAttribute('data-submission')); openSubmissionModal(data)"
                       data-submission='<%- JSON.stringify(submission).replace(/' /g, "&#39;" ) %>'
-                      class="p-2.5 bg-bg-tertiary hover:bg-primary/20 hover:text-primary rounded-xl transition-all
+                      class="p-2 bg-bg-tertiary hover:bg-primary/20 hover:text-primary rounded-lg transition-all
                       shadow-sm border border-border-color/50 group/btn"
                       title="View Full Response">
                       <i class="ti ti-maximize group-hover:scale-110 transition-transform"></i>
                     </button>
                     <% if (submission.form) { %>
                       <a href="/dashboard/form/<%= submission.form._id %>"
-                        class="p-2.5 bg-bg-tertiary hover:bg-accent/20 hover:text-accent rounded-xl transition-all shadow-sm border border-border-color/50"
+                        class="p-2 bg-bg-tertiary hover:bg-accent/20 hover:text-accent rounded-lg transition-all shadow-sm border border-border-color/50"
                         title="View Context">
                         <i class="ti ti-external-link"></i>
                       </a>
@@ -96,12 +96,12 @@
     </div>
     <% } else { %>
       <div
-        class="p-24 text-center flex flex-col items-center justify-center bg-bg-secondary rounded-[48px] border-2 border-border-color border-dashed mb-10">
-        <div class="w-24 h-24 rounded-full bg-bg-tertiary flex items-center justify-center mb-8 shadow-inner">
-          <i class="ti ti-inbox text-5xl text-text-muted"></i>
+        class="p-16 text-center flex flex-col items-center justify-center bg-bg-secondary rounded-3xl border-2 border-border-color border-dashed mb-10">
+        <div class="w-20 h-20 rounded-full bg-bg-tertiary flex items-center justify-center mb-6 shadow-inner">
+          <i class="ti ti-inbox text-4xl text-text-muted"></i>
         </div>
-        <h3 class="text-2xl font-bold text-white mb-3">No activity detected</h3>
-        <p class="text-text-secondary max-w-sm text-lg leading-relaxed">As soon as your users submit forms, their data
+        <h3 class="text-xl font-bold text-white mb-2">No activity detected</h3>
+        <p class="text-text-secondary max-w-sm text-sm leading-relaxed">As soon as your users submit forms, their data
           will appear here in real-time.</p>
       </div>
       <% } %>
@@ -112,26 +112,26 @@
           </div>
 
           <div
-            class="relative mx-auto max-w-2xl bg-bg-secondary rounded-[32px] border border-border-color shadow-2xl animate-in fade-in zoom-in-95 duration-200">
-            <div class="p-8 border-b border-border-color flex items-center justify-between">
+            class="relative mx-auto max-w-2xl bg-bg-secondary rounded-2xl border border-border-color shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+            <div class="p-6 border-b border-border-color flex items-center justify-between">
               <div>
-                <h3 class="text-xl font-bold" id="modalFormName">Response Details</h3>
+                <h3 class="text-lg font-bold" id="modalFormName">Response Details</h3>
                 <p class="text-xs text-text-muted mt-1 uppercase tracking-widest font-bold" id="modalTimestamp"></p>
               </div>
-              <button onclick="closeSubmissionModal()" class="p-2 hover:bg-bg-tertiary rounded-xl transition-colors">
-                <i class="ti ti-x text-xl"></i>
+              <button onclick="closeSubmissionModal()" class="p-2 hover:bg-bg-tertiary rounded-lg transition-colors">
+                <i class="ti ti-x text-lg"></i>
               </button>
             </div>
 
-            <div class="p-8">
-              <div class="space-y-6" id="modalContent">
+            <div class="p-6">
+              <div class="space-y-4" id="modalContent">
                 <!-- Content injected by JS -->
               </div>
             </div>
 
-            <div class="p-8 border-t border-border-color flex justify-end">
+            <div class="p-6 border-t border-border-color flex justify-end">
               <button onclick="closeSubmissionModal()"
-                class="px-8 py-3 bg-bg-tertiary text-text-primary rounded-xl font-bold hover:bg-border-color transition-all">
+                class="px-6 py-2.5 bg-bg-tertiary text-text-primary rounded-xl font-bold hover:bg-border-color transition-all">
                 Close Inspector
               </button>
             </div>
@@ -151,9 +151,9 @@
             let contentHtml = '';
             Object.entries(submission.data || {}).forEach(([key, value]) => {
               contentHtml += `
-      <div class="bg-bg-primary/50 p-5 rounded-2xl border border-border-color/50">
+      <div class="bg-bg-primary/50 p-4 rounded-xl border border-border-color/50">
         <label class="block text-[10px] font-extrabold text-text-muted uppercase tracking-[0.2em] mb-2">${key}</label>
-        <div class="text-text-primary break-words font-medium leading-relaxed">${String(value)}</div>
+        <div class="text-text-primary break-words font-medium leading-relaxed text-sm">${String(value)}</div>
       </div>
     `;
             });
