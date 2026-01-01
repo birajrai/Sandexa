@@ -1,180 +1,132 @@
-<%- include('../partials/header', { title: 'Sandexa - Beautiful Contact Forms' ,
-  description: 'Create beautiful contact forms without SMTP. Build forms, get embed codes, and receive submissions via email. No server configuration needed.'
-  , canonicalPath: '/' }) %>
+<%- include('../partials/header', { title: 'Sandexa for Indie SaaS Founders',
+  description: 'The niche solution for SaaS founders and indie hackers to add reliable, embeddable contact forms to landing pages, without SMTP or backend hassle.',
+  canonicalPath: '/' }) %>
 
-  <!-- Structured Data for SEO -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Sandexa",
-    "url": "https://sandexa.calypsostudio.tech",
-    "description": "Create beautiful contact forms without SMTP. Build forms, get embed codes, and receive submissions via email.",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Web",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "featureList": [
-      "GitHub Authentication",
-      "Dynamic Form Builder",
-      "Simple Embedding",
-      "Instant Email Notifications",
-      "Modern UI",
-      "Form Analytics"
-    ],
-    "screenshot": "https://sandexa.calypsostudio.tech/images/android-chrome-512x512.png"
-  }
-  </script>
+<!-- Structured Data for SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Sandexa",
+  "url": "https://sandexa.calypsostudio.tech",
+  "description": "Contact forms for SaaS founders and indie hackers. No SMTP, no backend, just copy-paste and go!",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "No SMTP Required",
+    "One-line Embed",
+    "Instant Email Delivery",
+    "Spam Protection",
+    "Works on Any Landing Page",
+    "Analytics for Founders"
+  ],
+  "screenshot": "https://sandexa.calypsostudio.tech/images/android-chrome-512x512.png"
+}
+</script>
 
-  <div class="relative overflow-hidden">
-    <!-- Decorative background elements -->
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-primary/5 blur-[120px] rounded-full -z-10">
-    </div>
-    <div class="absolute top-40 right-10 w-64 h-64 bg-accent/5 blur-[100px] rounded-full -z-10 animate-pulse"></div>
+<div class="relative overflow-hidden">
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-primary/5 blur-[120px] rounded-full -z-10"></div>
+  <div class="absolute top-40 right-10 w-64 h-64 bg-accent/5 blur-[100px] rounded-full -z-10 animate-pulse"></div>
 
-    <div class="container mx-auto px-4">
-      <!-- Hero Section -->
-      <section class="py-12 md:py-16 text-center max-w-4xl mx-auto">
-        <!-- Removed hero tag as requested -->
+  <div class="container mx-auto px-4">
+    <!-- Hero Section -->
+    <section class="py-16 text-center max-w-3xl mx-auto">
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 bg-gradient-to-b from-white to-text-secondary bg-clip-text text-transparent">
+        The Contact Form for <span class="text-primary">Indie SaaS</span>
+      </h1>
+      <p class="text-lg text-text-secondary mb-8 leading-relaxed max-w-2xl mx-auto">
+        Sandexa is the niche solution for SaaS founders and indie hackers who want to add a reliable, embeddable contact form to their landing page—no SMTP, no backend, no headaches. Just copy, paste, and start receiving leads instantly.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+        <% if (!user) { %>
+        <a href="/login" class="group relative px-6 py-3 bg-primary text-white rounded-xl font-bold flex items-center space-x-2 shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all text-sm">
+          <i class="ti ti-brand-github text-lg"></i>
+          <span>Start Free</span>
+          <i class="ti ti-arrow-right group-hover:translate-x-1 transition-transform"></i>
+        </a>
+        <% } else { %>
+        <a href="/dashboard" class="group relative px-6 py-3 bg-primary text-white rounded-xl font-bold flex items-center space-x-2 shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all text-sm">
+          <i class="ti ti-layout-dashboard text-lg"></i>
+          <span>Go to Dashboard</span>
+          <i class="ti ti-arrow-right group-hover:translate-x-1 transition-transform"></i>
+        </a>
+        <% } %>
+        <a href="#niche-features" class="px-6 py-3 bg-bg-secondary border border-border-color text-text-primary rounded-xl font-bold hover:bg-bg-tertiary transition-all text-sm">
+          See Features
+        </a>
+      </div>
+    </section>
 
-        <h1
-          class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 bg-gradient-to-b from-white to-text-secondary bg-clip-text text-transparent animate-in fade-in slide-in-from-bottom-4 duration-1000">
-          Create Contact Forms <br />
-          <span class="text-primary italic">Without</span> SMTP
-        </h1>
-
-        <p
-          class="text-lg text-text-secondary mb-8 leading-relaxed max-w-2xl mx-auto animate-in fade-in slide-in-from-bottom-6 duration-1000">
-          Build beautiful forms, get a single-line embed code, and receive submissions directly in your inbox. No server
-          configuration required.
-        </p>
-
-        <div
-          class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4 animate-in fade-in slide-in-from-bottom-8 duration-1000">
-          <% if (!user) { %>
-            <a href="/login"
-              class="group relative px-6 py-3 bg-primary text-white rounded-xl font-bold flex items-center space-x-2 shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all text-sm">
-              <i class="ti ti-brand-github text-lg"></i>
-              <span>Get Started Free</span>
-              <i class="ti ti-arrow-right group-hover:translate-x-1 transition-transform"></i>
-            </a>
-            <% } else { %>
-              <a href="/dashboard"
-                class="group relative px-6 py-3 bg-primary text-white rounded-xl font-bold flex items-center space-x-2 shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all text-sm">
-                <i class="ti ti-layout-dashboard text-lg"></i>
-                <span>Go to Dashboard</span>
-                <i class="ti ti-arrow-right group-hover:translate-x-1 transition-transform"></i>
-              </a>
-              <% } %>
-                <a href="#features"
-                  class="px-6 py-3 bg-bg-secondary border border-border-color text-text-primary rounded-xl font-bold hover:bg-bg-tertiary transition-all text-sm">
-                  Explore Features
-                </a>
+    <!-- Niche Features -->
+    <section id="niche-features" class="py-12 border-t border-border-color/50">
+      <div class="text-center mb-10">
+        <h2 class="text-2xl font-bold mb-3">Why SaaS Founders Love Sandexa</h2>
+        <p class="text-text-secondary text-sm">Built for indie hackers, solopreneurs, and micro-startups</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="group p-6 rounded-2xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
+          <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+            <i class="ti ti-plug text-xl"></i>
+          </div>
+          <h3 class="text-lg font-bold mb-2">No SMTP Needed</h3>
+          <p class="text-text-secondary leading-relaxed text-sm">Forget server configs. Just embed and get emails instantly.</p>
         </div>
-      </section>
-
-      <!-- Features Grid -->
-      <section id="features" class="py-12 border-t border-border-color/50">
-        <div class="text-center mb-10">
-          <h2 class="text-2xl font-bold mb-3">Everything you need</h2>
-          <p class="text-text-secondary text-sm">Streamlined workflow for developers and creators</p>
+        <div class="group p-6 rounded-2xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
+          <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-4 group-hover:scale-110 transition-transform">
+            <i class="ti ti-code text-xl"></i>
+          </div>
+          <h3 class="text-lg font-bold mb-2">1-Line Embed</h3>
+          <p class="text-text-secondary leading-relaxed text-sm">Copy a single script tag. Works on any static site, landing page, or builder.</p>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <!-- Feature cards with glass effect and hover animations -->
-          <div
-            class="group p-6 rounded-2xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
-            <div
-              class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
-              <i class="ti ti-shield-lock text-xl"></i>
-            </div>
-            <h3 class="text-lg font-bold mb-2">GitHub Auth</h3>
-            <p class="text-text-secondary leading-relaxed text-sm">Secure, passwordless authentication with your GitHub
-              account.
-              One click and you're in.</p>
+        <div class="group p-6 rounded-2xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
+          <div class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center text-green-400 mb-4 group-hover:scale-110 transition-transform">
+            <i class="ti ti-mail-fast text-xl"></i>
           </div>
-
-          <div
-            class="group p-6 rounded-2xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
-            <div
-              class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-4 group-hover:scale-110 transition-transform">
-              <i class="ti ti-forms text-xl"></i>
-            </div>
-            <h3 class="text-lg font-bold mb-2">Dynamic Forms</h3>
-            <p class="text-text-secondary leading-relaxed text-sm">Create forms with custom fields, validation, and
-              types.
-              Perfectly tailored to your needs.</p>
-          </div>
-
-          <div
-            class="group p-6 rounded-2xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
-            <div
-              class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 mb-4 group-hover:scale-110 transition-transform">
-              <i class="ti ti-code text-xl"></i>
-            </div>
-            <h3 class="text-lg font-bold mb-2">Simple Embedding</h3>
-            <p class="text-text-secondary leading-relaxed text-sm">Just copy-paste a single script tag. Works on any
-              CMS, static
-              site, or framework.</p>
-          </div>
-
-          <div
-            class="group p-6 rounded-2xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
-            <div
-              class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-4 group-hover:scale-110 transition-transform">
-              <i class="ti ti-mail text-xl"></i>
-            </div>
-            <h3 class="text-lg font-bold mb-2">Instant Notifications</h3>
-            <p class="text-text-secondary leading-relaxed text-sm">Receive submissions in real-time. We handle the email
-              delivery so you don't have to.</p>
-          </div>
-
-          <div
-            class="group p-6 rounded-2xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
-            <div
-              class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 mb-4 group-hover:scale-110 transition-transform">
-              <i class="ti ti-palette text-xl"></i>
-            </div>
-            <h3 class="text-lg font-bold mb-2">Modern UI</h3>
-            <p class="text-text-secondary leading-relaxed text-sm">Beautiful dark theme inspired by the best developer
-              tools.
-              Sleek and professional.</p>
-          </div>
-
-          <div
-            class="group p-6 rounded-2xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
-            <div
-              class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center text-green-400 mb-4 group-hover:scale-110 transition-transform">
-              <i class="ti ti-chart-bar text-xl"></i>
-            </div>
-            <h3 class="text-lg font-bold mb-2">Insights</h3>
-            <p class="text-text-secondary leading-relaxed text-sm">Track your form performance with a clean dashboard
-              and
-              submission archives.</p>
-          </div>
+          <h3 class="text-lg font-bold mb-2">Instant Delivery</h3>
+          <p class="text-text-secondary leading-relaxed text-sm">Submissions go straight to your inbox, no delays, no setup.</p>
         </div>
-      </section>
-
-      <!-- Call to Action -->
-      <section class="py-12">
-        <div
-          class="relative p-8 md:p-12 rounded-[24px] bg-gradient-to-br from-bg-secondary to-bg-tertiary border border-border-color overflow-hidden text-center">
-          <div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 blur-[100px] -z-10"></div>
-          <h2 class="text-3xl font-bold mb-4">Ready to simplify your forms?</h2>
-          <p class="text-text-secondary mb-8 max-w-xl mx-auto text-sm">Join developers using Sandexa to power their
-            contact
-            forms without the headach of SMTP servers.</p>
-          <a href="/login"
-            class="inline-flex items-center space-x-3 px-6 py-3 bg-white text-bg-primary rounded-xl font-bold hover:scale-105 active:scale-95 transition-all text-sm">
-            <span>Get Started Now</span>
-            <i class="ti ti-bolt text-lg"></i>
-          </a>
+        <div class="group p-6 rounded-2xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
+          <div class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 mb-4 group-hover:scale-110 transition-transform">
+            <i class="ti ti-shield-check text-xl"></i>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Spam Protection</h3>
+          <p class="text-text-secondary leading-relaxed text-sm">Built-in anti-spam so you only get real leads.</p>
         </div>
-      </section>
-    </div>
+        <div class="group p-6 rounded-2xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
+          <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-4 group-hover:scale-110 transition-transform">
+            <i class="ti ti-chart-bar text-xl"></i>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Founder Analytics</h3>
+          <p class="text-text-secondary leading-relaxed text-sm">See who’s contacting you and how your forms perform.</p>
+        </div>
+        <div class="group p-6 rounded-2xl bg-bg-secondary border border-border-color hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 mb-4 group-hover:scale-110 transition-transform">
+            <i class="ti ti-rocket text-xl"></i>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Made for Launches</h3>
+          <p class="text-text-secondary leading-relaxed text-sm">Perfect for Product Hunt, Indie Hackers, and micro-SaaS launches.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-12">
+      <div class="relative p-8 md:p-12 rounded-[24px] bg-gradient-to-br from-bg-secondary to-bg-tertiary border border-border-color overflow-hidden text-center">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 blur-[100px] -z-10"></div>
+        <h2 class="text-3xl font-bold mb-4">Ready to capture more leads?</h2>
+        <p class="text-text-secondary mb-8 max-w-xl mx-auto text-sm">Join SaaS founders and indie hackers using Sandexa to power their landing page forms—no code, no SMTP, just results.</p>
+        <a href="/login" class="inline-flex items-center space-x-3 px-6 py-3 bg-white text-bg-primary rounded-xl font-bold hover:scale-105 active:scale-95 transition-all text-sm">
+          <span>Start Free</span>
+          <i class="ti ti-bolt text-lg"></i>
+        </a>
+      </div>
+    </section>
   </div>
+</div>
 
-  <%- include('../partials/footer') %>
+<%- include('../partials/footer') %>
