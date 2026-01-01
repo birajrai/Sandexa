@@ -4,11 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= title || 'Sandexa' %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
   <link rel="stylesheet" href="/css/main.css">
   <% if (typeof dashboard !== 'undefined' && dashboard) { %>
     <link rel="stylesheet" href="/css/dashboard.css">
   <% } %>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#58a6ff',
+            secondary: '#161b22',
+          }
+        }
+      }
+    }
+  </script>
 </head>
 <body>
   <header class="header">
