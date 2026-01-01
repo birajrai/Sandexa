@@ -225,7 +225,7 @@
   </div>
 
   <script>
-    let fieldCount = <%= form.fields.length %>;
+    let fieldCount = parseInt('<%= form.fields.length %>') || 0;
 
     function addField() {
       fieldCount++;
