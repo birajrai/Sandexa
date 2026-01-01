@@ -186,8 +186,10 @@
               <p class="text-xs text-text-secondary mt-0.5">Maximum form endpoints</p>
             </div>
             <div class="text-right">
-              <span class="text-lg font-bold text-white">3</span>
-              <span class="text-xs text-text-muted">/ 3</span>
+              <span class="text-lg font-bold text-white">
+                <%= activeFormCount %>
+              </span>
+              <span class="text-xs text-text-muted">/ <%= maxForms %></span>
             </div>
           </div>
         </div>

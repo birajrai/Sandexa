@@ -187,12 +187,17 @@ router.get('/settings', ensureAuthenticated, async (req, res) => {
       }
     }
 
+    // Get active form count
+    const activeFormCount = await Form.countDocuments({ owner: req.user._id });
+
     res.render('pages/settings', {
       title: 'Settings - Sandexa',
       user: req.user,
       turnstileSiteKey: config.turnstile.siteKey,
       verified: req.query.verified,
-      cooldownDaysLeft
+      cooldownDaysLeft,
+      activeFormCount,
+      maxForms: 3
     });
   } catch (error) {
     console.error('Settings page error:', error);
