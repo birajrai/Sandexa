@@ -1,9 +1,20 @@
 </main>
 <footer class="footer border-t border-border-color py-4 mt-10">
-  <div class="container mx-auto px-4 text-center">
-    <p class="text-text-secondary text-xs">
-      &copy; <%= new Date().getFullYear() %> Sandexa. Contact forms without SMTP configuration.
-    </p>
+  <div class="container mx-auto px-4 text-center flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+    <div class="flex flex-col md:flex-row md:items-center gap-2">
+      <span class="text-text-secondary text-xs">&copy; <%= new Date().getFullYear() %> Sandexa</span>
+      <span class="hidden md:inline text-text-secondary text-xs mx-2">|</span>
+      <span class="text-text-secondary text-xs">Easily add contact forms to your website</span>
+    </div>
+    <div class="flex items-center justify-center gap-3 mt-2 md:mt-0">
+      <a href="/" class="text-text-secondary hover:text-primary text-xs">Home</a>
+      <a href="/dashboard" class="text-text-secondary hover:text-primary text-xs">Dashboard</a>
+      <a href="/create-form" class="text-text-secondary hover:text-primary text-xs">Create Form</a>
+      <a href="/responses" class="text-text-secondary hover:text-primary text-xs">Responses</a>
+      <a href="/settings" class="text-text-secondary hover:text-primary text-xs">Settings</a>
+      <a href="/login" class="text-text-secondary hover:text-primary text-xs">Login</a>
+      <a href="https://github.com/calypsostudio" target="_blank" rel="noopener" aria-label="GitHub" class="ml-2"><i class="ti ti-brand-github"></i></a>
+    </div>
   </div>
 </footer>
 
