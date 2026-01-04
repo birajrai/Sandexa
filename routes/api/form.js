@@ -21,10 +21,15 @@ router.options('*', (req, res) => {
     res.sendStatus(200);
 });
 
-// Create a new form
-router.post('/create', ensureAuthenticated, async (req, res) => {
+// Create a new form (root path for backward compatibility)
+router.post('/', ensureAuthenticated, async (req, res) => {
+    console.log('\n📝 [FORM CREATE] Starting form creation...');
+    console.log(`👤 User: ${req.user.email} (${req.user._id})`);
     try {
         const { name, description, fields, recipientEmail, discordWebhook, emailEnabled, discordEnabled } = req.body;
+        console.log(`📋 Form Name: ${name}`);
+        console.log(`📧 Recipient Email: ${recipientEmail}`);
+        console.log(`🔢 Number of Fields: ${fields?.length || 0}`);
 
         if (!name) {
             return res.status(400).json({ error: 'Form name is required' });
@@ -59,10 +64,12 @@ router.post('/create', ensureAuthenticated, async (req, res) => {
         }
 
         if (formCount >= 3) {
+            console.log(`⚠️  [FORM CREATE] Form limit reached: ${formCount}/3 forms`);
             return res.status(403).json({
                 error: 'You have reached the maximum limit of 3 forms. Please delete an existing form to create a new one.',
             });
         }
+        console.log(`✅ Form count check passed: ${formCount}/3 forms`);
 
         // Validate Discord webhook URL if provided
         if (discordWebhook && discordWebhook.trim() !== '' && !isValidDiscordWebhook(discordWebhook)) {
@@ -91,6 +98,11 @@ router.post('/create', ensureAuthenticated, async (req, res) => {
         });
 
         await form.save();
+        console.log(`✅ [FORM CREATE] Form created successfully!`);
+        console.log(`🆔 Form ID: ${form.formId}`);
+        console.log(`📊 Fields: ${form.fields.map(f => f.label).join(', ')}`);
+        console.log(`🔔 Email notifications: ${form.emailEnabled ? 'Enabled' : 'Disabled'}`);
+        console.log(`🔔 Discord notifications: ${form.discordEnabled ? 'Enabled' : 'Disabled'}`);
 
         res.json({
             success: true,
@@ -102,18 +114,122 @@ router.post('/create', ensureAuthenticated, async (req, res) => {
             },
         });
     } catch (error) {
-        console.error('Form creation error:', error);
+        console.error('❌ [FORM CREATE] Form creation error:', error.message);
+        console.error('Stack trace:', error.stack);
+        res.status(500).json({ error: 'Failed to create form' });
+    }
+});
+
+// Create a new form (alternative path)
+router.post('/create', ensureAuthenticated, async (req, res) => {
+    console.log('\n📝 [FORM CREATE] Starting form creation...');
+    console.log(`👤 User: ${req.user.email} (${req.user._id})`);
+    try {
+        const { name, description, fields, recipientEmail, discordWebhook, emailEnabled, discordEnabled } = req.body;
+        console.log(`📋 Form Name: ${name}`);
+        console.log(`📧 Recipient Email: ${recipientEmail}`);
+        console.log(`🔢 Number of Fields: ${fields?.length || 0}`);
+
+        if (!name) {
+            return res.status(400).json({ error: 'Form name is required' });
+        }
+
+        if (!recipientEmail) {
+            return res.status(400).json({ error: 'Recipient email is required' });
+        }
+
+        if (!fields || !Array.isArray(fields)) {
+            return res.status(400).json({ error: 'Form fields are required' });
+        }
+
+        // Validate recipient email format
+        if (!isValidEmail(recipientEmail)) {
+            return res.status(400).json({ error: 'Invalid recipient email address' });
+        }
+
+        // Validate fields
+        const fieldsValidation = validateFormFields(fields);
+        if (!fieldsValidation.valid) {
+            return res.status(400).json({ error: fieldsValidation.error });
+        }
+
+        // Check form limit (3 forms per user)
+        let formCount;
+        try {
+            formCount = await Form.countDocuments({ owner: req.user._id });
+        } catch (error) {
+            console.error('Error counting forms:', error);
+            return res.status(500).json({ error: 'Failed to verify form limit' });
+        }
+
+        if (formCount >= 3) {
+            console.log(`⚠️  [FORM CREATE] Form limit reached: ${formCount}/3 forms`);
+            return res.status(403).json({
+                error: 'You have reached the maximum limit of 3 forms. Please delete an existing form to create a new one.',
+            });
+        }
+        console.log(`✅ Form count check passed: ${formCount}/3 forms`);
+
+        // Validate Discord webhook URL if provided
+        if (discordWebhook && discordWebhook.trim() !== '' && !isValidDiscordWebhook(discordWebhook)) {
+            return res.status(400).json({ error: 'Invalid Discord webhook URL. Must be a valid Discord webhook.' });
+        }
+
+        const formId = generateFormId();
+        const form = new Form({
+            owner: req.user._id,
+            name: name.trim(),
+            description: description ? description.trim() : '',
+            fields: fields.map((field, index) => ({
+                name: field.name.trim(),
+                type: field.type || 'text',
+                label: field.label.trim(),
+                placeholder: field.placeholder ? field.placeholder.trim() : '',
+                required: field.required || false,
+                order: field.order !== undefined ? field.order : index,
+            })),
+            recipientEmail: recipientEmail.trim(),
+            theme: req.body.theme || 'dark',
+            discordWebhook: discordWebhook ? discordWebhook.trim() : '',
+            emailEnabled: emailEnabled !== undefined ? emailEnabled : true,
+            discordEnabled: discordEnabled !== undefined ? discordEnabled : true,
+            formId,
+        });
+
+        await form.save();
+        console.log(`✅ [FORM CREATE] Form created successfully!`);
+        console.log(`🆔 Form ID: ${form.formId}`);
+        console.log(`📊 Fields: ${form.fields.map(f => f.label).join(', ')}`);
+        console.log(`🔔 Email notifications: ${form.emailEnabled ? 'Enabled' : 'Disabled'}`);
+        console.log(`🔔 Discord notifications: ${form.discordEnabled ? 'Enabled' : 'Disabled'}`);
+
+        res.json({
+            success: true,
+            form: {
+                id: form._id,
+                formId: form.formId,
+                name: form.name,
+                embedCode: `<script src="${config.baseURL}/js/embed.js" data-form-id="${form.formId}"></script>`,
+            },
+        });
+    } catch (error) {
+        console.error('❌ [FORM CREATE] Form creation error:', error.message);
+        console.error('Stack trace:', error.stack);
         res.status(500).json({ error: 'Failed to create form' });
     }
 });
 
 // Update a form
 router.put('/:formId', ensureAuthenticated, async (req, res) => {
+    console.log('\n🔄 [FORM UPDATE] Starting form update...');
+    console.log(`👤 User: ${req.user.email} (${req.user._id})`);
+    console.log(`🆔 Form ID: ${req.params.formId}`);
     try {
         const { name, description, fields, recipientEmail, discordWebhook, emailEnabled, discordEnabled } = req.body;
 
         // Validate formId parameter
         if (!req.params.formId) {
+            console.log('⚠️  [FORM UPDATE] Missing form ID');
             return res.status(400).json({ error: 'Form ID is required' });
         }
 
@@ -123,8 +239,11 @@ router.put('/:formId', ensureAuthenticated, async (req, res) => {
         });
 
         if (!form) {
+            console.log('⚠️  [FORM UPDATE] Form not found or access denied');
             return res.status(404).json({ error: 'Form not found or you do not have permission to edit it' });
         }
+        console.log(`📋 Current form name: ${form.name}`);
+        console.log(`📋 New form name: ${name}`);
 
         if (!name) {
             return res.status(400).json({ error: 'Form name is required' });
@@ -172,6 +291,10 @@ router.put('/:formId', ensureAuthenticated, async (req, res) => {
         form.updatedAt = Date.now();
 
         await form.save();
+        console.log(`✅ [FORM UPDATE] Form updated successfully!`);
+        console.log(`🆔 Form ID: ${form.formId}`);
+        console.log(`📋 Updated form: ${form.name}`);
+        console.log(`🔢 Number of fields: ${form.fields.length}`);
 
         res.json({
             success: true,
@@ -182,16 +305,21 @@ router.put('/:formId', ensureAuthenticated, async (req, res) => {
             },
         });
     } catch (error) {
-        console.error('Form update error:', error);
+        console.error('❌ [FORM UPDATE] Form update error:', error.message);
+        console.error('Stack trace:', error.stack);
         res.status(500).json({ error: 'Failed to update form' });
     }
 });
 
 // Delete a form
 router.delete('/:formId', ensureAuthenticated, async (req, res) => {
+    console.log('\n🗑️  [FORM DELETE] Starting form deletion...');
+    console.log(`👤 User: ${req.user.email} (${req.user._id})`);
+    console.log(`🆔 Form ID: ${req.params.formId}`);
     try {
         // Validate formId format
         if (!req.params.formId) {
+            console.log('⚠️  [FORM DELETE] Missing form ID');
             return res.status(400).json({ error: 'Form ID is required' });
         }
 
@@ -201,8 +329,10 @@ router.delete('/:formId', ensureAuthenticated, async (req, res) => {
         });
 
         if (!form) {
+            console.log('⚠️  [FORM DELETE] Form not found or access denied');
             return res.status(404).json({ error: 'Form not found or you do not have permission to delete it' });
         }
+        console.log(`📋 Deleting form: ${form.name} (${form.formId})`);
 
         // Delete all submissions for this form first
         try {
@@ -215,19 +345,26 @@ router.delete('/:formId', ensureAuthenticated, async (req, res) => {
 
         // Delete the form using findByIdAndDelete
         await Form.findByIdAndDelete(form._id);
+        console.log(`✅ [FORM DELETE] Form deleted successfully!`);
+        console.log(`📊 Total submissions deleted: ${deleteResult.deletedCount}`);
 
         res.json({
             success: true,
             message: 'Form and all associated submissions deleted successfully',
         });
     } catch (error) {
-        console.error('Form deletion error:', error);
+        console.error('❌ [FORM DELETE] Form deletion error:', error.message);
+        console.error('Stack trace:', error.stack);
         res.status(500).json({ error: 'Failed to delete form' });
     }
 });
 
 // Submit form data (public endpoint)
 router.post('/submit/:formId', async (req, res) => {
+    const submissionStart = Date.now();
+    console.log('\n📨 [FORM SUBMISSION] New submission received...');
+    console.log(`🆔 Form ID: ${req.params.formId}`);
+    console.log(`🌐 IP Address: ${getClientIP(req)}`);
     try {
         // Set CORS headers
         res.setHeader('Access-Control-Allow-Origin', '*');
@@ -237,8 +374,11 @@ router.post('/submit/:formId', async (req, res) => {
         const form = await Form.findOne({ formId: req.params.formId }).populate('owner');
 
         if (!form) {
+            console.log('⚠️  [FORM SUBMISSION] Form not found');
             return res.status(404).json({ error: 'Form not found' });
         }
+        console.log(`📋 Form: ${form.name}`);
+        console.log(`👤 Form Owner: ${form.owner.email}`);
 
         // Website restriction: if set, only allow requests with matching referer/origin
         if (form.website && form.website.trim() !== '') {
@@ -259,6 +399,7 @@ router.post('/submit/:formId', async (req, res) => {
         // Honeypot check
         if (form.honeypot && req.body.website) {
             // This is likely a bot
+            console.log('🍯 [FORM SUBMISSION] Honeypot triggered - bot detected');
             return res.json({ success: true }); // Silent fail
         }
 
@@ -322,14 +463,17 @@ router.post('/submit/:formId', async (req, res) => {
 
         try {
             await submission.save();
+            console.log(`✅ [FORM SUBMISSION] Submission saved to database`);
+            console.log(`🆔 Submission ID: ${submission._id}`);
         } catch (dbError) {
-            console.error('Database error saving submission:', dbError);
+            console.error('❌ [FORM SUBMISSION] Database error saving submission:', dbError.message);
             return res.status(500).json({ error: 'Failed to save submission. Please try again.' });
         }
 
         // Send email notification if enabled and verified
         if (form.emailEnabled && form.owner.emailVerified) {
             try {
+                console.log(`📧 [FORM SUBMISSION] Sending email to: ${form.recipientEmail || form.owner.email}`);
                 await sendSubmissionEmail(
                     form.recipientEmail || form.owner.email,
                     form.name,
@@ -337,9 +481,13 @@ router.post('/submit/:formId', async (req, res) => {
                     submissionData,
                     submission.ipAddress
                 );
+                console.log(`✅ [FORM SUBMISSION] Email sent successfully`);
             } catch (emailError) {
-                console.error('Email sending error:', emailError);
+                console.error('❌ [FORM SUBMISSION] Email sending error:', emailError.message);
             }
+        } else {
+            if (!form.emailEnabled) console.log('ℹ️  [FORM SUBMISSION] Email notifications disabled');
+            if (!form.owner.emailVerified) console.log('⚠️  [FORM SUBMISSION] Owner email not verified');
         }
 
         // Send Discord notification if enabled
@@ -376,17 +524,28 @@ router.post('/submit/:formId', async (req, res) => {
                     });
 
                     if (!response.ok) {
-                        console.error('Discord webhook failed:', response.status, response.statusText);
+                        console.error(
+                            '❌ [FORM SUBMISSION] Discord webhook failed:',
+                            response.status,
+                            response.statusText
+                        );
+                    } else {
+                        console.log(`✅ [FORM SUBMISSION] Discord notification sent`);
                     }
                 }
             } catch (discordError) {
-                console.error('Discord webhook error:', discordError);
+                console.error('❌ [FORM SUBMISSION] Discord webhook error:', discordError.message);
             }
+        } else {
+            if (!form.discordEnabled) console.log('ℹ️  [FORM SUBMISSION] Discord notifications disabled');
         }
 
+        const submissionTime = Date.now() - submissionStart;
+        console.log(`✅ [FORM SUBMISSION] Submission processed successfully in ${submissionTime}ms\n`);
         res.json({ success: true, message: 'Form submitted successfully' });
     } catch (error) {
-        console.error('Form submission error:', error);
+        console.error('❌ [FORM SUBMISSION] Form submission error:', error.message);
+        console.error('Stack trace:', error.stack);
         res.status(500).json({ error: 'Failed to submit form' });
     }
 });
