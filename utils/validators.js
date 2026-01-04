@@ -1,10 +1,48 @@
 /**
+ * Constants
+ */
+const FIELD_NAME_REGEX = /^[a-zA-Z0-9_-]+$/;
+
+/**
  * Validate email format
  */
 function isValidEmail(email) {
   // More comprehensive email validation
+  // Based on HTML5 email validation spec
   const emailRegex = /^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
   return emailRegex.test(email) && email.length <= 254;
+}
+
+/**
+ * Validate field name format
+ */
+function isValidFieldName(name) {
+  return typeof name === 'string' && FIELD_NAME_REGEX.test(name);
+}
+
+/**
+ * Validate form fields array
+ * @param {Array} fields - Array of field objects
+ * @returns {Object} - { valid: boolean, error: string }
+ */
+function validateFormFields(fields) {
+  if (!Array.isArray(fields) || fields.length === 0) {
+    return { valid: false, error: 'At least one field is required' };
+  }
+
+  for (const field of fields) {
+    if (!field.name || !isValidFieldName(field.name)) {
+      return { 
+        valid: false, 
+        error: 'Invalid field name. Use only letters, numbers, underscores, and hyphens.' 
+      };
+    }
+    if (!field.label || typeof field.label !== 'string') {
+      return { valid: false, error: 'Each field must have a label' };
+    }
+  }
+
+  return { valid: true };
 }
 
 /**
@@ -66,6 +104,8 @@ function validateSubmission(form, submissionData) {
 
 module.exports = {
   isValidEmail,
+  isValidFieldName,
+  validateFormFields,
   validateField,
   validateSubmission
 };

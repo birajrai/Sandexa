@@ -24,8 +24,8 @@ router.post('/create', ensureAuthenticated, async (req, res) => {
   try {
     const { name, description, fields, recipientEmail, discordWebhook, emailEnabled, discordEnabled } = req.body;
 
-    if (!name || !fields || !Array.isArray(fields) || fields.length === 0) {
-      return res.status(400).json({ error: 'Form name and at least one field are required' });
+    if (!name) {
+      return res.status(400).json({ error: 'Form name is required' });
     }
     
     if (!recipientEmail) {
@@ -33,25 +33,21 @@ router.post('/create', ensureAuthenticated, async (req, res) => {
     }
 
     // Validate recipient email format
-    const { isValidEmail } = require('../../utils/validators');
+    const { isValidEmail, validateFormFields } = require('../../utils/validators');
     if (!isValidEmail(recipientEmail)) {
       return res.status(400).json({ error: 'Invalid recipient email address' });
+    }
+
+    // Validate fields
+    const fieldsValidation = validateFormFields(fields);
+    if (!fieldsValidation.valid) {
+      return res.status(400).json({ error: fieldsValidation.error });
     }
 
     // Check form limit (3 forms per user)
     const formCount = await Form.countDocuments({ owner: req.user._id });
     if (formCount >= 3) {
       return res.status(403).json({ error: 'You have reached the maximum limit of 3 forms. Please delete an existing form to create a new one.' });
-    }
-
-    // Validate field names to prevent injection
-    for (const field of fields) {
-      if (!field.name || typeof field.name !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(field.name)) {
-        return res.status(400).json({ error: 'Invalid field name. Use only letters, numbers, underscores, and hyphens.' });
-      }
-      if (!field.label || typeof field.label !== 'string') {
-        return res.status(400).json({ error: 'Each field must have a label' });
-      }
     }
 
     // Validate Discord webhook URL if provided
@@ -115,8 +111,8 @@ router.put('/:formId', ensureAuthenticated, async (req, res) => {
       return res.status(404).json({ error: 'Form not found' });
     }
 
-    if (!name || !fields || !Array.isArray(fields) || fields.length === 0) {
-      return res.status(400).json({ error: 'Form name and at least one field are required' });
+    if (!name) {
+      return res.status(400).json({ error: 'Form name is required' });
     }
     
     if (!recipientEmail) {
@@ -124,19 +120,15 @@ router.put('/:formId', ensureAuthenticated, async (req, res) => {
     }
 
     // Validate recipient email format
-    const { isValidEmail } = require('../../utils/validators');
+    const { isValidEmail, validateFormFields } = require('../../utils/validators');
     if (!isValidEmail(recipientEmail)) {
       return res.status(400).json({ error: 'Invalid recipient email address' });
     }
 
-    // Validate field names to prevent injection
-    for (const field of fields) {
-      if (!field.name || typeof field.name !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(field.name)) {
-        return res.status(400).json({ error: 'Invalid field name. Use only letters, numbers, underscores, and hyphens.' });
-      }
-      if (!field.label || typeof field.label !== 'string') {
-        return res.status(400).json({ error: 'Each field must have a label' });
-      }
+    // Validate fields
+    const fieldsValidation = validateFormFields(fields);
+    if (!fieldsValidation.valid) {
+      return res.status(400).json({ error: fieldsValidation.error });
     }
 
     // Validate Discord webhook URL if provided

@@ -169,7 +169,7 @@ app.listen(PORT, () => {
   console.log('='.repeat(50));
   console.log('Configuration:');
   console.log(`  - Base URL: ${config.baseURL}`);
-  console.log(`  - MongoDB: ${config.mongoURI.substring(0, 20)}...`);
+  console.log(`  - MongoDB: ${mongoose.connection.readyState === 1 ? 'Connected' : 'Configured'}`);
   console.log(`  - Email: ${config.mail.auth.user}`);
   console.log(`  - GitHub OAuth: ${config.github.clientID ? 'Configured' : 'Not configured'}`);
   console.log(`  - Turnstile: ${config.turnstile.siteKey ? 'Enabled' : 'Disabled'}`);
