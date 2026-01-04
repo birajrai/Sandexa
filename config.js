@@ -30,8 +30,8 @@ module.exports = {
 
   // Cloudflare Turnstile
   turnstile: {
-    siteKey: process.env.TURNSTILE_SITE_KEY || '0x4AAAAAAB-b-PLsOvYxdt0U', // Testing key
-    secretKey: process.env.TURNSTILE_SECRET_KEY || '0x4AAAAAAB-b-DRsuGx2zIXb1c-RvqTRO1I' // Testing key
+    siteKey: process.env.TURNSTILE_SITE_KEY || '0x4AAAAAACKc9lCuXgWCB9p5', // Testing key
+    secretKey: process.env.TURNSTILE_SECRET_KEY || '0x4AAAAAACKc9tncLQpbzpG4aOBP14-bJmI' // Testing key
   }
 };
 
