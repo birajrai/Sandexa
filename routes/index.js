@@ -16,35 +16,96 @@ router.get('/contact', (req, res) => {
 // Handle contact form submission
 const { sendVerificationEmail, sendSubmissionEmail } = require('../utils/mailer');
 router.post('/contact', async (req, res) => {
-  const { name, email, type, message } = req.body;
-  // TODO: Validate Turnstile here
-  // Respond to user immediately
-  res.render('pages/contact', {
-    title: 'Contact - Sandexa',
-    user: req.user,
-    turnstileSiteKey: config.turnstile.siteKey,
-    message: 'Thank you for contacting us! We will get back to you soon.'
-  });
-  // Send email asynchronously (fire-and-forget)
-  sendSubmissionEmail(
-    'support@calypsostudio.tech',
-    'Contact Form',
-    [
-      { name: 'name', label: 'Name' },
-      { name: 'email', label: 'Email' },
-      { name: 'type', label: 'Type of Contact' },
-      { name: 'message', label: 'Message' }
-    ],
-    new Map([
-      ['name', name],
-      ['email', email],
-      ['type', type],
-      ['message', message]
-    ]),
-    req.ip
-  ).catch((err) => {
-    console.error('Failed to send contact form email:', err);
-  });
+  try {
+    const { name, email, type, message, turnstileToken } = req.body;
+    
+    // Validate required fields
+    if (!name || !email || !message) {
+      return res.render('pages/contact', {
+        title: 'Contact - Sandexa',
+        user: req.user,
+        turnstileSiteKey: config.turnstile.siteKey,
+        error: 'Please fill in all required fields.'
+      });
+    }
+    
+    // Validate Turnstile if configured
+    if (config.turnstile && config.turnstile.secretKey) {
+      if (!turnstileToken) {
+        return res.render('pages/contact', {
+          title: 'Contact - Sandexa',
+          user: req.user,
+          turnstileSiteKey: config.turnstile.siteKey,
+          error: 'Please complete the security check.'
+        });
+      }
+      
+      try {
+        const turnstileVerify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            secret: config.turnstile.secretKey,
+            response: turnstileToken
+          })
+        });
+        const turnstileData = await turnstileVerify.json();
+        if (!turnstileData.success) {
+          return res.render('pages/contact', {
+            title: 'Contact - Sandexa',
+            user: req.user,
+            turnstileSiteKey: config.turnstile.siteKey,
+            error: 'Security check failed. Please try again.'
+          });
+        }
+      } catch (err) {
+        console.error('Turnstile verification error:', err);
+        return res.render('pages/contact', {
+          title: 'Contact - Sandexa',
+          user: req.user,
+          turnstileSiteKey: config.turnstile.siteKey,
+          error: 'Security validation error. Please try again.'
+        });
+      }
+    }
+    
+    // Respond to user immediately
+    res.render('pages/contact', {
+      title: 'Contact - Sandexa',
+      user: req.user,
+      turnstileSiteKey: config.turnstile.siteKey,
+      message: 'Thank you for contacting us! We will get back to you soon.'
+    });
+    
+    // Send email asynchronously (fire-and-forget)
+    sendSubmissionEmail(
+      'support@calypsostudio.tech',
+      'Contact Form',
+      [
+        { name: 'name', label: 'Name' },
+        { name: 'email', label: 'Email' },
+        { name: 'type', label: 'Type of Contact' },
+        { name: 'message', label: 'Message' }
+      ],
+      new Map([
+        ['name', name || ''],
+        ['email', email || ''],
+        ['type', type || 'General'],
+        ['message', message || '']
+      ]),
+      req.ip || 'unknown'
+    ).catch((err) => {
+      console.error('Failed to send contact form email:', err);
+    });
+  } catch (error) {
+    console.error('Contact form error:', error);
+    res.render('pages/contact', {
+      title: 'Contact - Sandexa',
+      user: req.user,
+      turnstileSiteKey: config.turnstile.siteKey,
+      error: 'An error occurred. Please try again.'
+    });
+  }
 });
 
 // Landing page

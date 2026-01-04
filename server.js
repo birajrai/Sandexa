@@ -6,6 +6,7 @@ const bodyParser = require('body-parser');
 const cors = require('cors');
 const passport = require('./auth/github');
 const config = require('./config');
+const { shouldUseSecureCookies } = require('./utils/helpers');
 
 // Import routes
 const indexRoutes = require('./routes/index');
@@ -15,10 +16,26 @@ const formApiRoutes = require('./routes/api/form');
 
 const app = express();
 
-// Connect to MongoDB
+// Connect to MongoDB with improved error handling
 mongoose.connect(config.mongoURI)
   .then(() => console.log('Connected to MongoDB'))
-  .catch(err => console.error('MongoDB connection error:', err));
+  .catch(err => {
+    console.error('MongoDB connection error:', err.message);
+    console.error('The application will continue running, but database features will not work.');
+  });
+
+// Handle MongoDB connection errors after initial connection
+mongoose.connection.on('error', (err) => {
+  console.error('MongoDB runtime error:', err.message);
+});
+
+mongoose.connection.on('disconnected', () => {
+  console.warn('MongoDB disconnected. Attempting to reconnect...');
+});
+
+mongoose.connection.on('reconnected', () => {
+  console.log('MongoDB reconnected successfully');
+});
 
 // Middleware
 app.use(cors({
@@ -67,7 +84,7 @@ app.use(session({
     touchAfter: 24 * 3600 // lazy session update
   }),
   cookie: {
-    secure: false, // Set to true if using HTTPS in production
+    secure: shouldUseSecureCookies(config.baseURL),
     httpOnly: true,
     maxAge: 24 * 60 * 60 * 1000, // 24 hours
     sameSite: 'lax'
@@ -94,6 +111,17 @@ app.use('/auth', authRoutes);
 app.use('/dashboard', dashboardRoutes);
 app.use('/api/form', formApiRoutes);
 
+// Health check endpoint
+app.get('/health', (req, res) => {
+  const health = {
+    status: 'ok',
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
+    mongodb: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected'
+  };
+  res.status(200).json(health);
+});
+
 // Login page route
 app.get('/login', (req, res) => {
   if (req.user) {
@@ -108,23 +136,46 @@ app.get('/login', (req, res) => {
 // Error handling middleware
 app.use((err, req, res, next) => {
   console.error('Error:', err);
-  res.status(500).render('pages/error', {
-    title: 'Error',
-    error: err.message || 'An error occurred'
-  });
+  
+  // Check if error view exists, otherwise send JSON
+  if (res.locals && typeof res.render === 'function') {
+    res.status(500).render('pages/error', {
+      title: 'Error',
+      error: err.message || 'An error occurred',
+      user: req.user || null
+    });
+  } else {
+    res.status(500).json({ error: err.message || 'An error occurred' });
+  }
 });
 
 // 404 handler
 app.use((req, res) => {
-  res.status(404).render('pages/error', {
-    title: 'Not Found',
-    error: 'Page not found'
-  });
+  if (res.locals && typeof res.render === 'function') {
+    res.status(404).render('pages/error', {
+      title: 'Not Found',
+      error: 'Page not found',
+      user: req.user || null
+    });
+  } else {
+    res.status(404).json({ error: 'Page not found' });
+  }
 });
 
 // Start server
 const PORT = config.port;
 app.listen(PORT, () => {
-  console.log(`Sandexa server running on http://localhost:${PORT}`);
+  console.log('='.repeat(50));
+  console.log(`🚀 Sandexa server running on http://localhost:${PORT}`);
+  console.log('='.repeat(50));
+  console.log('Configuration:');
+  console.log(`  - Base URL: ${config.baseURL}`);
+  console.log(`  - MongoDB: ${mongoose.connection.readyState === 1 ? 'Connected' : 'Configured'}`);
+  console.log(`  - Email: ${config.mail.auth.user}`);
+  console.log(`  - GitHub OAuth: ${config.github.clientID ? 'Configured' : 'Not configured'}`);
+  console.log(`  - Turnstile: ${config.turnstile.siteKey ? 'Enabled' : 'Disabled'}`);
+  console.log('='.repeat(50));
+  console.log('Ready to accept connections!');
+  console.log('='.repeat(50));
 });
 

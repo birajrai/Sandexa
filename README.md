@@ -45,6 +45,35 @@ A web platform that enables users to create contact forms without configuring SM
 
 3. **Configure the application**
 
+   You can configure the application either by:
+   
+   **Option A: Using environment variables (recommended for production)**
+   
+   Copy `.env.example` to `.env` and fill in your values:
+   ```bash
+   cp .env.example .env
+   ```
+   
+   Edit the `.env` file with your settings:
+   ```env
+   GITHUB_CLIENT_ID=your-github-client-id
+   GITHUB_CLIENT_SECRET=your-github-client-secret
+   GITHUB_CALLBACK_URL=http://localhost:3000/auth/github/callback
+   SESSION_SECRET=your-super-secret-session-key
+   MONGODB_URI=mongodb://localhost:27017/sandexa
+   MAIL_HOST=smtp.gmail.com
+   MAIL_PORT=587
+   MAIL_SECURE=false
+   MAIL_USER=your-email@gmail.com
+   MAIL_PASS=your-app-password
+   PORT=3000
+   BASE_URL=http://localhost:3000
+   TURNSTILE_SITE_KEY=your-turnstile-site-key (optional)
+   TURNSTILE_SECRET_KEY=your-turnstile-secret-key (optional)
+   ```
+   
+   **Option B: Edit config.js directly**
+   
    Edit `config.js` file in the root directory with your settings:
    ```javascript
    module.exports = {
@@ -155,6 +184,7 @@ A web platform that enables users to create contact forms without configuring SM
 ### Public Endpoints
 - `GET /` - Landing page
 - `GET /login` - Login page
+- `GET /health` - Health check endpoint (returns server status)
 - `GET /auth/github` - Initiate GitHub OAuth
 - `GET /auth/github/callback` - GitHub OAuth callback
 - `GET /api/form/embed/:formId` - Get form data for embedding
@@ -164,14 +194,21 @@ A web platform that enables users to create contact forms without configuring SM
 - `GET /dashboard` - User dashboard
 - `GET /dashboard/form/:formId` - View form submissions
 - `POST /api/form/create` - Create new form
+- `PUT /api/form/:formId` - Update form
 - `DELETE /api/form/:formId` - Delete form
 
 ## Security Features
 
+- **Rate Limiting**: Protects against brute force and DoS attacks
 - **Honeypot Protection**: Hidden field to catch bots
 - **Input Sanitization**: XSS protection for user inputs
-- **Session Management**: Secure session handling
+- **Email Validation**: RFC-compliant email validation
+- **Field Name Validation**: Prevents injection attacks
+- **Discord Webhook Validation**: Ensures valid webhook URLs
+- **Turnstile CAPTCHA**: Optional Cloudflare Turnstile integration
+- **Session Management**: Secure session handling with MongoDB store
 - **Authentication**: GitHub OAuth for secure login
+- **CORS Configuration**: Proper CORS headers for embed functionality
 
 ## Future Enhancements
 
