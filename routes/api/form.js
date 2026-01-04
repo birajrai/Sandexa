@@ -330,17 +330,37 @@ router.post('/submit/:formId', async (req, res) => {
         }
 
         // Website restriction: if set, only allow requests with matching referer/origin
+        // If no website is set, allow all origins (default behavior)
         if (form.website && form.website.trim() !== '') {
-            const checkDomain = form.website
+            const allowedDomain = form.website
                 .trim()
+                .toLowerCase()
                 .replace(/^https?:\/\//, '')
-                .replace(/\/$/, '');
-            const referer = (req.get('referer') || req.get('origin') || '')
-                .replace(/^https?:\/\//, '')
-                .replace(/\/$/, '');
-            if (!referer || !referer.toLowerCase().startsWith(checkDomain.toLowerCase())) {
+                .replace(/\/.*$/, '') // Remove path
+                .replace(/:\d+$/, ''); // Remove port
+
+            const referer = req.get('referer') || req.get('origin') || '';
+            let requestDomain = '';
+
+            if (referer) {
+                try {
+                    const url = new URL(referer);
+                    requestDomain = url.hostname.toLowerCase();
+                } catch (e) {
+                    // If URL parsing fails, try basic extraction
+                    requestDomain = referer
+                        .replace(/^https?:\/\//, '')
+                        .replace(/\/.*$/, '')
+                        .replace(/:\d+$/, '')
+                        .toLowerCase();
+                }
+            }
+
+            // Check if domains match (exact match or subdomain)
+            // Only block if we have a request domain and it doesn't match
+            if (requestDomain && requestDomain !== allowedDomain && !requestDomain.endsWith('.' + allowedDomain)) {
                 return res.status(403).json({
-                    error: 'Submissions are restricted to ' + checkDomain,
+                    error: `Submissions are restricted to ${allowedDomain}`,
                 });
             }
         }
@@ -491,6 +511,11 @@ router.post('/submit/:formId', async (req, res) => {
 // Get form details (for embed)
 router.get('/embed/:formId', async (req, res) => {
     try {
+        // Set CORS headers first to avoid CORS errors
+        res.setHeader('Access-Control-Allow-Origin', '*');
+        res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
         const form = await Form.findOne({ formId: req.params.formId }).lean();
 
         if (!form) {
@@ -501,26 +526,41 @@ router.get('/embed/:formId', async (req, res) => {
         }
 
         // Website restriction: if set, only allow requests with matching referer/origin
+        // If no website is set, allow all origins (default behavior)
         if (form.website && form.website.trim() !== '') {
-            const checkDomain = form.website
+            const allowedDomain = form.website
                 .trim()
+                .toLowerCase()
                 .replace(/^https?:\/\//, '')
-                .replace(/\/$/, '');
-            const referer = (req.get('referer') || req.get('origin') || '')
-                .replace(/^https?:\/\//, '')
-                .replace(/\/$/, '');
-            if (!referer || !referer.toLowerCase().startsWith(checkDomain.toLowerCase())) {
+                .replace(/\/.*$/, '') // Remove path
+                .replace(/:\d+$/, ''); // Remove port
+
+            const referer = req.get('referer') || req.get('origin') || '';
+            let requestDomain = '';
+
+            if (referer) {
+                try {
+                    const url = new URL(referer);
+                    requestDomain = url.hostname.toLowerCase();
+                } catch (e) {
+                    // If URL parsing fails, try basic extraction
+                    requestDomain = referer
+                        .replace(/^https?:\/\//, '')
+                        .replace(/\/.*$/, '')
+                        .replace(/:\d+$/, '')
+                        .toLowerCase();
+                }
+            }
+
+            // Check if domains match (exact match or subdomain)
+            // Only block if we have a request domain and it doesn't match
+            if (requestDomain && requestDomain !== allowedDomain && !requestDomain.endsWith('.' + allowedDomain)) {
                 return res.status(403).json({
                     success: false,
-                    error: 'Embedding is restricted to ' + checkDomain,
+                    error: `Embedding is restricted to ${allowedDomain}`,
                 });
             }
         }
-
-        // Set CORS headers explicitly
-        res.setHeader('Access-Control-Allow-Origin', '*');
-        res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
-        res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
         res.json({
             success: true,
