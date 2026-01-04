@@ -98,7 +98,7 @@ router.post('/', ensureAuthenticated, async (req, res) => {
                 id: form._id,
                 formId: form.formId,
                 name: form.name,
-                embedCode: `<script src="${config.baseURL}/js/embed.js" data-form-id="${form.formId}"></script>`,
+                embedCode: `<script src="${config.baseURL}/js/embed.min.js" data-form-id="${form.formId}"></script>`,
             },
         });
     } catch (error) {
@@ -184,7 +184,7 @@ router.post('/create', ensureAuthenticated, async (req, res) => {
                 id: form._id,
                 formId: form.formId,
                 name: form.name,
-                embedCode: `<script src="${config.baseURL}/js/embed.js" data-form-id="${form.formId}"></script>`,
+                embedCode: `<script src="${config.baseURL}/js/embed.min.js" data-form-id="${form.formId}"></script>`,
             },
         });
     } catch (error) {
