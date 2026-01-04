@@ -5,8 +5,13 @@ const Submission = require('../../models/Submission');
 const User = require('../../models/User');
 const { sendSubmissionEmail } = require('../../utils/mailer');
 const config = require('../../config');
-const { validateSubmission } = require('../../utils/validators');
-const { generateFormId, getClientIP, sanitizeInput } = require('../../utils/helpers');
+const {
+    validateSubmission,
+    isValidEmail,
+    validateFormFields,
+    isValidDiscordWebhook,
+} = require('../../utils/validators');
+const { generateFormId, getClientIP, sanitizeInput, ensureAuthenticated } = require('../../utils/helpers');
 
 // Handle CORS preflight for all routes
 router.options('*', (req, res) => {
@@ -15,8 +20,6 @@ router.options('*', (req, res) => {
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
     res.sendStatus(200);
 });
-
-const { ensureAuthenticated } = require('../../utils/helpers');
 
 // Create a new form
 router.post('/create', ensureAuthenticated, async (req, res) => {
@@ -31,8 +34,11 @@ router.post('/create', ensureAuthenticated, async (req, res) => {
             return res.status(400).json({ error: 'Recipient email is required' });
         }
 
+        if (!fields || !Array.isArray(fields)) {
+            return res.status(400).json({ error: 'Form fields are required' });
+        }
+
         // Validate recipient email format
-        const { isValidEmail, validateFormFields, isValidDiscordWebhook } = require('../../utils/validators');
         if (!isValidEmail(recipientEmail)) {
             return res.status(400).json({ error: 'Invalid recipient email address' });
         }
@@ -44,13 +50,18 @@ router.post('/create', ensureAuthenticated, async (req, res) => {
         }
 
         // Check form limit (3 forms per user)
-        const formCount = await Form.countDocuments({ owner: req.user._id });
+        let formCount;
+        try {
+            formCount = await Form.countDocuments({ owner: req.user._id });
+        } catch (error) {
+            console.error('Error counting forms:', error);
+            return res.status(500).json({ error: 'Failed to verify form limit' });
+        }
+
         if (formCount >= 3) {
-            return res
-                .status(403)
-                .json({
-                    error: 'You have reached the maximum limit of 3 forms. Please delete an existing form to create a new one.',
-                });
+            return res.status(403).json({
+                error: 'You have reached the maximum limit of 3 forms. Please delete an existing form to create a new one.',
+            });
         }
 
         // Validate Discord webhook URL if provided
@@ -101,13 +112,18 @@ router.put('/:formId', ensureAuthenticated, async (req, res) => {
     try {
         const { name, description, fields, recipientEmail, discordWebhook, emailEnabled, discordEnabled } = req.body;
 
+        // Validate formId parameter
+        if (!req.params.formId) {
+            return res.status(400).json({ error: 'Form ID is required' });
+        }
+
         const form = await Form.findOne({
             _id: req.params.formId,
             owner: req.user._id,
         });
 
         if (!form) {
-            return res.status(404).json({ error: 'Form not found' });
+            return res.status(404).json({ error: 'Form not found or you do not have permission to edit it' });
         }
 
         if (!name) {
@@ -118,8 +134,11 @@ router.put('/:formId', ensureAuthenticated, async (req, res) => {
             return res.status(400).json({ error: 'Recipient email is required' });
         }
 
+        if (!fields || !Array.isArray(fields)) {
+            return res.status(400).json({ error: 'Form fields are required' });
+        }
+
         // Validate recipient email format
-        const { isValidEmail, validateFormFields, isValidDiscordWebhook } = require('../../utils/validators');
         if (!isValidEmail(recipientEmail)) {
             return res.status(400).json({ error: 'Invalid recipient email address' });
         }
@@ -171,22 +190,36 @@ router.put('/:formId', ensureAuthenticated, async (req, res) => {
 // Delete a form
 router.delete('/:formId', ensureAuthenticated, async (req, res) => {
     try {
+        // Validate formId format
+        if (!req.params.formId) {
+            return res.status(400).json({ error: 'Form ID is required' });
+        }
+
         const form = await Form.findOne({
             _id: req.params.formId,
             owner: req.user._id,
         });
 
         if (!form) {
-            return res.status(404).json({ error: 'Form not found' });
+            return res.status(404).json({ error: 'Form not found or you do not have permission to delete it' });
         }
 
-        // Delete all submissions for this form
-        await Submission.deleteMany({ form: form._id });
+        // Delete all submissions for this form first
+        try {
+            const deleteResult = await Submission.deleteMany({ form: form._id });
+            console.log(`Deleted ${deleteResult.deletedCount} submissions for form ${form.formId}`);
+        } catch (submissionError) {
+            console.error('Error deleting submissions:', submissionError);
+            return res.status(500).json({ error: 'Failed to delete form submissions' });
+        }
 
-        // Delete the form
-        await Form.deleteOne({ _id: form._id });
+        // Delete the form using findByIdAndDelete
+        await Form.findByIdAndDelete(form._id);
 
-        res.json({ success: true });
+        res.json({
+            success: true,
+            message: 'Form and all associated submissions deleted successfully',
+        });
     } catch (error) {
         console.error('Form deletion error:', error);
         res.status(500).json({ error: 'Failed to delete form' });
