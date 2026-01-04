@@ -33,7 +33,7 @@ router.post('/create', ensureAuthenticated, async (req, res) => {
     }
 
     // Validate recipient email format
-    const { isValidEmail, validateFormFields } = require('../../utils/validators');
+    const { isValidEmail, validateFormFields, isValidDiscordWebhook } = require('../../utils/validators');
     if (!isValidEmail(recipientEmail)) {
       return res.status(400).json({ error: 'Invalid recipient email address' });
     }
@@ -51,12 +51,8 @@ router.post('/create', ensureAuthenticated, async (req, res) => {
     }
 
     // Validate Discord webhook URL if provided
-    if (discordWebhook && discordWebhook.trim() !== '') {
-      const webhookUrl = discordWebhook.trim();
-      if (!webhookUrl.startsWith('https://discord.com/api/webhooks/') && 
-          !webhookUrl.startsWith('https://discordapp.com/api/webhooks/')) {
-        return res.status(400).json({ error: 'Invalid Discord webhook URL. Must start with https://discord.com/api/webhooks/' });
-      }
+    if (discordWebhook && discordWebhook.trim() !== '' && !isValidDiscordWebhook(discordWebhook)) {
+      return res.status(400).json({ error: 'Invalid Discord webhook URL. Must be a valid Discord webhook.' });
     }
 
     const formId = generateFormId();
@@ -120,7 +116,7 @@ router.put('/:formId', ensureAuthenticated, async (req, res) => {
     }
 
     // Validate recipient email format
-    const { isValidEmail, validateFormFields } = require('../../utils/validators');
+    const { isValidEmail, validateFormFields, isValidDiscordWebhook } = require('../../utils/validators');
     if (!isValidEmail(recipientEmail)) {
       return res.status(400).json({ error: 'Invalid recipient email address' });
     }
@@ -132,12 +128,8 @@ router.put('/:formId', ensureAuthenticated, async (req, res) => {
     }
 
     // Validate Discord webhook URL if provided
-    if (discordWebhook && discordWebhook.trim() !== '') {
-      const webhookUrl = discordWebhook.trim();
-      if (!webhookUrl.startsWith('https://discord.com/api/webhooks/') && 
-          !webhookUrl.startsWith('https://discordapp.com/api/webhooks/')) {
-        return res.status(400).json({ error: 'Invalid Discord webhook URL. Must start with https://discord.com/api/webhooks/' });
-      }
+    if (discordWebhook && discordWebhook.trim() !== '' && !isValidDiscordWebhook(discordWebhook)) {
+      return res.status(400).json({ error: 'Invalid Discord webhook URL. Must be a valid Discord webhook.' });
     }
 
     form.name = name.trim();

@@ -6,6 +6,7 @@ const bodyParser = require('body-parser');
 const cors = require('cors');
 const passport = require('./auth/github');
 const config = require('./config');
+const { shouldUseSecureCookies } = require('./utils/helpers');
 
 // Import routes
 const indexRoutes = require('./routes/index');
@@ -83,7 +84,7 @@ app.use(session({
     touchAfter: 24 * 3600 // lazy session update
   }),
   cookie: {
-    secure: process.env.NODE_ENV === 'production' || config.baseURL.startsWith('https'), // Use secure cookies in production
+    secure: shouldUseSecureCookies(config.baseURL),
     httpOnly: true,
     maxAge: 24 * 60 * 60 * 1000, // 24 hours
     sameSite: 'lax'

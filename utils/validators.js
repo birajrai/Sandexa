@@ -2,15 +2,41 @@
  * Constants
  */
 const FIELD_NAME_REGEX = /^[a-zA-Z0-9_-]+$/;
+const DISCORD_WEBHOOK_PREFIXES = [
+  'https://discord.com/api/webhooks/',
+  'https://discordapp.com/api/webhooks/'
+];
 
 /**
  * Validate email format
+ * Based on HTML5 email validation spec with length checks
  */
 function isValidEmail(email) {
-  // More comprehensive email validation
-  // Based on HTML5 email validation spec
+  // Check length first for performance
+  if (!email || email.length > 254) {
+    return false;
+  }
+  
+  // HTML5 email validation pattern
+  // Matches: local-part@domain where:
+  // - local-part: letters, numbers, and special chars .!#$%&'*+/=?^_`{|}~-
+  // - domain: letters, numbers, hyphens (not at start/end), with dots between labels
   const emailRegex = /^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
-  return emailRegex.test(email) && email.length <= 254;
+  return emailRegex.test(email);
+}
+
+/**
+ * Validate Discord webhook URL
+ * @param {string} url - The Discord webhook URL to validate
+ * @returns {boolean} - True if valid Discord webhook URL
+ */
+function isValidDiscordWebhook(url) {
+  if (!url || typeof url !== 'string') {
+    return false;
+  }
+  
+  const trimmedUrl = url.trim();
+  return DISCORD_WEBHOOK_PREFIXES.some(prefix => trimmedUrl.startsWith(prefix));
 }
 
 /**
@@ -105,6 +131,7 @@ function validateSubmission(form, submissionData) {
 module.exports = {
   isValidEmail,
   isValidFieldName,
+  isValidDiscordWebhook,
   validateFormFields,
   validateField,
   validateSubmission

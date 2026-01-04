@@ -46,11 +46,21 @@ function getClientIP(req) {
     'unknown';
 }
 
+/**
+ * Determine if secure cookies should be used
+ * @param {string} baseURL - The base URL of the application
+ * @returns {boolean} - True if secure cookies should be enabled
+ */
+function shouldUseSecureCookies(baseURL) {
+  return process.env.NODE_ENV === 'production' || baseURL.startsWith('https');
+}
+
 module.exports = {
   generateFormId,
   sanitizeInput,
   formatDate,
   getClientIP,
+  shouldUseSecureCookies,
   // Shared authentication middleware for all routes
   ensureAuthenticated: function ensureAuthenticated(req, res, next) {
     if (req.isAuthenticated()) {
