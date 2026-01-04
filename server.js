@@ -16,6 +16,10 @@ const formApiRoutes = require('./routes/api/form');
 
 const app = express();
 
+// Trust proxy - Required for applications behind reverse proxies (Render, Heroku, nginx, etc.)
+// This allows Express to trust X-Forwarded-* headers and correctly identify client IPs
+app.set('trust proxy', true);
+
 // Connect to MongoDB with improved error handling
 mongoose.connect(config.mongoURI)
   .then(() => console.log('Connected to MongoDB'))
