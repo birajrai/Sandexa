@@ -24,8 +24,18 @@ router.post('/create', ensureAuthenticated, async (req, res) => {
   try {
     const { name, description, fields, recipientEmail, discordWebhook, emailEnabled, discordEnabled } = req.body;
 
-    if (!name || !fields || !Array.isArray(fields) || fields.length === 0 || !recipientEmail) {
-      return res.status(400).json({ error: 'Missing required fields' });
+    if (!name || !fields || !Array.isArray(fields) || fields.length === 0) {
+      return res.status(400).json({ error: 'Form name and at least one field are required' });
+    }
+    
+    if (!recipientEmail) {
+      return res.status(400).json({ error: 'Recipient email is required' });
+    }
+
+    // Validate recipient email format
+    const { isValidEmail } = require('../../utils/validators');
+    if (!isValidEmail(recipientEmail)) {
+      return res.status(400).json({ error: 'Invalid recipient email address' });
     }
 
     // Check form limit (3 forms per user)
@@ -34,22 +44,41 @@ router.post('/create', ensureAuthenticated, async (req, res) => {
       return res.status(403).json({ error: 'You have reached the maximum limit of 3 forms. Please delete an existing form to create a new one.' });
     }
 
+    // Validate field names to prevent injection
+    for (const field of fields) {
+      if (!field.name || typeof field.name !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(field.name)) {
+        return res.status(400).json({ error: 'Invalid field name. Use only letters, numbers, underscores, and hyphens.' });
+      }
+      if (!field.label || typeof field.label !== 'string') {
+        return res.status(400).json({ error: 'Each field must have a label' });
+      }
+    }
+
+    // Validate Discord webhook URL if provided
+    if (discordWebhook && discordWebhook.trim() !== '') {
+      const webhookUrl = discordWebhook.trim();
+      if (!webhookUrl.startsWith('https://discord.com/api/webhooks/') && 
+          !webhookUrl.startsWith('https://discordapp.com/api/webhooks/')) {
+        return res.status(400).json({ error: 'Invalid Discord webhook URL. Must start with https://discord.com/api/webhooks/' });
+      }
+    }
+
     const formId = generateFormId();
     const form = new Form({
       owner: req.user._id,
-      name,
-      description: description || '',
+      name: name.trim(),
+      description: description ? description.trim() : '',
       fields: fields.map((field, index) => ({
-        name: field.name,
+        name: field.name.trim(),
         type: field.type || 'text',
-        label: field.label || field.name,
-        placeholder: field.placeholder || '',
+        label: field.label.trim(),
+        placeholder: field.placeholder ? field.placeholder.trim() : '',
         required: field.required || false,
         order: field.order !== undefined ? field.order : index
       })),
-      recipientEmail,
+      recipientEmail: recipientEmail.trim(),
       theme: req.body.theme || 'dark',
-      discordWebhook: discordWebhook || '',
+      discordWebhook: discordWebhook ? discordWebhook.trim() : '',
       emailEnabled: emailEnabled !== undefined ? emailEnabled : true,
       discordEnabled: discordEnabled !== undefined ? discordEnabled : true,
       formId
@@ -86,22 +115,51 @@ router.put('/:formId', ensureAuthenticated, async (req, res) => {
       return res.status(404).json({ error: 'Form not found' });
     }
 
-    if (!name || !fields || !Array.isArray(fields) || fields.length === 0 || !recipientEmail) {
-      return res.status(400).json({ error: 'Missing required fields' });
+    if (!name || !fields || !Array.isArray(fields) || fields.length === 0) {
+      return res.status(400).json({ error: 'Form name and at least one field are required' });
+    }
+    
+    if (!recipientEmail) {
+      return res.status(400).json({ error: 'Recipient email is required' });
     }
 
-    form.name = name;
-    form.description = description || '';
-    form.recipientEmail = recipientEmail;
+    // Validate recipient email format
+    const { isValidEmail } = require('../../utils/validators');
+    if (!isValidEmail(recipientEmail)) {
+      return res.status(400).json({ error: 'Invalid recipient email address' });
+    }
+
+    // Validate field names to prevent injection
+    for (const field of fields) {
+      if (!field.name || typeof field.name !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(field.name)) {
+        return res.status(400).json({ error: 'Invalid field name. Use only letters, numbers, underscores, and hyphens.' });
+      }
+      if (!field.label || typeof field.label !== 'string') {
+        return res.status(400).json({ error: 'Each field must have a label' });
+      }
+    }
+
+    // Validate Discord webhook URL if provided
+    if (discordWebhook && discordWebhook.trim() !== '') {
+      const webhookUrl = discordWebhook.trim();
+      if (!webhookUrl.startsWith('https://discord.com/api/webhooks/') && 
+          !webhookUrl.startsWith('https://discordapp.com/api/webhooks/')) {
+        return res.status(400).json({ error: 'Invalid Discord webhook URL. Must start with https://discord.com/api/webhooks/' });
+      }
+    }
+
+    form.name = name.trim();
+    form.description = description ? description.trim() : '';
+    form.recipientEmail = recipientEmail.trim();
     form.theme = req.body.theme || 'dark';
-    form.discordWebhook = discordWebhook || '';
+    form.discordWebhook = discordWebhook ? discordWebhook.trim() : '';
     form.emailEnabled = emailEnabled !== undefined ? emailEnabled : true;
     form.discordEnabled = discordEnabled !== undefined ? discordEnabled : true;
     form.fields = fields.map((field, index) => ({
-      name: field.name,
+      name: field.name.trim(),
       type: field.type || 'text',
-      label: field.label || field.name,
-      placeholder: field.placeholder || '',
+      label: field.label.trim(),
+      placeholder: field.placeholder ? field.placeholder.trim() : '',
       required: field.required || false,
       order: field.order !== undefined ? field.order : index
     }));
@@ -236,7 +294,13 @@ router.post('/submit/:formId', async (req, res) => {
       ipAddress: getClientIP(req),
       userAgent: req.headers['user-agent'] || ''
     });
-    await submission.save();
+    
+    try {
+      await submission.save();
+    } catch (dbError) {
+      console.error('Database error saving submission:', dbError);
+      return res.status(500).json({ error: 'Failed to save submission. Please try again.' });
+    }
 
     // Send email notification if enabled and verified
     if (form.emailEnabled && form.owner.emailVerified) {
@@ -256,25 +320,36 @@ router.post('/submit/:formId', async (req, res) => {
     // Send Discord notification if enabled
     if (form.discordEnabled && form.discordWebhook && form.discordWebhook.trim() !== '') {
       try {
-        const embeds = [{
-          title: `New Submission: ${form.name}`,
-          color: 0x58a6ff,
-          fields: form.fields.map(field => ({
-            name: field.label,
-            value: String(submissionData.get(field.name) || 'N/A').substring(0, 1024),
-            inline: false
-          })),
-          footer: {
-            text: `IP: ${submission.ipAddress} | Sandexa Form Service`
-          },
-          timestamp: new Date().toISOString()
-        }];
+        // Validate Discord webhook URL
+        const webhookUrl = form.discordWebhook.trim();
+        if (!webhookUrl.startsWith('https://discord.com/api/webhooks/') && 
+            !webhookUrl.startsWith('https://discordapp.com/api/webhooks/')) {
+          console.warn('Invalid Discord webhook URL format:', webhookUrl);
+        } else {
+          const embeds = [{
+            title: `New Submission: ${form.name}`,
+            color: 0x58a6ff,
+            fields: form.fields.map(field => ({
+              name: field.label,
+              value: String(submissionData.get(field.name) || 'N/A').substring(0, 1024),
+              inline: false
+            })),
+            footer: {
+              text: `IP: ${submission.ipAddress} | Sandexa Form Service`
+            },
+            timestamp: new Date().toISOString()
+          }];
 
-        await fetch(form.discordWebhook, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ embeds })
-        });
+          const response = await fetch(webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ embeds })
+          });
+          
+          if (!response.ok) {
+            console.error('Discord webhook failed:', response.status, response.statusText);
+          }
+        }
       } catch (discordError) {
         console.error('Discord webhook error:', discordError);
       }

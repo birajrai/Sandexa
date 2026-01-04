@@ -15,10 +15,26 @@ const formApiRoutes = require('./routes/api/form');
 
 const app = express();
 
-// Connect to MongoDB
+// Connect to MongoDB with improved error handling
 mongoose.connect(config.mongoURI)
   .then(() => console.log('Connected to MongoDB'))
-  .catch(err => console.error('MongoDB connection error:', err));
+  .catch(err => {
+    console.error('MongoDB connection error:', err.message);
+    console.error('The application will continue running, but database features will not work.');
+  });
+
+// Handle MongoDB connection errors after initial connection
+mongoose.connection.on('error', (err) => {
+  console.error('MongoDB runtime error:', err.message);
+});
+
+mongoose.connection.on('disconnected', () => {
+  console.warn('MongoDB disconnected. Attempting to reconnect...');
+});
+
+mongoose.connection.on('reconnected', () => {
+  console.log('MongoDB reconnected successfully');
+});
 
 // Middleware
 app.use(cors({
@@ -108,18 +124,30 @@ app.get('/login', (req, res) => {
 // Error handling middleware
 app.use((err, req, res, next) => {
   console.error('Error:', err);
-  res.status(500).render('pages/error', {
-    title: 'Error',
-    error: err.message || 'An error occurred'
-  });
+  
+  // Check if error view exists, otherwise send JSON
+  if (res.locals && typeof res.render === 'function') {
+    res.status(500).render('pages/error', {
+      title: 'Error',
+      error: err.message || 'An error occurred',
+      user: req.user || null
+    });
+  } else {
+    res.status(500).json({ error: err.message || 'An error occurred' });
+  }
 });
 
 // 404 handler
 app.use((req, res) => {
-  res.status(404).render('pages/error', {
-    title: 'Not Found',
-    error: 'Page not found'
-  });
+  if (res.locals && typeof res.render === 'function') {
+    res.status(404).render('pages/error', {
+      title: 'Not Found',
+      error: 'Page not found',
+      user: req.user || null
+    });
+  } else {
+    res.status(404).json({ error: 'Page not found' });
+  }
 });
 
 // Start server
