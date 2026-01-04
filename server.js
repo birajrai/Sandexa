@@ -110,6 +110,17 @@ app.use('/auth', authRoutes);
 app.use('/dashboard', dashboardRoutes);
 app.use('/api/form', formApiRoutes);
 
+// Health check endpoint
+app.get('/health', (req, res) => {
+  const health = {
+    status: 'ok',
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
+    mongodb: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected'
+  };
+  res.status(200).json(health);
+});
+
 // Login page route
 app.get('/login', (req, res) => {
   if (req.user) {
@@ -153,6 +164,17 @@ app.use((req, res) => {
 // Start server
 const PORT = config.port;
 app.listen(PORT, () => {
-  console.log(`Sandexa server running on http://localhost:${PORT}`);
+  console.log('='.repeat(50));
+  console.log(`🚀 Sandexa server running on http://localhost:${PORT}`);
+  console.log('='.repeat(50));
+  console.log('Configuration:');
+  console.log(`  - Base URL: ${config.baseURL}`);
+  console.log(`  - MongoDB: ${config.mongoURI.substring(0, 20)}...`);
+  console.log(`  - Email: ${config.mail.auth.user}`);
+  console.log(`  - GitHub OAuth: ${config.github.clientID ? 'Configured' : 'Not configured'}`);
+  console.log(`  - Turnstile: ${config.turnstile.siteKey ? 'Enabled' : 'Disabled'}`);
+  console.log('='.repeat(50));
+  console.log('Ready to accept connections!');
+  console.log('='.repeat(50));
 });
 
