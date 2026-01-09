@@ -183,7 +183,6 @@ app.listen(PORT, () => {
     console.log(`  - MongoDB: ${mongoose.connection.readyState === 1 ? 'Connected' : 'Configured'}`);
     console.log(`  - Email: ${config.mail.auth.user}`);
     console.log(`  - GitHub OAuth: ${config.github.clientID ? 'Configured' : 'Not configured'}`);
-    console.log(`  - Turnstile: ${config.turnstile.siteKey ? 'Enabled' : 'Disabled'}`);
     console.log('='.repeat(50));
     console.log('Ready to accept connections!');
     console.log('='.repeat(50));

@@ -94,13 +94,12 @@
                   class="w-full px-4 py-2.5 bg-bg-primary border border-border-color rounded-xl text-white placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm">
               </div>
 
-              <!-- Turnstile -->
-              <div class="cf-turnstile" data-sitekey="<%= turnstileSiteKey %>" data-theme="dark"></div>
+                            <div class="form-group mb-4">
+                                <button type="submit" class="btn btn-primary w-100" id="verify-email-btn">
+                                    Send Verification Link
+                                </button>
+                            </div>
 
-              <button onclick="updateGlobalEmail()" id="saveEmailBtn"
-                class="w-full md:w-auto px-6 py-2.5 bg-primary text-white rounded-xl font-bold hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary/20 text-xs">
-                Update & Verify
-              </button>
               <% } %>
         </div>
 
@@ -215,19 +214,10 @@
       </div>
     </div>
 
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <script>
       async function updateGlobalEmail() {
         const email = document.getElementById('globalEmailInput').value;
         if (!email) return alert('Please enter an email address');
-
-        // Get Turnstile token
-        let turnstileToken;
-        try {
-          turnstileToken = turnstile.getResponse();
-        } catch (e) { console.error(e); }
-
-        if (!turnstileToken) return alert('Please complete the security check');
 
         const btn = document.getElementById('saveEmailBtn');
         const originalText = btn.innerText; // "Update & Verify"
@@ -240,7 +230,7 @@
           const response = await fetch('/dashboard/settings/email', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, turnstileToken })
+            body: JSON.stringify({ email })
           });
           const result = await response.json();
 
@@ -257,7 +247,6 @@
                 clearInterval(timer);
                 btn.innerText = originalText;
                 btn.disabled = false;
-                try { turnstile.reset(); } catch (e) { }
               }
             }, 1000);
 
@@ -281,17 +270,17 @@
               const badge = statusContainer.querySelector('.text-xs.font-bold + div span');
               if (badge) {
                 badge.className = "px-3 py-1 bg-yellow-500/20 text-yellow-500 rounded-full text-[10px] font-bold uppercase tracking-widest border border-yellow-500/20";
-                badge.innerText = "Check Email";
-              }
-            }
-
-          } else {
-            alert(result.error || 'Failed to update email');
-            btn.innerText = originalText;
-            btn.disabled = false;
-            try { turnstile.reset(); } catch (e) { }
-          }
-        } catch (error) {
+                            badge.innerText = "Check Email";
+                          }
+                        }
+                
+                      } else {
+                        alert(result.error || 'Failed to update email');
+                        btn.innerText = originalText;
+                        btn.disabled = false;
+                      }
+                    } catch (error) {
+                
           alert('Error: ' + error.message);
           btn.innerText = originalText;
           btn.disabled = false;

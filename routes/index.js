@@ -8,8 +8,7 @@ const config = require('../config');
 router.get('/contact', (req, res) => {
   res.render('pages/contact', {
     title: 'Contact - Sandexa',
-    user: req.user,
-    turnstileSiteKey: config.turnstile.siteKey
+    user: req.user
   });
 });
 
@@ -17,63 +16,21 @@ router.get('/contact', (req, res) => {
 const { sendVerificationEmail, sendSubmissionEmail } = require('../utils/mailer');
 router.post('/contact', async (req, res) => {
   try {
-    const { name, email, type, message, turnstileToken } = req.body;
+    const { name, email, type, message } = req.body;
     
     // Validate required fields
     if (!name || !email || !message) {
       return res.render('pages/contact', {
         title: 'Contact - Sandexa',
         user: req.user,
-        turnstileSiteKey: config.turnstile.siteKey,
         error: 'Please fill in all required fields.'
       });
-    }
-    
-    // Validate Turnstile if configured
-    if (config.turnstile && config.turnstile.secretKey) {
-      if (!turnstileToken) {
-        return res.render('pages/contact', {
-          title: 'Contact - Sandexa',
-          user: req.user,
-          turnstileSiteKey: config.turnstile.siteKey,
-          error: 'Please complete the security check.'
-        });
-      }
-      
-      try {
-        const turnstileVerify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            secret: config.turnstile.secretKey,
-            response: turnstileToken
-          })
-        });
-        const turnstileData = await turnstileVerify.json();
-        if (!turnstileData.success) {
-          return res.render('pages/contact', {
-            title: 'Contact - Sandexa',
-            user: req.user,
-            turnstileSiteKey: config.turnstile.siteKey,
-            error: 'Security check failed. Please try again.'
-          });
-        }
-      } catch (err) {
-        console.error('Turnstile verification error:', err);
-        return res.render('pages/contact', {
-          title: 'Contact - Sandexa',
-          user: req.user,
-          turnstileSiteKey: config.turnstile.siteKey,
-          error: 'Security validation error. Please try again.'
-        });
-      }
     }
     
     // Respond to user immediately
     res.render('pages/contact', {
       title: 'Contact - Sandexa',
       user: req.user,
-      turnstileSiteKey: config.turnstile.siteKey,
       message: 'Thank you for contacting us! We will get back to you soon.'
     });
     
@@ -102,7 +59,6 @@ router.post('/contact', async (req, res) => {
     res.render('pages/contact', {
       title: 'Contact - Sandexa',
       user: req.user,
-      turnstileSiteKey: config.turnstile.siteKey,
       error: 'An error occurred. Please try again.'
     });
   }

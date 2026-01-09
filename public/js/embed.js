@@ -248,20 +248,6 @@
     function renderForm(form) {
         if (!document.getElementById(containerId)) return;
 
-        let turnstileWidgetId = null;
-
-        // Inject Turnstile script if siteKey is present
-        if (form.turnstileSiteKey) {
-            // Check if script already exists to avoid duplicates
-            if (!document.querySelector('script[src^="https://challenges.cloudflare.com/turnstile/v0/api.js"]')) {
-                const script = document.createElement('script');
-                script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-                script.async = true;
-                script.defer = true;
-                document.head.appendChild(script);
-            }
-        }
-
         const formHTML = `
       <form class="sandexa-form" id="sandexa-form-${form.id}">
         ${form.name ? `<h2 class="sandexa-form-title">${escapeHtml(form.name)}</h2>` : ''}
@@ -297,16 +283,6 @@
             )
             .join('')}
         
-        ${
-            form.turnstileSiteKey
-                ? `
-          <div class="sandexa-form-group">
-            <div class="cf-turnstile" id="turnstile-widget-${form.id}" data-sitekey="${form.turnstileSiteKey}"></div>
-          </div>
-        `
-                : ''
-        }
-
         <button type="submit" class="sandexa-form-submit">Submit</button>
         <div id="sandexa-message-${form.id}" class="sandexa-message-container"></div>
       </form>
@@ -314,40 +290,14 @@
 
         container.innerHTML = formHTML;
 
-        // Render Turnstile widget after DOM is ready
-        if (form.turnstileSiteKey) {
-            const turnstileContainer = document.getElementById(`turnstile-widget-${form.id}`);
-            if (turnstileContainer) {
-                const renderTurnstile = () => {
-                    if (window.turnstile && window.turnstile.render) {
-                        try {
-                            turnstileWidgetId = window.turnstile.render(`#turnstile-widget-${form.id}`, {
-                                sitekey: form.turnstileSiteKey,
-                                theme: form.theme === 'light' ? 'light' : 'dark',
-                                size: 'normal',
-                            });
-                        } catch (error) {
-                            console.error('Error rendering Turnstile:', error);
-                        }
-                    } else {
-                        // Retry after a short delay if turnstile is not ready
-                        setTimeout(renderTurnstile, 100);
-                    }
-                };
-
-                // Start rendering attempt
-                setTimeout(renderTurnstile, 100);
-            }
-        }
-
         // Handle form submission
         const formElement = document.getElementById(`sandexa-form-${form.id}`);
         if (formElement) {
-            formElement.addEventListener('submit', e => handleSubmit(e, form.id, turnstileWidgetId));
+            formElement.addEventListener('submit', e => handleSubmit(e, form.id));
         }
     }
 
-    async function handleSubmit(event, formId, turnstileWidgetId) {
+    async function handleSubmit(event, formId) {
         event.preventDefault();
         const form = event.target;
         // Scoped selection
@@ -363,27 +313,9 @@
         const formData = new FormData(form);
         const data = {};
         for (const [key, value] of formData.entries()) {
-            if (key !== 'website' && key !== 'cf-turnstile-response') {
-                // Skip honeypot and raw turnstile response
+            if (key !== 'website') {
+                // Skip honeypot
                 data[key] = value;
-            }
-        }
-
-        // Get Turnstile token
-        if (window.turnstile && turnstileWidgetId !== null) {
-            try {
-                const turnstileResponse = window.turnstile.getResponse(turnstileWidgetId);
-                if (turnstileResponse) {
-                    data.turnstileToken = turnstileResponse;
-                }
-            } catch (error) {
-                console.error('Error getting Turnstile response:', error);
-            }
-        } else {
-            // Fallback: try to get from form data
-            const turnstileResponse = formData.get('cf-turnstile-response');
-            if (turnstileResponse) {
-                data.turnstileToken = turnstileResponse;
             }
         }
 
@@ -403,15 +335,6 @@
                     messageDiv.innerHTML =
                         '<div class="sandexa-form-message success">Thank you! Your submission has been received.</div>';
                     form.reset();
-
-                    // Reset turnstile if exists
-                    if (window.turnstile && turnstileWidgetId !== null) {
-                        try {
-                            window.turnstile.reset(turnstileWidgetId);
-                        } catch (e) {
-                            console.error('Error resetting Turnstile:', e);
-                        }
-                    }
                 } else {
                     messageDiv.innerHTML = `<div class="sandexa-form-message error">${escapeHtml(
                         result.error || 'An error occurred'

@@ -26,12 +26,6 @@ module.exports = {
 
   // App settings
   port: parseInt(process.env.PORT || '10000'),
-  baseURL: process.env.BASE_URL || 'https://sandexa.calypsostudio.tech',
-
-  // Cloudflare Turnstile
-  turnstile: {
-    siteKey: process.env.TURNSTILE_SITE_KEY || '0x4AAAAAACKc9lCuXgWCB9p5', // Testing key
-    secretKey: process.env.TURNSTILE_SECRET_KEY || '0x4AAAAAACKc9tncLQpbzpG4aOBP14-bJmI' // Testing key
-  }
+  baseURL: process.env.BASE_URL || 'https://sandexa.calypsostudio.tech'
 };
 

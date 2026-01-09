@@ -68,8 +68,6 @@ A web platform that enables users to create contact forms without configuring SM
    MAIL_PASS=your-app-password
    PORT=3000
    BASE_URL=http://localhost:3000
-   TURNSTILE_SITE_KEY=your-turnstile-site-key (optional)
-   TURNSTILE_SECRET_KEY=your-turnstile-secret-key (optional)
    ```
    
    **Option B: Edit config.js directly**
@@ -205,7 +203,6 @@ A web platform that enables users to create contact forms without configuring SM
 - **Email Validation**: RFC-compliant email validation
 - **Field Name Validation**: Prevents injection attacks
 - **Discord Webhook Validation**: Ensures valid webhook URLs
-- **Turnstile CAPTCHA**: Optional Cloudflare Turnstile integration
 - **Session Management**: Secure session handling with MongoDB store
 - **Authentication**: GitHub OAuth for secure login
 - **CORS Configuration**: Proper CORS headers for embed functionality
@@ -213,7 +210,7 @@ A web platform that enables users to create contact forms without configuring SM
 ## Future Enhancements
 
 - Analytics dashboard with charts
-- Advanced spam protection (CAPTCHA, Turnstile)
+- Advanced spam protection (CAPTCHA)
 - Webhook integrations (Discord, Slack)
 - Customizable themes
 - Rate limiting

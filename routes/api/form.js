@@ -371,43 +371,6 @@ router.post('/submit/:formId', async (req, res) => {
             return res.json({ success: true }); // Silent fail
         }
 
-        // Turnstile Verification
-        const turnstileToken = req.body.turnstileToken;
-        // Only verify if token is present (backwards compatibility if needed, OR enforce it if you want)
-        // For now, let's enforce it if the embed script is sending it.
-        // Ideally, we should check if the form configuration *requires* it, but implementation details suggest we just add it globally for now?
-        // The user asked "can we add our turnstile capcha from embed?".
-        // I will enforce it if config has secret key.
-
-        if (config.turnstile && config.turnstile.secretKey && turnstileToken) {
-            try {
-                const turnstileVerify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        secret: config.turnstile.secretKey,
-                        response: turnstileToken,
-                    }),
-                });
-                const turnstileData = await turnstileVerify.json();
-                if (!turnstileData.success) {
-                    return res.status(400).json({ error: 'Security check failed. Please try again.' });
-                }
-            } catch (err) {
-                console.error('Turnstile verification error:', err);
-                // Fail open or closed?
-                return res.status(500).json({ error: 'Security validation error' });
-            }
-        } else if (config.turnstile && config.turnstile.secretKey && !turnstileToken) {
-            // If we have a secret key configured, we probably expect a token.
-            // However, old embeds might break.
-            // For this request, I will assume we want to ENFORCE it for the new embed.
-            // But maybe be lenient for a transition period?
-            // User asked to "add it", so I'll assume enforcement for "security".
-            // Uncomment below to strictly enforce:
-            // return res.status(400).json({ error: 'Security check required' });
-        }
-
         // Validate submission
         const validation = validateSubmission(form, req.body);
         if (!validation.valid) {
@@ -569,8 +532,7 @@ router.get('/embed/:formId', async (req, res) => {
                 name: form.name,
                 description: form.description || '',
                 theme: form.theme || 'dark',
-                fields: form.fields,
-                turnstileSiteKey: config.turnstile ? config.turnstile.siteKey : null,
+                fields: form.fields
             },
         });
     } catch (error) {

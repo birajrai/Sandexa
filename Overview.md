@@ -105,6 +105,6 @@ Sandexa is a web platform that enables users to create contact forms without con
 
 ### Future / Optional
 - Analytics (submission count, timestamps, charts)
-- Spam protection / CAPTCHA / Turnstile
+- Spam protection / CAPTCHA
 - Webhook integrations (Discord)
 - Customizable themes

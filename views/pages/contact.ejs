@@ -25,13 +25,8 @@
       <label for="message" class="block text-sm font-bold mb-1">Message</label>
       <textarea id="message" name="message" rows="3" class="w-full rounded-lg border border-border-color bg-bg-secondary px-4 py-2 text-text-primary focus:outline-none focus:ring-2 focus:ring-primary" required></textarea>
     </div>
-    <div>
-      <!-- Cloudflare Turnstile CAPTCHA -->
-      <div class="cf-turnstile" data-sitekey="<%= turnstileSiteKey %>"></div>
-    </div>
     <button type="submit" class="w-full bg-primary text-white font-bold py-2 px-4 rounded-lg hover:bg-primary/90 transition">Send Message</button>
   </form>
 </div>
 
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <%- include('../partials/footer') %>

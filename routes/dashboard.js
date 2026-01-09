@@ -191,53 +191,19 @@ router.get('/settings', ensureAuthenticated, async (req, res) => {
     const activeFormCount = await Form.countDocuments({ owner: req.user._id });
 
     res.render('pages/settings', {
-      title: 'Settings - Sandexa',
-      user: req.user,
-      turnstileSiteKey: config.turnstile.siteKey,
-      verified: req.query.verified,
-      cooldownDaysLeft,
-      activeFormCount,
-      maxForms: 3
+        title: 'Settings - Sandexa',
+        user: req.user,
+        success: req.query.success === 'true',
+        error: req.query.error || null,
     });
-  } catch (error) {
-    console.error('Settings page error:', error);
-    res.status(500).render('pages/error', {
-      title: 'Error',
-      error: 'Failed to load settings'
-    });
-  }
 });
+
 
 // Update global email settings
 router.post('/settings/email', ensureAuthenticated, async (req, res) => {
   try {
-    const { email, turnstileToken } = req.body;
+    const { email } = req.body;
     if (!email) return res.status(400).json({ error: 'Email is required' });
-
-    // START: Turnstile Verification
-    if (!turnstileToken) return res.status(400).json({ error: 'Please complete the security check' });
-
-    // Note: Actual implementation would fetch Cloudflare here. 
-    // Using a mocked check if secret is testing key or implementing the fetch.
-    try {
-      const turnstileVerify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          secret: config.turnstile.secretKey,
-          response: turnstileToken
-        })
-      });
-      const turnstileData = await turnstileVerify.json();
-      if (!turnstileData.success) {
-        return res.status(400).json({ error: 'Security check failed' });
-      }
-    } catch (err) {
-      console.error('Turnstile error:', err);
-      // Fail open or closed? Safer to fail closed but for dev maybe log?
-      return res.status(500).json({ error: 'Security validation error' });
-    }
-    // END: Turnstile Verification
 
     const user = await User.findById(req.user._id);
 
